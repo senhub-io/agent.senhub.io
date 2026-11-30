@@ -1,0 +1,47 @@
+# SenHub Agent
+
+> SenHub Agent is an open source OpenTelemetry agent published by Sensor Factory under the Apache 2.0 license. It collects metrics, logs, traces and entities (hosts, services, and the topology between them) once, and sends them to several platforms at the same time: OpenTelemetry (OTLP) backends, Prometheus, Zabbix, PRTG and Nagios. One agent replaces the usual one agent per monitoring tool. It runs on Linux amd64 and arm64, Windows amd64, Docker, Podman and Kubernetes.
+
+- Version 0.7.1, Apache 2.0, source at https://github.com/senhub-io/senhub-agent
+- Builds: RPM, DEB, MSI, container images, Helm chart
+- Probes are grouped in packs, with a local web interface, OpAMP fleet management and a secret store
+- Maintained by Sensor Factory (https://sensorfactory.fr/)
+
+## Docs
+- [Overview](https://agent.senhub.io/docs/latest/): Docs root, what the agent does and how it is organized
+- [Installation](https://agent.senhub.io/docs/latest/installation/): Installing the agent on Linux, Windows and containers
+- [Configuration](https://agent.senhub.io/docs/latest/configuration/): Configuring the agent
+- [Container image](https://agent.senhub.io/docs/latest/container/): Running the agent in Docker
+- [Podman](https://agent.senhub.io/docs/latest/podman/): Running the agent in Podman
+- [Kubernetes with Helm](https://agent.senhub.io/docs/latest/kubernetes-helm/): Deploying the agent on Kubernetes with the Helm chart
+- [Ansible](https://agent.senhub.io/docs/latest/ansible/): Deploying the agent with Ansible
+- [Probes](https://agent.senhub.io/docs/latest/probes/): Available probes and what they collect
+- [Packs](https://agent.senhub.io/docs/latest/packs/): How probes are grouped in packs
+- [Topology and entities](https://agent.senhub.io/docs/latest/topology/): Hosts, services and the topology between them
+- [Web interface](https://agent.senhub.io/docs/latest/web-interface/): Local web interface showing probes, series, configuration and recent events
+- [CLI](https://agent.senhub.io/docs/latest/cli/): Command line usage
+- [Secret store](https://agent.senhub.io/docs/latest/secret-store/): Storing secrets used by the agent
+- [OpAMP](https://agent.senhub.io/docs/latest/opamp/): Fleet management through OpAMP
+- [Troubleshooting](https://agent.senhub.io/docs/latest/troubleshooting/): Common problems and fixes
+- [License](https://agent.senhub.io/docs/latest/license/): Apache 2.0 license terms
+- [What's new](https://agent.senhub.io/docs/latest/whats-new/): Changes in recent versions
+- [Presentation of the agent](https://agent.senhub.io/docs/latest/presentation/): What the agent is and how it works
+- [Deployment overview](https://agent.senhub.io/docs/latest/deploying/): Where and how the agent can be deployed
+- [Downloading and verifying releases](https://agent.senhub.io/docs/latest/releases/): Downloading packages and verifying them
+
+## Outputs
+- [OTLP / OpenTelemetry](https://agent.senhub.io/docs/latest/otlp/): Sending to OpenTelemetry backends
+- [Prometheus](https://agent.senhub.io/docs/latest/prometheus/): Exposing metrics for Prometheus
+- [Zabbix](https://agent.senhub.io/docs/latest/zabbix/): Sending to Zabbix
+- [PRTG (HTTP/HTTPS endpoint)](https://agent.senhub.io/docs/latest/http-https/): HTTP/HTTPS endpoint that serves PRTG
+- [Nagios](https://agent.senhub.io/docs/latest/nagios/): Serving Nagios checks
+
+## Project
+- [Releases summary](https://agent.senhub.io/news.html): Notes on each release
+- [Articles](https://agent.senhub.io/articles.html): Articles about the agent and observability
+- [How to name a metric so tools read it right](https://agent.senhub.io/articles/how-to-name-a-metric.html): Metric naming rules across monitoring tools
+- [Source code](https://github.com/senhub-io/senhub-agent): GitHub repository
+- [Releases](https://github.com/senhub-io/senhub-agent/releases): GitHub release pages
+
+## Optional
+- [Full sitemap of the docs](https://agent.senhub.io/docs/latest/sitemap.xml): Machine readable list of all doc pages
