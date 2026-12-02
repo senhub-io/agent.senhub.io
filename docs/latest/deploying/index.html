@@ -1387,6 +1387,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1401,10 +1428,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1422,8 +1449,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3979,10 +4006,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4000,8 +4027,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4054,6 +4081,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -4889,8 +4944,8 @@ by Ansible later, since both write the same files.</p>
 <td><a href="../configuration/#configuring-probes-from-environment-variables">Probes from environment variables</a></td>
 </tr>
 <tr>
-<td>Failed log batches are kept on disk during a collector outage, in <code>otlp-queue/</code> of the state directory (up to 128 MiB and 24 hours by default). Give that directory a volume wherever the disk is not kept.</td>
-<td><a href="../otlp/#logs-survive-an-outage">Logs survive an outage</a></td>
+<td>Failed log batches, metric pushes and trace spans are kept on disk during a collector outage, in <code>otlp-queue/</code> of the state directory (up to 128 MiB of logs, 256 MiB of metrics and 64 MiB of traces, 24 hours each, by default). Give that directory a volume wherever the disk is not kept.</td>
+<td><a href="../otlp/#logs-metrics-and-traces-survive-an-outage">Logs, metrics and traces survive an outage</a></td>
 </tr>
 <tr>
 <td>Release tags carry no <code>v</code> prefix: <code>0.6.1</code>, not <code>v0.6.1</code>.</td>

@@ -1292,6 +1292,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -1310,10 +1337,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1331,8 +1358,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1829,6 +1856,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-hosts-that-stay-unreachable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows hosts that stay unreachable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -4045,10 +4089,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4066,8 +4110,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4120,6 +4164,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -4868,6 +4940,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-hosts-that-stay-unreachable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows hosts that stay unreachable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4989,8 +5078,10 @@ elevated privileges, but does require outbound UDP 123 to the servers you name.<
 <!-- schema:params:end -->
 
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
-<p>Every series is tagged with the <code>server</code> it was measured against, so two
-reference servers produce two independent sets.</p>
+<p>Every series is tagged with the server it was measured against, so two
+reference servers produce two independent sets. The label is <code>server</code> on the
+pull outputs (PRTG, Prometheus, Nagios). Over OTLP it is the OpenTelemetry
+attribute <code>server.address</code>, which VictoriaMetrics stores as <code>server_address</code>.</p>
 <table>
 <thead>
 <tr>
@@ -5219,6 +5310,17 @@ offset disagree, the daemon is following something it should not be.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="windows-hosts-that-stay-unreachable">Windows hosts that stay <code>unreachable</code><a class="headerlink" href="#windows-hosts-that-stay-unreachable" title="Permanent link">&para;</a></h3>
+<p>On a Windows host the probe can report <code>unreachable</code> towards a server the host
+synchronises from without trouble. Windows Time (<code>w32time</code>) sends its queries
+from source port 123, while the probe, like <code>w32tm /stripchart</code>, sends them
+from an ephemeral port. A firewall that only lets NTP through between port 123
+on both sides drops the probe's queries. Run
+<code>w32tm /stripchart /computer:&lt;server&gt; /samples:3</code> on the host: if it times out
+too, the filtering is on the network path, not in the probe. The probe cannot
+use port 123 itself, since <code>w32time</code> already holds it. Open the ephemeral
+source range towards the server, or read the host's own view with
+<code>w32tm /query /status /verbose</code>.</p>
 <h2 id="operational-notes">Operational notes<a class="headerlink" href="#operational-notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>This probe is not enabled by default and cannot be, because it requires a

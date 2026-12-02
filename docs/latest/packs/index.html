@@ -1430,6 +1430,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1444,10 +1471,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1465,8 +1492,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4022,10 +4049,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4043,8 +4070,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4097,6 +4124,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -4923,9 +4978,11 @@ which carries the <code>senhub_</code> prefix (<code>senhub_system_cpu_utilizati
 <code>senhub_icmp_up</code>). They match when VictoriaMetrics or Prometheus scrapes
 the agent's <a href="../prometheus/"><code>/metrics</code> endpoint</a>. When the same
 metrics arrive by <a href="../otlp/">OTLP push</a>, the standard OpenTelemetry names
-lose the prefix in the backend (<code>system_cpu_utilization_ratio</code>), so the
-host expressions need the prefix removed. Check the name in your backend
-with a query before loading a file.</p>
+lose the prefix in VictoriaMetrics started with
+<code>-opentelemetry.usePrometheusNaming</code> (<code>system_cpu_utilization_ratio</code>).
+Where the two names differ, the expressions query both with <code>or</code>, so the
+same files work on either path. With another backend, check the name with
+a query before loading a file.</p>
 <h3 id="load-into-vmalert">Load into vmalert<a class="headerlink" href="#load-into-vmalert" title="Permanent link">&para;</a></h3>
 <p>One flag per rule file, or a glob:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vmalert<span class="w"> </span><span class="se">\</span>

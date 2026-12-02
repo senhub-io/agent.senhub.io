@@ -680,6 +680,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-root-update-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The root update unit
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1852,6 +1863,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1866,10 +1904,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1887,8 +1925,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4444,10 +4482,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4465,8 +4503,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4519,6 +4557,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -5482,6 +5548,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-root-update-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The root update unit
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5748,7 +5825,7 @@
 </table>
 <p>A container is a supported deployment and has its own page: see <a href="../container/">Running the agent in a container</a>. The rest of this page installs the agent as a system service.</p>
 <p><strong>Resource requirements</strong>: 1 CPU core, 512 MB RAM, 500 MB disk space.</p>
-<p><strong>Network requirements</strong>: outbound HTTPS from the agent host to whichever sink you configure (Prometheus scraper, OTLP collector, vmagent, Grafana Cloud OTLP). For an agent that only exposes data through its local HTTPS endpoint, no outbound connection is required at all.</p>
+<p><strong>Network requirements</strong>: outbound HTTPS from the agent host to whichever sink you configure (Prometheus scraper, OTLP collector, vmagent, Grafana Cloud OTLP). For an agent that only exposes data through its local HTTPS endpoint, no outbound connection is required at all. At start the agent also asks the cloud instance metadata address <code>169.254.169.254</code> (port 80) once, for at most 800 ms in all, to name the host's provider, region and instance type on AWS, Azure and GCP. Where an egress firewall blocks it, nothing else is affected; to skip the request on a cloud host, set <code>CLOUD_PROVIDER</code> (and optionally <code>CLOUD_REGION</code>, <code>CLOUD_AVAILABILITY_ZONE</code>, <code>HOST_TYPE</code>, <code>CLOUD_ACCOUNT_ID</code>) in the service environment.</p>
 <h2 id="obtaining-the-agent">Obtaining the Agent<a class="headerlink" href="#obtaining-the-agent" title="Permanent link">&para;</a></h2>
 <p>Contact SenHub support (support@senhub.io) or download from the <a href="https://github.com/senhub-io/senhub-agent/releases">GitHub releases page</a>. You will receive:</p>
 <ul>
@@ -5770,11 +5847,11 @@ same artifacts:</p>
 redirect, the SenHub one directly — so a copied command cannot go stale.
 Prefer them for a first install. For a build you need to reproduce
 later, pin the version instead:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>https://github.com/senhub-io/senhub-agent/releases/download/0.7.1/senhub-agent-linux-amd64.zip
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>https://github.com/senhub-io/senhub-agent/releases/download/0.7.2/senhub-agent-linux-amd64.zip
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Release tags carry no <code>v</code> prefix</p>
-<p>The tag is <code>0.7.1</code>, not <code>v0.7.1</code>. A pinned URL built with the <code>v</code>
+<p>The tag is <code>0.7.2</code>, not <code>v0.7.2</code>. A pinned URL built with the <code>v</code>
 returns 404, which reads like a missing file rather than a wrong
 name — this is the single most common reason a direct download fails.</p>
 </div>
@@ -5797,7 +5874,7 @@ tells you what to write instead.</p>
 <p>Every artifact is published with a <a href="https://jedisct1.github.io/minisign/">minisign</a>
 signature next to it. Verify before you run it, especially in an
 automated build:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">VERSION</span><span class="o">=</span><span class="m">0</span>.7.1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">VERSION</span><span class="o">=</span><span class="m">0</span>.7.2
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nv">BASE</span><span class="o">=</span>https://github.com/senhub-io/senhub-agent/releases/download/<span class="nv">$VERSION</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/senhub-agent-linux-amd64.zip"</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span><span class="s2">"</span><span class="nv">$BASE</span><span class="s2">/senhub-agent-linux-amd64.zip.minisig"</span>
@@ -5806,7 +5883,10 @@ automated build:</p>
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span>-P<span class="w"> </span>RWRlfkyeLpjI0MjTSfuvT/bDNHHaVJhRirQN8Z8LTAM+n4LKVbpjrlRh
 </code></pre></div>
 <p>That public key is the one the agent itself embeds to verify its own
-auto-updates. A stable release also carries a <code>SHA256SUMS</code> file, signed
+auto-updates. It is also published as a minisign key file at
+<code>https://packages.senhub.io/releases/minisign.pub</code> (key id
+<code>D0C8982E9E4C7E65</code>), so a script can use <code>minisign -Vm &lt;file&gt; -p minisign.pub</code>
+after downloading it; compare it once with the key above. A stable release also carries a <code>SHA256SUMS</code> file, signed
 the same way (<code>SHA256SUMS.minisig</code>), for tools that check a digest:
 verify the list with minisign first, then the archive against it
 (<code>sha256sum -c --ignore-missing SHA256SUMS</code>). Each release also publishes a manifest with the
@@ -5906,6 +5986,10 @@ for the newest release of each channel; see
 <td><code>1</code> (default) creates a "SenHub Agent Console" desktop shortcut; <code>0</code> skips it</td>
 </tr>
 <tr>
+<td><code>AUTO_UPDATE</code></td>
+<td><code>1</code> (default) turns automatic updates on: the agent applies each new signed MSI itself. <code>0</code> leaves the version to your management tool (Intune, SCCM)</td>
+</tr>
+<tr>
 <td><code>INSTALLFOLDER</code></td>
 <td>Override the install directory (default <code>%ProgramFiles%\SenHub Agent\</code>)</td>
 </tr>
@@ -5938,7 +6022,7 @@ for the newest release of each channel; see
 <p><code>ADOPT=1</code> stops and deletes the existing service, then installs the MSI-managed one. Configuration under <code>%ProgramData%\SenHub\</code> is preserved, so migrating a fleet from a script or auto-update install to MSI management is a single <code>ADOPT=1</code> install. An MSI installed by this MSI upgrades cleanly on its own — <code>ADOPT</code> is only for foreign installs.</p>
 <div class="admonition note">
 <p class="admonition-title">Auto-update on MSI installs</p>
-<p>An MSI-managed install does <strong>not</strong> self-replace its binary. Auto-update stays automatic but applies a <strong>new signed MSI</strong> instead: when an update is available the agent downloads <code>senhub-agent-&lt;version&gt;-amd64.msi</code>, verifies its signature, and runs <code>msiexec /i /qn</code> (a clean MajorUpgrade that preserves <code>%ProgramData%\SenHub\</code> and restarts the service). The agent detects the MSI registry marker and switches to this path automatically; a non-MSI (ZIP / script) install keeps the binary self-replace flow. To manage updates yourself instead, disable <code>auto_update</code> and push new MSIs through your management tool (Intune / SCCM / WSUS).</p>
+<p>An MSI-managed install does <strong>not</strong> self-replace its binary. Auto-update is on by default (<code>AUTO_UPDATE=1</code>) and applies a <strong>new signed MSI</strong> instead: when an update is available the agent downloads <code>senhub-agent-&lt;version&gt;-amd64.msi</code>, verifies its signature, and runs <code>msiexec /i /qn</code> (a clean MajorUpgrade that preserves <code>%ProgramData%\SenHub\</code> and restarts the service). The agent detects the MSI registry marker and switches to this path automatically; a non-MSI (ZIP / script) install keeps the binary self-replace flow. To manage updates yourself instead, install with <code>AUTO_UPDATE=0</code> (or disable <code>auto_update</code> later) and push new MSIs through your management tool (Intune / SCCM / WSUS).</p>
 </div>
 <h3 id="zip-install">ZIP install<a class="headerlink" href="#zip-install" title="Permanent link">&para;</a></h3>
 <p>For a quick local setup you can install from the ZIP and register the service by hand.</p>
@@ -5971,7 +6055,7 @@ for the newest release of each channel; see
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"http://localhost:8080/health"</span>
 </code></pre></div>
 <p>Expected response:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ok"</span><span class="p">,</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"0.7.1"</span><span class="p">,</span><span class="nt">"uptime"</span><span class="p">:</span><span class="s2">"1m30s"</span><span class="p">,</span><span class="nt">"probes_active"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"metrics_cached"</span><span class="p">:</span><span class="mi">12</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ok"</span><span class="p">,</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"0.7.2"</span><span class="p">,</span><span class="nt">"uptime"</span><span class="p">:</span><span class="s2">"1m30s"</span><span class="p">,</span><span class="nt">"probes_active"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"metrics_cached"</span><span class="p">:</span><span class="mi">12</span><span class="p">}</span>
 </code></pre></div></p>
 <p><img alt="Windows service running" src="../images/installation/windows-service-running.webp" title="Services.msc showing SenHub Agent in Running state" /></p>
 <h3 id="log-file-location">Log file location<a class="headerlink" href="#log-file-location" title="Permanent link">&para;</a></h3>
@@ -6116,6 +6200,22 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 <a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>sudo<span class="w"> </span>zypper<span class="w"> </span>install<span class="w"> </span>senhub-agent-oss
 </code></pre></div>
 <p>For the full edition, install <code>senhub-agent</code> instead. Updates then arrive with the system's own updates (<code>apt upgrade</code>, <code>dnf upgrade</code>, <code>zypper update</code>).</p>
+<h4 id="the-root-update-unit">The root update unit<a class="headerlink" href="#the-root-update-unit" title="Permanent link">&para;</a></h4>
+<p>The <code>.deb</code> and <code>.rpm</code> packages ship a second, small systemd unit pair, <code>senhub-agent-update.path</code> and <code>senhub-agent-update.service</code>, enabled at install. The service itself runs as the unprivileged <code>senhub</code> user and cannot replace <code>/usr/bin/senhub-agent</code>. When a version has to be installed, either because a fleet server asked for it (<a href="../opamp/#updates-driven-by-the-server-v2">updates driven by the server</a>) or because a new version failed to start and the agent must return to the previous one, the service only writes the wanted version, and nothing else, to <code>/var/lib/senhub-agent/update-request/request</code>. The path unit sees the file and starts the root service, which runs <code>senhub-agent update-apply</code>.</p>
+<p>What the root service may do:</p>
+<ul>
+<li>It reads the request only when it is a regular file owned by <code>senhub</code>, not writable by anyone else, not a symbolic link, and holds nothing but a version in the form <code>X.Y.Z</code> or <code>X.Y.Z-beta.N</code>. Anything else is refused. The request is deleted whatever the outcome.</li>
+<li>It installs only a version strictly higher than the installed one. Going back to an older version is a package manager operation (<code>apt install senhub-agent-oss=&lt;version&gt;</code>, <code>dnf downgrade</code>), never a request to this unit; a fleet server asking for a lower version on a <code>.deb</code> or <code>.rpm</code> install is answered <code>downgrade_not_allowed</code>, or <code>not_replaceable</code> when it allows the downgrade.</li>
+<li>It picks the archive from the package that owns <code>/usr/bin/senhub-agent</code>: <code>senhub-agent-oss</code> is updated from the open source archive, <code>senhub-agent</code> from the full edition one. A binary no known package owns is refused.</li>
+<li>It fetches the signed version list of the channel from the SenHub release server (the address built into the agent; the <code>url</code> setting is not used), checks its signature, channel and freshness, and refuses a version the list does not publish.</li>
+<li>It downloads the archive, checks its minisign signature against the key built into the agent, replaces <code>/usr/bin/senhub-agent</code> (keeping the previous binary beside it for the automatic rollback), and restarts the service. If the new version does not start, the previous one is put back. When a new version never confirms itself, the service can also ask for a rollback, which carries no version: the unit honours it only for an install it made itself, within ten minutes, while the boot check of that install is still pending, and puts back the copy it kept.</li>
+<li>It runs with a read-only system except <code>/usr/bin</code> and <code>/var/lib/senhub-agent</code>, no network family besides IP and Unix sockets, two capabilities, and a generous systemd start limit (120 starts an hour) that a timer clears every hour, so the path unit is never left failed. The real limit is in <code>update-apply</code>, which deletes whatever the service put at the request path, a directory and its content included, without following a link, and: more than six attempts in the last hour are refused with the reason <code>rate_limited</code>, a rollback request excepted, and the window recovers by itself. Each run reports its outcome to the service in <code>/var/lib/senhub-agent/update-result.json</code> (version, <code>installed</code>, <code>refused</code> or <code>rolled_back</code>, reason, time); a refusal then shows as <code>senhub.update.state=failed</code> with that reason and one warning in the agent log.</li>
+</ul>
+<p>Every request and every refusal is written to the journal: <code>journalctl -u senhub-agent-update.service</code>.</p>
+<p>The binary is replaced in place, so <code>dpkg</code> or <code>rpm</code> keeps recording the version that was installed from the package until the next package upgrade, which overwrites the binary. To keep the package manager as the only way to change the version, disable the unit:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>--now<span class="w"> </span>senhub-agent-update.path
+</code></pre></div>
+<p>A <code>.deb</code> or <code>.rpm</code> install then answers a version pushed by a fleet server with <code>not_replaceable</code>, and a failed update is not rolled back by itself (the log gives the command to run). An upgrade of the package does not enable the unit again.</p>
 <h2 id="installation-options">Installation Options<a class="headerlink" href="#installation-options" title="Permanent link">&para;</a></h2>
 <p>The <code>install</code> command accepts the following options:</p>
 <h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h3>
@@ -6258,7 +6358,7 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 <p>Add additional probes by creating new fragment files under <code>probes.d/</code> (e.g. <code>10-mysql.yaml</code> — files load alphabetically). Add another strategy by creating a new file under <code>strategies.d/</code> with exactly one top-level key (the strategy name). Disable any fragment by renaming it to <code>*.disabled</code> — no deletion required. The agent watches both directories with fsnotify, so add/modify/remove reloads automatically without a restart.</p>
 <h3 id="migrating-an-existing-monolithic-install">Migrating an existing monolithic install<a class="headerlink" href="#migrating-an-existing-monolithic-install" title="Permanent link">&para;</a></h3>
 <p>If you upgraded from a pre-0.2.x agent that used the single-file <code>agent-config.yaml</code> layout, the agent keeps loading it transparently — no immediate action required. To move to the multi-file layout cleanly:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>config<span class="w"> </span>migrate<span class="w"> </span>/etc/senhub-agent/agent-config.yaml
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>config<span class="w"> </span>migrate<span class="w"> </span>/etc/senhub-agent/agent-config.yaml
 </code></pre></div>
 <p>The command takes a timestamped backup of the original, splits globals into <code>agent.yaml</code>, probes into <code>probes.d/00-host.yaml</code>, and strategies into per-strategy files under <code>strategies.d/</code>. It then verifies the post-split data matches the original (and restores the backup on any mismatch). Comments from the monolithic file are NOT carried into the fragments — they live in the backup for reference. The command is idempotent: running it on an already-multi-file install reports "nothing to do" and exits 0.</p>
 <h2 id="service-management-commands">Service Management Commands<a class="headerlink" href="#service-management-commands" title="Permanent link">&para;</a></h2>
@@ -6331,21 +6431,21 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 </table>
 <h3 id="console-mode">Console Mode<a class="headerlink" href="#console-mode" title="Permanent link">&para;</a></h3>
 <p>The <code>run</code> command starts the agent interactively in the foreground (not as a service). This is useful for debugging:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run<span class="w"> </span>--verbose
-<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run<span class="w"> </span>--filter<span class="w"> </span>probe.veeam
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run<span class="w"> </span>--verbose
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>run<span class="w"> </span>--filter<span class="w"> </span>probe.veeam
 </code></pre></div>
 <p>All logs are printed to the console. Press Ctrl+C to stop.</p>
 <p>Use <code>--filter</code> to limit debug output to specific modules (see <a href="../cli/">CLI Reference</a>).</p>
 <h3 id="reaching-the-web-console-on-a-headless-server">Reaching the web console on a headless server<a class="headerlink" href="#reaching-the-web-console-on-a-headless-server" title="Permanent link">&para;</a></h3>
 <p><code>senhub-agent console --print</code> prints the console address, of the form
 <code>http://localhost:8080/web/{admin-key}/dashboard</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>console<span class="w"> </span>--print
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>console<span class="w"> </span>--print
 </code></pre></div>
 <p>The agent binds that HTTP endpoint to 127.0.0.1:8080 on its own host, so
 on a server without a desktop the printed address opens nothing. Forward
 the port over SSH from the workstation you browse from:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:127.0.0.1:8080<span class="w"> </span>user@agent-host
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>ssh<span class="w"> </span>-L<span class="w"> </span><span class="m">8080</span>:127.0.0.1:8080<span class="w"> </span>user@agent-host
 </code></pre></div>
 <p>With the tunnel open, paste the printed address into your own browser
 unchanged. If port 8080 is already taken on your workstation, forward
@@ -6358,10 +6458,10 @@ around.</p>
 </div>
 <h3 id="updating-the-agent">Updating the Agent<a class="headerlink" href="#updating-the-agent" title="Permanent link">&para;</a></h3>
 <p>Check for available updates:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>update<span class="w"> </span>--list
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>update<span class="w"> </span>--list
 </code></pre></div>
 <p>Install a specific version, named as <code>update --list</code> prints it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>update<span class="w"> </span>&lt;version&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>update<span class="w"> </span>&lt;version&gt;
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">A version named by hand can go backwards</p>
@@ -6376,28 +6476,28 @@ says so; uninstall the agent, then install the older MSI.</p>
 <h4 id="upgrading-from-the-zip">Upgrading from the ZIP<a class="headerlink" href="#upgrading-from-the-zip" title="Permanent link">&para;</a></h4>
 <p>Each ZIP carries a <code>README.txt</code> with these commands. A machine installed by the MSI or by a <code>.deb</code>/<code>.rpm</code> package is upgraded the same way it was installed (a newer MSI over the older one, or the package manager), never from the ZIP. A machine installed from the ZIP without access to the release server is upgraded by replacing the binary while the service is stopped; the configuration is kept.</p>
 <p>Windows, from an elevated PowerShell in the install folder:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">stop</span>
-<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="c"># copy the new senhub-agent.exe and senhub-console.exe over the old ones</span>
-<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="nb">start</span>
-<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">version</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">stop</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="c"># copy the new senhub-agent.exe and senhub-console.exe over the old ones</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="nb">start</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">version</span>
 </code></pre></div>
 <p>Linux:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>stop
-<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-o<span class="w"> </span>root<span class="w"> </span>-g<span class="w"> </span>root<span class="w"> </span>./senhub-agent<span class="w"> </span>/usr/local/bin/senhub-agent
-<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>start
-<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>version
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>stop
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>-o<span class="w"> </span>root<span class="w"> </span>-g<span class="w"> </span>root<span class="w"> </span>./senhub-agent<span class="w"> </span>/usr/local/bin/senhub-agent
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>start
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>version
 </code></pre></div>
 <h4 id="going-back-to-an-earlier-version-on-windows">Going back to an earlier version on Windows<a class="headerlink" href="#going-back-to-an-earlier-version-on-windows" title="Permanent link">&para;</a></h4>
 <p>The MSI does not downgrade. Installing an older MSI over a newer one fails with code 1603 and "A newer version of SenHub Agent is already installed", and leaves the installed agent and <code>%ProgramData%\SenHub\</code> untouched. Two ways back exist.</p>
 <p>Uninstall, then install the older MSI. Uninstalling deletes <code>%ProgramData%\SenHub\</code>, the agent key and the sealed secret store included, so copy that folder first and restore it once the older version is installed:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="nb">Stop-Service</span> <span class="n">senhub-agent</span>
-<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub-backup</span>
-<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="n">msiexec</span> <span class="p">/</span><span class="n">x</span> <span class="n">senhub-agent</span><span class="p">-&lt;</span><span class="n">newer-version</span><span class="p">&gt;</span><span class="n">-amd64</span><span class="p">.</span><span class="n">msi</span> <span class="p">/</span><span class="n">qn</span>
-<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="n">msiexec</span> <span class="p">/</span><span class="n">i</span> <span class="n">senhub-agent</span><span class="p">-&lt;</span><span class="n">older-version</span><span class="p">&gt;</span><span class="n">-amd64</span><span class="p">.</span><span class="n">msi</span> <span class="p">/</span><span class="n">qn</span>
-<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="nb">Stop-Service</span> <span class="n">senhub-agent</span>
-<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span>
-<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub-backup</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span>
-<a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a><span class="nb">Start-Service</span> <span class="n">senhub-agent</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="nb">Stop-Service</span> <span class="n">senhub-agent</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub-backup</span>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="n">msiexec</span> <span class="p">/</span><span class="n">x</span> <span class="n">senhub-agent</span><span class="p">-&lt;</span><span class="n">newer-version</span><span class="p">&gt;</span><span class="n">-amd64</span><span class="p">.</span><span class="n">msi</span> <span class="p">/</span><span class="n">qn</span>
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="n">msiexec</span> <span class="p">/</span><span class="n">i</span> <span class="n">senhub-agent</span><span class="p">-&lt;</span><span class="n">older-version</span><span class="p">&gt;</span><span class="n">-amd64</span><span class="p">.</span><span class="n">msi</span> <span class="p">/</span><span class="n">qn</span>
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="nb">Stop-Service</span> <span class="n">senhub-agent</span>
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span>
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub-backup</span> <span class="n">C</span><span class="p">:\</span><span class="n">ProgramData</span><span class="p">\</span><span class="n">SenHub</span>
+<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a><span class="nb">Start-Service</span> <span class="n">senhub-agent</span>
 </code></pre></div>
 <p>The copy holds the agent key and the secrets: delete it once the agent runs. The agent key does not change, so PRTG and the other consumers need no change.</p>
 <p>Or replace the binaries with the older version's ZIP. Stop the service, copy the older <code>senhub-agent.exe</code> and <code>senhub-console.exe</code> over the installed ones in <code>C:\Program Files\SenHub Agent\</code>, and start the service again. The configuration is kept. Windows still lists the newer MSI version, so the next upgrade needs an MSI newer than that one. If <code>auto_update.enabled</code> is <code>true</code>, set it to <code>false</code> while the older binary runs, or the agent installs the newer MSI again.</p>
@@ -6421,22 +6521,22 @@ says so; uninstall the agent, then install the older MSI.</p>
 </ol>
 <h2 id="uninstallation">Uninstallation<a class="headerlink" href="#uninstallation" title="Permanent link">&para;</a></h2>
 <p><strong>Windows (MSI install):</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>msiexec /x senhub-agent-<span class="p">&lt;</span>version<span class="p">&gt;</span>-amd64.msi /qn
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>msiexec /x senhub-agent-<span class="p">&lt;</span>version<span class="p">&gt;</span>-amd64.msi /qn
 </code></pre></div></p>
 <p>Or use <strong>Apps &amp; features</strong> / <strong>Programs and Features</strong> interactively.</p>
 <p>Uninstalling removes the whole <code>%ProgramData%\SenHub\</code> tree — configuration, sealed secret store, license, and the transient <code>logs\</code> and <code>update\</code> folders — so removing the product leaves the machine clean, whether you uninstall from <strong>Apps &amp; features</strong> or with <code>msiexec /x</code>. A later fresh install then starts from the installer's inputs (licence, port) rather than a stale kept configuration.</p>
 <p>This is not recoverable. To move a host to a newer version while keeping its licence and configuration, <strong>upgrade in place</strong> (install the newer MSI over the older one) instead of uninstalling: an in-place major upgrade preserves everything under <code>%ProgramData%\SenHub\</code>.</p>
 <p><code>PURGE_DATA</code> is accepted for backward compatibility but no longer changes anything, since a genuine uninstall already removes the full tree.</p>
 <p><strong>Windows (ZIP install):</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">stop</span>
-<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">uninstall</span>
-<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="nb">cd </span><span class="p">\</span>
-<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">stop</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="p">.\</span><span class="n">senhub-agent</span><span class="p">.</span><span class="n">exe</span> <span class="n">uninstall</span>
+<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="nb">cd </span><span class="p">\</span>
+<a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="nb">Remove-Item</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">C</span><span class="p">:\</span><span class="n">SenHub</span>
 </code></pre></div></p>
 <p><code>uninstall</code> does not delete the folder the ZIP was extracted to: the running binary cannot remove itself. Delete it by hand once the service is gone, as above.</p>
 <p><strong>Linux:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>stop
-<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>uninstall
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>stop
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>uninstall
 </code></pre></div></p>
 <p>The <code>uninstall</code> command asks for confirmation (<code>--yes</code> skips it), stops the service, removes the service registration, and deletes the whole configuration directory: <code>agent.yaml</code>, <code>probes.d/</code>, <code>strategies.d/</code>, <code>certs/</code>, the logs and the sealed secret store, which holds the agent key and every credential the agent sealed.</p>
 <div class="admonition warning">
