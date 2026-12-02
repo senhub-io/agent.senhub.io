@@ -1485,33 +1485,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
     
@@ -1526,10 +1499,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1547,8 +1520,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4104,10 +4077,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -4125,8 +4098,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4179,34 +4152,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -5045,7 +4990,7 @@ else is a parameter.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>senhub-agent<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>-e<span class="w"> </span><span class="nv">OTLP_BEARER_TOKEN</span><span class="o">=</span>&lt;your<span class="w"> </span>token&gt;<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>-v<span class="w"> </span>senhub-state:/var/lib/senhub-agent<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>ghcr.io/senhub-io/senhub-agent:0.7.2
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>ghcr.io/senhub-io/senhub-agent:0.7.1
 </code></pre></div>
 <p>That is the whole of it for a first run: one variable, one mount.</p>
 <p>Podman runs the same image with the same command; see
@@ -5103,7 +5048,7 @@ unless you choose otherwise, and the log file is written to
 <h3 id="azure-files-smb-or-nfs">Azure Files: SMB or NFS<a class="headerlink" href="#azure-files-smb-or-nfs" title="Permanent link">&para;</a></h3>
 <p>From 0.6.3 the agent is tested with the state directory (<code>/var/lib/senhub-agent</code>) and the configuration directory (<code>/etc/senhub-agent</code>) on an Azure Files SMB share mounted by Container Apps. An SMB share sets file modes and owners from its mount options and refuses <code>chmod</code> and <code>chown</code>; the agent skips a refused <code>chmod</code>/<code>chown</code>, seals secrets, keeps its identity (agent key, instance id), the logs queue, and the probe bookmarks in the state directory, and places its local status socket in a private directory under the temp directory because SMB has no Unix sockets.</p>
 <p>Use SMB. It is the default Azure Files protocol on Container Apps and the tested one. NFS shares on Azure Files require a premium storage account and a virtual network; they are not tested with the agent.</p>
-<p>Size the share from the queues: logs are capped by <code>SENHUB_LOG_QUEUE_MAX_BYTES</code> (default 128 MiB), metrics by <code>SENHUB_METRIC_QUEUE_MAX_BYTES</code> (256 MiB) and traces by <code>SENHUB_TRACE_QUEUE_MAX_BYTES</code> (64 MiB), each with a 24 h retention. Plan the share accordingly, half a GiB per collector. A queued line takes about 290 bytes on disk: the default 128 MiB holds a 3-hour backend outage up to about 43 lines per second (measured: 3 hours at 20 lines per second, no line lost or duplicated, the backlog drained in about two minutes after recovery). For a busier collector, raise <code>SENHUB_LOG_QUEUE_MAX_BYTES</code> to rate × outage × 300 bytes; the <code>records.volume</code> metric of the Container Apps probe gives the rate.</p>
+<p>Size the share from the logs queue: it is capped by <code>SENHUB_LOG_QUEUE_MAX_BYTES</code> (default 128 MiB) with a 24 h retention. Plan the share accordingly, a few hundred MiB per collector. A queued line takes about 290 bytes on disk: the default 128 MiB holds a 3-hour backend outage up to about 43 lines per second (measured: 3 hours at 20 lines per second, no line lost or duplicated, the backlog drained in about two minutes after recovery). For a busier collector, raise <code>SENHUB_LOG_QUEUE_MAX_BYTES</code> to rate × outage × 300 bytes; the <code>records.volume</code> metric of the Container Apps probe gives the rate.</p>
 <p>Use one collector per share directory. Two agents must not share the same state directory.</p>
 <p>Setting <code>uid</code>/<code>gid</code> in the share mount options so files belong to the agent's account is not tested yet.</p>
 <h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
@@ -5180,12 +5125,6 @@ reads them, so they apply with a configuration of your own too (see
 <td>Host metadata the Zabbix autoregistration action matches</td>
 </tr>
 <tr>
-<td><code>SENHUB_ZABBIX_HOSTNAME</code></td>
-<td>No</td>
-<td>the container's host name</td>
-<td>Name the container registers under in Zabbix. Set it on a platform that renames the container on every deployment (Azure Container Apps, Kubernetes), or each deployment registers as a new Zabbix host. Run one replica per name: two replicas under one name would interleave their values. Read when the configuration is first written, like the other variables of this table</td>
-</tr>
-<tr>
 <td><code>SENHUB_HTTP_PORT</code></td>
 <td>No</td>
 <td><code>8080</code></td>
@@ -5213,7 +5152,7 @@ reads them, so they apply with a configuration of your own too (see
 <td><code>SENHUB_LOG_QUEUE</code></td>
 <td>No</td>
 <td><code>true</code></td>
-<td><code>false</code> stops the agent keeping failed log batches (and the checkpoint) on disk during an OTLP outage</td>
+<td><code>false</code> stops the agent keeping failed log batches on disk during an OTLP outage</td>
 </tr>
 <tr>
 <td><code>SENHUB_LOG_QUEUE_RETENTION</code></td>
@@ -5225,43 +5164,7 @@ reads them, so they apply with a configuration of your own too (see
 <td><code>SENHUB_LOG_QUEUE_MAX_BYTES</code></td>
 <td>No</td>
 <td><code>134217728</code> (128 MiB)</td>
-<td>Disk cap of the logs queue, in bytes or with a suffix (<code>64MiB</code>). The queue lives in the state directory: put it on a persistent volume (a File Share on Container Apps) for logs to survive a restart; see <a href="../otlp/#logs-metrics-and-traces-survive-an-outage">Logs, metrics and traces survive an outage</a></td>
-</tr>
-<tr>
-<td><code>SENHUB_METRIC_QUEUE</code></td>
-<td>No</td>
-<td><code>true</code></td>
-<td><code>false</code> stops the agent keeping failed metric pushes on disk during an OTLP outage</td>
-</tr>
-<tr>
-<td><code>SENHUB_METRIC_QUEUE_RETENTION</code></td>
-<td>No</td>
-<td><code>24h</code></td>
-<td>Age after which a queued metrics request is dropped; <code>0</code> = no limit</td>
-</tr>
-<tr>
-<td><code>SENHUB_METRIC_QUEUE_MAX_BYTES</code></td>
-<td>No</td>
-<td><code>268435456</code> (256 MiB)</td>
-<td>Disk cap of the metrics queue, in bytes or with a suffix (<code>512MiB</code>)</td>
-</tr>
-<tr>
-<td><code>SENHUB_TRACE_QUEUE</code></td>
-<td>No</td>
-<td><code>true</code></td>
-<td><code>false</code> stops the agent keeping failed trace exports on disk during an OTLP outage</td>
-</tr>
-<tr>
-<td><code>SENHUB_TRACE_QUEUE_RETENTION</code></td>
-<td>No</td>
-<td><code>24h</code></td>
-<td>Age after which a queued traces request is dropped; <code>0</code> = no limit</td>
-</tr>
-<tr>
-<td><code>SENHUB_TRACE_QUEUE_MAX_BYTES</code></td>
-<td>No</td>
-<td><code>67108864</code> (64 MiB)</td>
-<td>Disk cap of the traces queue, in bytes or with a suffix (<code>128MiB</code>)</td>
+<td>Disk cap of the logs queue, in bytes or with a suffix (<code>64MiB</code>). The queue lives in the state directory: put it on a persistent volume (a File Share on Container Apps) for logs to survive a restart; see <a href="../otlp/#logs-survive-an-outage">Logs survive an outage</a></td>
 </tr>
 <tr>
 <td><code>SENHUB_HOST_ID</code></td>
@@ -5370,7 +5273,7 @@ startup, so a container that ignores your variables tells you why.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>senhub-agent<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>-v<span class="w"> </span>/srv/senhub/conf:/etc/senhub-agent<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-v<span class="w"> </span>senhub-state:/var/lib/senhub-agent<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>ghcr.io/senhub-io/senhub-agent:0.7.2
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span>ghcr.io/senhub-io/senhub-agent:0.7.1
 </code></pre></div>
 <p>Your configuration wins completely, and that includes the agent key
 under <code>agent: key:</code>. The entrypoint does not touch it, so a

@@ -1292,33 +1292,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -1337,10 +1310,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1358,8 +1331,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4128,10 +4101,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -4149,8 +4122,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4203,34 +4176,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -5085,11 +5030,6 @@
 
 
 <p><img src="../../assets/probe-logos/azure_container_apps.svg" alt="" class="probe-page-logo probe-page-logo-si"></p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>License: Pro</strong> - Requires a Pro or Enterprise license.</p>
-<p>Shipped in the <code>senhub-agent</code> edition only (package or MSI); the <code>senhub-agent-oss</code> edition does not contain this probe, nor <code>senhub-agent check azure</code>, which answers <code>unknown command or flag "check"</code> there.</p>
-</div>
 <h1 id="azure-container-app-jobs">Azure Container App Jobs<a class="headerlink" href="#azure-container-app-jobs" title="Permanent link">&para;</a></h1>
 <p><strong>Type:</strong> <code>azure_container_app_jobs</code> · <strong>Tier:</strong> Pro · <strong>Platforms:</strong> any</p>
 <p>The Azure Container App Jobs probe watches one job: whether its executions ran, whether they worked, how long they took, and what they wrote. One instance per job.</p>
@@ -5499,7 +5439,7 @@ carrying the four application actions needs these three added to it.</p>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">discovery</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 </code></pre></div>
 <h2 id="checking-the-setup">Checking the setup<a class="headerlink" href="#checking-the-setup" title="Permanent link">&para;</a></h2>
-<p><code>senhub-agent check azure</code> (in the <code>senhub-agent</code> edition only, like the Azure probes) verifies, without changing anything, that the credentials of the configured Azure probes (<code>azure_container_apps</code> and <code>azure_container_app_jobs</code>) can do what the probes need. It prints one verdict per line and never prints a secret. It reads the installed configuration and the sealed secrets it references, so run it with <code>sudo</code> (or as the agent's service account) on Linux, and from an administrator prompt on Windows.</p>
+<p><code>senhub-agent check azure</code> verifies, without changing anything, that the credentials of the configured Azure probes (<code>azure_container_apps</code> and <code>azure_container_app_jobs</code>) can do what the probes need. It prints one verdict per line and never prints a secret.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w">               </span><span class="c1"># every enabled Azure probe in the installed configuration</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>--probe<span class="w"> </span>caj<span class="w">   </span><span class="c1"># one probe, by name</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>/path/to/agent.yaml

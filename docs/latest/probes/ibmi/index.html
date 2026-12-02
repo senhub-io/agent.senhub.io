@@ -1292,33 +1292,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -1337,10 +1310,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1358,8 +1331,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3925,10 +3898,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -3946,8 +3919,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4000,34 +3973,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -4780,7 +4725,7 @@
 <h1 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h1>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:1527931df4c70a2a2b78dac82e72522667fc583685804a06aa23b149b46357e2 -->
+<!-- sha256:731b1690e06be61fdba19265a4f5f0c8fe4230584dab5d0fd1da8e5157b6ad47 -->
 
 <table>
 <thead>
@@ -4887,18 +4832,6 @@
 <td>No</td>
 <td><code>30</code></td>
 <td>History log (QHST) messages below this severity (0-99) are not collected; the default 30 keeps warnings and above (OTel WARN), 0 keeps every message for a full audit, and a busy partition logs thousands of messages a minute</td>
-</tr>
-<tr>
-<td><code>journal_receiver_series</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>Send the size, threshold, entry and pending-transaction series of each attached journal receiver; off, only the attached-receivers total is sent</td>
-</tr>
-<tr>
-<td><code>output_queue_writers</code></td>
-<td>No</td>
-<td><code>false</code></td>
-<td>Send the writers series of each non-empty output queue; the file counts are always sent</td>
 </tr>
 <tr>
 <td><code>environment</code></td>
@@ -5392,7 +5325,7 @@ message remains visible there through the jobs-by-status count.</p>
 <td><code>senhub.ibmi.journal_receiver.size</code></td>
 <td><code>By</code></td>
 <td><code>ibmi.receiver.name</code></td>
-<td>Journal receiver size; sent only with <code>journal_receiver_series: true</code></td>
+<td>Journal receiver size</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.journal_receiver.attached</code></td>
@@ -5625,12 +5558,6 @@ message remains visible there through the jobs-by-status count.</p>
 <td><code>s</code></td>
 <td><code>ibmi.collector</code></td>
 <td>Unix timestamp of the last successful collection</td>
-</tr>
-<tr>
-<td><code>senhub.ibmi.collector.rows_left_out</code></td>
-<td><code>{row}</code></td>
-<td><code>ibmi.collector</code></td>
-<td>Rows a capped collector matched beyond its 200-row cap and did not read; sent for each capped collector: <code>asp</code>, <code>memory_pool</code>, <code>subsystem</code>, <code>msgw_job</code>, <code>disk_status</code>, <code>http_server</code>, <code>jvm</code>, <code>license</code>, <code>media_library</code>, <code>watch_info</code>, <code>netstat_listener</code>, <code>journal_receiver</code>, <code>journal_info</code>, <code>library_list</code>, <code>netstat_interface</code>, <code>ptf_group</code>, <code>scheduled_job</code>, <code>job_queue</code> and <code>output_queue</code>; for <code>user_profile</code>, the privileged profiles beyond the first 200</td>
 </tr>
 </tbody>
 </table>
@@ -6304,7 +6231,7 @@ series' tags.</p>
 <td><code>ibmi.output_queue.writers_count</code></td>
 <td queue_name>Output Queue Writers —</td>
 <td>#</td>
-<td>Writers started against this output queue; sent only with output_queue_writers: true</td>
+<td>Writers started against this output queue</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.spooled_file.count</code></td>
@@ -6542,7 +6469,7 @@ series' tags.</p>
 <td><code>ibmi.journal_receiver.size_kb</code></td>
 <td receiver>Receiver Size —</td>
 <td>KB</td>
-<td>Size of this journal receiver; sent only with journal_receiver_series: true</td>
+<td>Size of this journal receiver</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.journal_receiver.attached</code></td>
@@ -6556,21 +6483,21 @@ series' tags.</p>
 <td><code>ibmi.journal_receiver.threshold_kb</code></td>
 <td receiver>Receiver Threshold —</td>
 <td>KB</td>
-<td>Size at which the system raises the receiver threshold message, as configured — not a measurement; sent only with journal_receiver_series: true</td>
+<td>Size at which the system raises the receiver threshold message, as configured — not a measurement</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.journal_receiver.entries</code></td>
 <td><code>ibmi.journal_receiver.entries_count</code></td>
 <td receiver>Receiver Entries —</td>
 <td>#</td>
-<td>Journal entries held by this attached receiver; sent only with journal_receiver_series: true</td>
+<td>Journal entries held by this attached receiver</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.journal_receiver.pending_transactions</code></td>
 <td><code>ibmi.journal_receiver.pending_transactions</code></td>
 <td receiver>Receiver Pending Transactions —</td>
 <td>#</td>
-<td>Transactions still open against this attached receiver; sent only with journal_receiver_series: true</td>
+<td>Transactions still open against this attached receiver</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.tcp.connections.established</code></td>
@@ -7285,13 +7212,6 @@ series' tags.</p>
 <td collector>Collector Last Success —</td>
 <td>s</td>
 <td>Unix time of this collector's last successful run</td>
-</tr>
-<tr>
-<td><code>senhub.ibmi.collector.rows_left_out</code></td>
-<td><code>ibmi.collector.rows_left_out</code></td>
-<td collector>Collector Rows Left Out —</td>
-<td>#</td>
-<td>Rows this collector's query matched beyond its 200-row cap in the last run, and did not read; 0 when nothing was left out</td>
 </tr>
 <tr>
 <td><code>senhub.ibmi.collector.window_lag</code></td>

@@ -1292,33 +1292,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -1337,10 +1310,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1358,8 +1331,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1614,17 +1587,6 @@
     <span class="md-ellipsis">
       
         Example Configurations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#per-edge-connection-metrics-linux" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-edge connection metrics (Linux)
       
     </span>
   </a>
@@ -4551,10 +4513,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -4572,8 +4534,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4626,34 +4588,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -5417,17 +5351,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#per-edge-connection-metrics-linux" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-edge connection metrics (Linux)
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6026,7 +5949,7 @@
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:bc6edcd5323d14e2eb29151f2f98e6bff80ff9cac7e9777a7ed23a7ae43237fd -->
+<!-- sha256:8f603a6b775e2b27430e4ce93333cdd4fa729ef191812e43a2cad3adf4fff6b8 -->
 
 <table>
 <thead>
@@ -6056,12 +5979,6 @@
 <td><code>false</code></td>
 <td>Add the primary interface address as a per-series IP label; false keeps dynamic address changes from creating new series, true restores the previous IP tag.</td>
 </tr>
-<tr>
-<td><code>tcp_stats</code></td>
-<td>No</td>
-<td><code>true</code></td>
-<td>Collect host-wide TCP counters (connections by state, opens, failures, resets, retransmissions, listen overflows); false leaves only the per-interface metrics.</td>
-</tr>
 </tbody>
 </table>
 <!-- schema:params:end -->
@@ -6081,9 +5998,6 @@
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 </code></pre></div></p>
-<h3 id="per-edge-connection-metrics-linux">Per-edge connection metrics (Linux)<a class="headerlink" href="#per-edge-connection-metrics-linux" title="Permanent link">&para;</a></h3>
-<p>When <code>tcp_stats</code> is on and the host dependency source is enabled (<code>entities.depends_on_enabled</code>), the probe also reports, for each outbound dependency the agent publishes, the telemetry of the sockets behind it: <code>senhub.connection.rtt</code> (mean smoothed round-trip time, in seconds, over the edge's established connections), <code>senhub.connection.retransmits</code> (segments retransmitted) and <code>senhub.connection.io</code> (bytes, with <code>network.io.direction</code> = <code>transmit</code> or <code>receive</code>). The two counters only grow for as long as the edge exists, although the connections behind it come and go; a connection first seen by the agent counts with the bytes it had already exchanged.</p>
-<p>Each series carries the keys of the dependency edge and nothing else: <code>service.instance.id</code>, <code>server.address</code>, <code>server.port</code>, <code>network.transport</code>, plus <code>host.id</code> when the target is a service on this host. The client port is never an attribute. A dependency excluded by the privacy filter, or not yet published, has no metrics, and its series stop when the dependency is retired. Other platforms report nothing.</p>
 <h2 id="interface-detection">Interface Detection<a class="headerlink" href="#interface-detection" title="Permanent link">&para;</a></h2>
 <p>The probe automatically detects and monitors valid network interfaces based on platform-specific criteria:</p>
 <h3 id="windows">Windows<a class="headerlink" href="#windows" title="Permanent link">&para;</a></h3>
@@ -6554,90 +6468,6 @@ series' tags.</p>
 <td>Network {interface} Receive Discards</td>
 <td>#</td>
 <td>Inbound packets per second discarded even though no errors were detected</td>
-</tr>
-<tr>
-<td><code>system.network.connection.count</code></td>
-<td><code>tcp_connections</code></td>
-<td state>TCP Connections</td>
-<td>#</td>
-<td>TCP connections of the host in each state</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.connections.opened</code></td>
-<td><code>tcp_active_opens</code></td>
-<td>TCP Active Opens</td>
-<td>#</td>
-<td>Cumulative number of active TCP opens since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.connections.opened</code></td>
-<td><code>tcp_passive_opens</code></td>
-<td>TCP Passive Opens</td>
-<td>#</td>
-<td>Cumulative number of passive TCP opens since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.connections.failed</code></td>
-<td><code>tcp_attempt_fails</code></td>
-<td>TCP Attempt Fails</td>
-<td>#</td>
-<td>Cumulative number of failed TCP connection attempts since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.connections.reset</code></td>
-<td><code>tcp_estab_resets</code></td>
-<td>TCP Established Resets</td>
-<td>#</td>
-<td>Cumulative number of TCP resets on established connections since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.segments.retransmitted</code></td>
-<td><code>tcp_retrans_segs</code></td>
-<td>TCP Retransmitted Segments</td>
-<td>#</td>
-<td>Cumulative number of retransmitted TCP segments since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.resets.sent</code></td>
-<td><code>tcp_out_rsts</code></td>
-<td>TCP Outbound Resets</td>
-<td>#</td>
-<td>Cumulative number of TCP reset segments sent since host start</td>
-</tr>
-<tr>
-<td><code>senhub.system.network.tcp.listen.overflows</code></td>
-<td><code>tcp_listen_overflows</code></td>
-<td>TCP Listen Overflows</td>
-<td>#</td>
-<td>Cumulative number of TCP listen queue overflows since host start</td>
-</tr>
-<tr>
-<td><code>senhub.connection.rtt</code></td>
-<td><code>edge_rtt</code></td>
-<td>Edge RTT {service.instance.id} to {server.address}:{server.port}</td>
-<td>s</td>
-<td>Mean smoothed round-trip time of the established TCP connections of one outbound dependency edge, in seconds</td>
-</tr>
-<tr>
-<td><code>senhub.connection.retransmits</code></td>
-<td><code>edge_retransmits</code></td>
-<td>Edge Retransmits {service.instance.id} to {server.address}:{server.port}</td>
-<td>#</td>
-<td>Cumulative TCP segments retransmitted on one outbound dependency edge</td>
-</tr>
-<tr>
-<td><code>senhub.connection.io</code></td>
-<td><code>edge_bytes_sent</code></td>
-<td>Edge Bytes Sent {service.instance.id} to {server.address}:{server.port}</td>
-<td>bytes</td>
-<td>Cumulative bytes sent on one outbound dependency edge</td>
-</tr>
-<tr>
-<td><code>senhub.connection.io</code></td>
-<td><code>edge_bytes_received</code></td>
-<td>Edge Bytes Received {service.instance.id} to {server.address}:{server.port}</td>
-<td>bytes</td>
-<td>Cumulative bytes received on one outbound dependency edge</td>
 </tr>
 </tbody>
 </table>
