@@ -1,0 +1,5074 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The OpenTelemetry-native infrastructure agent — documentation: installation, configuration, probes, outputs (PRTG, Nagios, Zabbix, Prometheus, OTLP) and release notes.">
+      
+      
+      
+        <link rel="canonical" href="https://agent.senhub.io/docs/latest/whats-new/0.7.2/">
+      
+      
+        <link rel="prev" href="../next/">
+      
+      
+        <link rel="next" href="../0.7.1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>0.7.2 - SenHub Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#072-2026-12-02" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://agent.senhub.io/" title="SenHub Agent" class="md-header__button md-logo" aria-label="SenHub Agent" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SenHub Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0.7.2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/senhub-io/senhub-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    senhub-io/senhub-agent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://agent.senhub.io/" title="SenHub Agent" class="md-nav__button md-logo" aria-label="SenHub Agent" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    SenHub Agent
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/senhub-io/senhub-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    senhub-io/senhub-agent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../presentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloading and verifying releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploying at scale
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deploying at scale
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/windows-intune-gpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows: Intune, GPO, SCCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/cloud-init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cloud-init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kubernetes-helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes (Helm) reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/helm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../podman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Podman reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deploying/podman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Podman runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../secret-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secret store
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../http-https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP / HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nagios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nagios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../zabbix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zabbix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../web-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    License
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/agreement-fr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contrat de licence (français, fait foi)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/agreement-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License agreement (English translation)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Third-party components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus / VictoriaMetrics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prometheus / VictoriaMetrics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prometheus/metrics-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alert rules and dashboards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../otlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OTLP / OpenTelemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../opamp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpAMP remote management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/cpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/logicaldisk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logical disk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/linux-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/windows-eventlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Event Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/filetail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File tail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/systemd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systemd Units
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/windows-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/chrony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chrony (NTP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ntp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NTP (direct)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/os-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS Updates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/smart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S.M.A.R.T. Disk Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ipmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPMI / BMC Sensors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/nvidia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA GPU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/modbus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modbus TCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/icmp-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICMP check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/http-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP check
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/tcp-dial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP dial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/dns-latency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS latency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/snmp-poll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP poll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/snmp-trap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SNMP trap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/otlp-receiver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OTLP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/prometheus-scrape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus scrape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/exec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/citrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/netscaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NetScaler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/redfish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redfish
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/powerstore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dell PowerStore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ibmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IBM i / AS400
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/mssql_ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Server AlwaysOn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/oracle_enterprise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle Database (Enterprise)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/hyperv_ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V HA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/vsphere_ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VMware vSphere HA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ad_hybrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure AD Connect Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/exchange_online/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exchange Online
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/azure_container_apps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container Apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/azure_container_app_jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Container App Jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/azure_monitor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Monitor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/azure_log_query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Log Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/entra_id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microsoft Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/syslog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syslog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/event/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ping-webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ping WebApp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/load-webapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load WebApp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ping-gateway/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ping gateway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/wifi-signal-strength/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi signal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/veeam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veeam Backup & Replication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/mysql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MySQL / MariaDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/mssql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microsoft SQL Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/mongodb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MongoDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oracle Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/redis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis / Valkey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/cassandra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache Cassandra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/couchdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CouchDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/clickhouse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClickHouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/elasticsearch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Elasticsearch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/opensearch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenSearch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/solr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache Solr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/influxdb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InfluxDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/memcached/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memcached
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/apache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache HTTP Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/nginx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nginx
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/haproxy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HAProxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/envoy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Envoy Proxy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/php-fpm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PHP-FPM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/varnish/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Varnish Cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/tomcat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache Tomcat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/wildfly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WildFly / JBoss
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/rabbitmq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RabbitMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/activemq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache ActiveMQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/nats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NATS Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/pulsar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache Pulsar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/kubernetes_logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes pod logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/kubelet_stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubelet stats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Swarm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox VE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/hyperv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hyper-V
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/ceph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ceph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/consul/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/zookeeper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache ZooKeeper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/jenkins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jenkins CI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/unifi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UniFi Controller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's new
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    What's new
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../next/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.7.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.4.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.4.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.4.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.3.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.2.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.2.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.2.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.2.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/senhub-io/senhub-agent/edit/dev/docs/user-guide/docs/whats-new/0.7.2.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="072-2026-12-02">0.7.2 — 2026-12-02<a class="headerlink" href="#072-2026-12-02" title="Permanent link">&para;</a></h1>
+<p>0.7.2 makes the SNMP topology steadier: a device that stops answering or returns a truncated interface table is no longer removed, turning LLDP on no longer changes a device's key, Cisco CDP links reach the map and failed table reads are counted. The agent keeps metrics, traces and events across a collector or intake outage, and OTLP exports each measurement once, at the time it was taken. OpAMP (Enterprise) lets a fleet server adopt a local probe, deliver sealed secrets and licences, and drive the update; <code>.deb</code> and <code>.rpm</code> installs gain a root unit that installs the version the service asks for, and a new Windows MSI install updates itself. IBM i reads are bounded, the topology carries installed software and service run state, an optional eBPF helper names the processes behind other users' connections, and a new licence takes effect without a restart. Read the <strong>Before you upgrade</strong> entries first: they cover IBM i series now off by default, PRTG sensors turning Warning when their target is down, OTLP series that no longer change at an OS update, and Linux CPU usage over the whole probe interval.</p>
+<ul>
+<li>
+<p><strong>SNMP topology: a device that stops answering is no longer deleted.</strong> After three failed sweeps the agent sent an explicit deletion for the device, its interfaces and addresses, so a few minutes of outage (a reboot, an ACL, a lost management link) removed it and its links from the map, then recreated them. The agent now stops reporting it without a deletion: the consumer (Toise) expires its entities at the interval they were announced with, as a silent producer, and a device that answers again before that keeps its history. A deletion is still sent when the target is removed from the configuration. The same rule applies to a host's dependency view when it can no longer be read.</p>
+</li>
+<li>
+<p><strong>SNMP topology: turning LLDP on no longer changes a device's identity.</strong> A polled device's MAC identity came from its own LLDP table, so enabling LLDP gave it a new key and its entities were retired and recreated. The device is now keyed on a MAC read over SNMP (the bridge address, or else the hardware address of its first physical Ethernet interface); the LLDP chassis MAC stays a reported attribute. A device whose bridge address changes under the same engine ID (a stack master change, a replaced module) keeps its key. After the upgrade from an earlier version, a device whose key changes is announced once: a <code>same_as</code> link from the new key to the old one, then the retirement of the old one. A fresh install announces nothing, and an old key shared by two devices (an engine ID copied with a configuration) is never migrated. When two polled devices answer the same identifying value (lab images with one bridge address, a copied engine ID), neither is keyed on it: each takes the next value it answers, and the decision is kept across restarts. See <a href="../../probes/snmp-poll/">identity</a>.</p>
+</li>
+<li>
+<p><strong>Entities: a change to a link's own attributes is sent at once.</strong> The agent re-sends an entity when its state changes, and otherwise at the 15-minute refresh. A change limited to the attributes of one of its links (the <code>basis</code> of a <code>same_as</code>) did not count as a change, so it waited for the refresh. For the key migration above, that refresh could fall in the same cycle as the retirement of the old key, and the consumer then never saw the migration link. Such a change is now sent at the next cycle; an entity that does not change is not sent more often.</p>
+</li>
+<li>
+<p><strong><code>senhub-agent console</code> no longer sends the administration key to an unverified address.</strong> To tell whether the running agent serves the console, the command probed <code>https://localhost:&lt;port&gt;/web/&lt;administration key&gt;/</code> without checking the certificate, so a local program holding that port while the agent was stopped could read the key. The probe now uses a placeholder key: an unregistered route still answers 404, and a registered one refuses the placeholder.</p>
+</li>
+<li>
+<p><strong>SNMP topology: an incomplete interface read no longer removes a device's ports.</strong> When the interface table of a polled or discovered device came back truncated, or its walk failed, the sweep took what it read as the whole table: the missing ports were removed from the map, then recreated at the next sweep, with every link on them. A table that suddenly loses more than half its rows, or does not read, is now held for one sweep and the previous view kept; the same read on the next sweep is accepted as a real change. Each such read counts in <code>senhub.snmp.topology.walk_failures{table="ifmib"}</code>.</p>
+</li>
+<li>
+<p><strong>SNMP topology: the interfaces are read before the large tables.</strong> A topology sweep has a time budget; past it, the remaining walks are skipped. The interface table was read after LLDP, CDP and the routing table, so a device with a large routing table could come out of a sweep with no interfaces at all. The sweep now reads the interfaces and addresses first, after one small read that shows the device answers.</p>
+</li>
+<li>
+<p><strong>SNMP topology: Cisco CDP links reach the map.</strong> <code>snmp_poll</code> now reads the CDP neighbour table beside LLDP, so a segment where only CDP runs is drawn. A CDP neighbour is linked once the agent polls that device too, matched by serial, <code>sysName</code> or management address and by port name, and only when the match is unique. The port matches whether the neighbour announces its long name (<code>Ethernet0/3</code>, <code>GigabitEthernet1/0/24</code>) or the short one the device uses as <code>ifName</code> (<code>Et0/3</code>, <code>Gi1/0/24</code>), with or without an interface selection; its management address seeds the discovery crawl meanwhile. A neighbour not yet matched marks its local interface <code>senhub.link.peer_state = unread</code> and is counted by <code>senhub.snmp.cdp.unresolved</code>. A link LLDP already reports is not drawn twice.</p>
+</li>
+<li>
+<p><strong>SNMP topology: failed table reads are counted.</strong> <code>senhub.snmp.topology.walk_failures</code> counts, per target and per table (<code>lldp</code>, <code>cdp</code>, <code>routes</code>, <code>ifmib</code>, <code>ipaddr</code>, <code>fdb</code>, <code>arp</code>), the topology walks that failed since the agent started. For <code>ifmib</code> it also counts every sweep whose interface table came back reduced (more than half its rows missing), even when the walk itself reported no error. A failed LLDP or CDP walk leaves the device without those links until the next successful read, so this counter shows how often that happens.</p>
+</li>
+<li>
+<p><strong>IBM i: bounded reads, and a count of what is left out.</strong> The <code>asp</code>, <code>memory_pool</code>, <code>subsystem</code>, <code>msgw_job</code>, <code>disk_status</code>, <code>http_server</code>, <code>jvm</code>, <code>license</code>, <code>media_library</code>, <code>watch_info</code>, <code>netstat_listener</code>, <code>journal_receiver</code>, <code>journal_info</code>, <code>library_list</code>, <code>netstat_interface</code>, <code>ptf_group</code>, <code>scheduled_job</code>, <code>job_queue</code> and <code>output_queue</code> collectors read at most 200 rows per cycle, always the same ones (sorted on a stable key), and <code>senhub.ibmi.collector.rows_left_out</code> says, per collector, how many rows were beyond the cap. Their totals (disk units, HTTP servers, JVMs, installed products, media devices, watch sessions, listeners, attached receivers, journals, libraries, PTF groups, scheduled jobs, job and output queues), the job and spooled-file sums, and the per-state counts still count every row, computed by the query; the rows read take the first ones of every state, so no state drops out. The <code>user_profile</code> collector no longer reads every profile: the query computes its totals and counts, and returns only the privileged profiles, at most 200, whose series are unchanged. On a partition under 200 of each, nothing changes and the count stays 0.</p>
+</li>
+<li>
+<p><strong>Before you upgrade (IBM i): per-receiver journal series and per-queue writer series are off by default.</strong> On a partition with many journals and output queues these series made up a large share of the probe's series. The <code>journal_receiver</code> collector now sends only <code>ibmi.journal_receiver.attached_total</code> unless <code>journal_receiver_series: true</code> is set; the size, threshold, entry and pending-transaction series of each receiver come back with it. The <code>output_queue</code> collector no longer sends <code>ibmi.output_queue.writers_count</code> unless <code>output_queue_writers: true</code> is set; the file counts per queue and the totals are unchanged. To keep the series you had, add these keys to the probe:</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ibmi-prod</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ibmi</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nt">journal_receiver_series</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">output_queue_writers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<ul>
+<li><strong>Before you upgrade (PRTG): a sensor whose target is down turns Warning.</strong> A probe that runs but whose last check failed, an <code>http_check</code> on a closed port or a database refusing the login, now shows the failure everywhere instead of green: the PRTG sensor turns Warning with the cause as its text (<code>Target down: timeout</code>); the Nagios answer is WARNING with the cause, or keeps CRITICAL with the cause added when every target is down; <code>senhub-agent status</code> lists the probe as <code>target_down</code> with the cause and the agent as <code>degraded</code>; the console names the cause; and the new <code>senhub.agent.probes.target_down</code> series counts such probes. Sensors that were green with a failing target turn Warning after the upgrade, and stay so until the device answers again. To keep them as before, turn the option off in the <code>http</code> output, in <code>strategies.d/00-http.yaml</code>, at the same level as <code>port</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">http</span><span class="p">:</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8080</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">prtg</span><span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">target_down_warning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</code></pre></div>
+<p>With a single <code>agent.yaml</code> (legacy layout), it goes under the output's <code>params</code>, in a <code>prtg:</code> block.</p>
+<ul>
+<li>
+<p><strong>No version check at start when automatic updates are off.</strong> At each start the agent asked the update registry whether a newer version existed, even with <code>auto_update.enabled: false</code>, only to log the answer. It now skips this check unless automatic updates are on, in the file or by a fleet server directive. <code>senhub-agent update --list</code> still checks by hand.</p>
+</li>
+<li>
+<p><strong>Installed software in the topology.</strong> With <code>entities.software.enabled: true</code>, the agent reports each package installed on the host as a <code>host.software</code> entity linked by <code>installed_on</code>: dpkg and rpm on Linux, the Windows Uninstall registry keys (both views, system components and updates left out). Its identity is the host, the package type (<code>deb</code>, <code>rpm</code>, <code>msi</code>, <code>exe</code>) and <code>senhub.software.id</code>, the native key (<code>name:arch</code> for dpkg, <code>name.arch</code> for rpm or the full NEVRA for kernels and other packages installed side by side, the registry view and key on Windows); name, version, architecture, vendor, install time and package URL are attributes. The databases are read every hour (<code>entities.software.interval</code>), only changes are sent, and an unchanged package is announced again every 6 hours. A read that fails or is partial retracts nothing. Off by default: the receiving Toise must register the type first.</p>
+</li>
+<li>
+<p><strong>OpAMP (Enterprise): a fleet server sees a check whose target is down.</strong> A probe whose target was unreachable, an <code>http_check</code> on a closed port for example, was reported as <code>running</code>, so the server showed it healthy. The probe's health component now has the status <code>target_down</code> while the last check it published fails, with the failure class in <code>last_error</code> (<code>target_down</code>, <code>timeout</code>, <code>auth_denied</code>...). It stays healthy: the probe runs, and the outage is in its data. See <a href="../../opamp/#health-reported-to-the-server">OpAMP remote management</a>.</p>
+</li>
+<li>
+<p><strong>Alert packs fire on an OTLP-only fleet, and the TLS expiry rules work.</strong> The host and SNMP interface rules, and the slow HTTP check rule, queried only the <code>senhub_</code> names of the agent's <code>/metrics</code> endpoint; pushed by OTLP into VictoriaMetrics, those metrics have no prefix, so the rules never fired. They now query both names. The TLS expiry rules read a series that does not exist: they now read <code>senhub_httpcheck_tls_expiry_seconds</code>, in seconds, at the same 30- and 7-day thresholds. Alert summaries name the target with the labels the series carry (<code>httpcheck_target</code>, <code>icmp_target</code>, <code>tcpdial_target</code>, <code>dns_question_name</code>, <code>snmp_target</code>, <code>network_interface_index</code>) instead of labels that were always empty. Reload the files from <code>packs/alerts/vmalert/</code> to pick this up.</p>
+</li>
+<li>
+<p><strong>Before you upgrade (OTLP): an OS update no longer recreates every series.</strong> The metrics no longer carry <code>os.version</code>, <code>os.build_id</code> and <code>os.description</code>, which a backend such as VictoriaMetrics turned into labels of every series: each kernel or OS update created new series for the whole host, re-armed its alerts and broke every <code>rate()</code> across it. Logs and traces keep them, and <code>senhub.agent.build_info</code> carries them as labels. A query that filters metrics on <code>os_version</code> or <code>os_build_id</code> should join on <code>senhub_agent_build_info</code> instead. Series stored before the upgrade keep these labels, so each host's series start again once at this update.</p>
+</li>
+<li>
+<p><strong>Linux and macOS: first CPU and network points right after a restart.</strong> When the agent stopped cleanly, the cpu and network probes keep their last readings, so the first points are published with the first collection after a restart or an update instead of one interval later. After a reboot or a crash they still wait one interval, as before.</p>
+</li>
+<li>
+<p><strong>Linux: no absurd network rate after an interface reset.</strong> When an interface counter went backwards (interface reset, driver reloaded, a 32-bit counter wrapping), the network probe published a rate of about 10^19 for that cycle. It now skips the rates of that interface for that cycle and starts again from the new value.</p>
+</li>
+<li>
+<p><strong>PRTG and Nagios no longer wait on a probe that could not start.</strong> In the minutes after the agent starts, a reading of a probe that has no data yet waits up to 10 seconds for its first collection. A probe that failed to start, a Pro probe without a licence for example, will never collect, yet each of its readings waited the full 10 seconds. It now answers at once, as for a name the agent does not know.</p>
+</li>
+<li>
+<p><strong>Services carry their run state in the topology.</strong> The <code>host.service</code> entity of a systemd unit or a Windows service now has a <code>status</code> attribute: <code>running</code>, <code>stopped</code>, <code>starting</code>, <code>stopping</code>, <code>paused</code>, <code>failed</code> (systemd only) or <code>unknown</code>, never left out. On Linux, an enabled unit that systemd has not loaded is listed too, as <code>stopped</code>, so a stopped automatic-start service shows in the graph instead of being absent. The <code>host.service.running</code> series is unchanged and stays the one to alert on.</p>
+</li>
+<li>
+<p><strong>SNMP device vendor: one attribute, from the enterprise number.</strong> A polled device carried both <code>vendor</code> (from its enterprise number) and <code>hw.vendor</code> (from the chassis ENTITY-MIB name, such as <code>Cisco</code>). It now carries <code>hw.vendor</code> only, the short lowercase name of its enterprise number (<code>cisco</code>, <code>juniper</code>, <code>fortinet</code>, ...), with the ENTITY-MIB name used only when the number is not known, and <code>senhub.hw.vendor.source</code> says which (<code>iana_pen</code> or <code>entity_mib</code>). Fortinet devices are now named. A topology query on <code>vendor</code> should read <code>hw.vendor</code>.</p>
+</li>
+<li>
+<p><strong>ICMP checks: no observer attribute on the address.</strong> The <code>network.address</code> an <code>icmp_check</code> probe reports no longer carries <code>senhub.check.probe_host.id</code>. The address is shared by every agent that pings it, so the attribute changed with each report; the observer is the <code>monitors</code> relation from the agent.</p>
+</li>
+<li>
+<p><strong>Before you upgrade: on Linux, CPU usage now covers the whole probe interval.</strong> <code>cpu_usage_total</code> and <code>cpu_core_usage</code> (the PRTG "CPU usage total" and per-core channels, <code>system.cpu.utilization</code> in OTLP) were the usage of the single second before each collection, and each collection paused two seconds to measure it. They are now the average over the probe interval, from the same counters as the per-mode shares, so the values are smoother: a short burst no longer shows as a peak, and an idle second no longer hides a busy minute. They appear from the second collection after a start. Thresholds set on the old one-second values may need a look.</p>
+</li>
+<li>
+<p><strong>Linux: an optional eBPF helper names the processes behind other users' connections.</strong> The packages now ship <code>senhub-ebpf</code> and its systemd unit, disabled by default. Once enabled (<code>systemctl enable --now senhub-ebpf</code>, kernel 5.8 or newer with BTF), the dependency map attributes sockets the unprivileged agent cannot read, and <code>senhub.connection.retransmits</code> follows the kernel's per-socket count. The agent keeps its profile; the helper runs apart, with only <code>CAP_BPF</code> and <code>CAP_PERFMON</code>. <code>senhub-agent doctor</code> reports its state, and <code>entities.ebpf.enabled</code> (default <code>true</code>) switches the agent's use of it. Without the helper nothing changes. See <a href="../../ebpf/">eBPF connection owners</a>.</p>
+</li>
+<li>
+<p><strong>OpAMP (Enterprise): adopt a local probe and receive sealed secrets.</strong> A fleet server can now take over a probe defined in the local file: the server's definition runs under the same name and the local copy stays inert until the overlay is withdrawn. The agent announces <code>io.senhub.adopt/v1</code> and reports its local probes (masked) so the server can offer them. The server can also deliver secrets to managed probes without ever sending them in clear: the agent creates its own key pair, keeps it in its secret store, and managed probes refer to the values as <code>${secret:fleet.&lt;name&gt;}</code>. The key pair rotates every 90 days, on the server's request, or with <code>senhub-agent opamp rotate-keys</code>, with no gap in service; <code>senhub-agent opamp key</code> prints the key id and fingerprint to compare with the server. New refusal codes: <code>adopt_target_missing</code>, <code>adopt_type_mismatch</code>, <code>adopt_env_defined</code>, <code>adopt_retarget_with_local_secret</code>. See <a href="../../opamp/">OpAMP remote management</a>.</p>
+</li>
+<li>
+<p><strong>OpAMP (Enterprise): the server can drive the update.</strong> A fleet server can turn the automatic update on or off and give the version to run, with a downgrade only when it says so. For this block the signed overlay wins over the <code>auto_update</code> file; withdrawing it gives the file back at once. The versions allowed come from the signed registry list, checked against the key built into the agent. The agent reports <code>senhub.update.state</code>, <code>senhub.update.target</code>, <code>senhub.update.reason</code> and <code>senhub.install.kind</code>. See <a href="../../opamp/#updates-driven-by-the-server-v2">OpAMP remote management</a>.</p>
+</li>
+<li>
+<p><strong><code>.deb</code> and <code>.rpm</code>: a root unit installs the version the service asks for.</strong> The packages now ship <code>senhub-agent-update.path</code> and <code>.service</code>, enabled at install. The unprivileged service writes the wanted version to a request file; the root unit refuses anything but a plain version, a file not owned by the service user, writable by others or a symbolic link, checks the signed version list, the archive signature and the key built into the agent, replaces the binary, and restarts the service. A failed start returns to the previous version through the same unit. This is how a fleet server updates a package install. Disable it with <code>systemctl disable --now senhub-agent-update.path</code>; such an install then answers <code>not_replaceable</code>. See <a href="../../installation/#the-root-update-unit">the root update unit</a>.</p>
+</li>
+<li>
+<p><strong><code>.deb</code> and <code>.rpm</code>: the root update unit no longer stops after a few refusals, and the agent reports why.</strong> The unit had a systemd start limit that, once reached, left its path unit failed until an operator ran <code>systemctl reset-failed</code>: no later update was handled. The limit now lives in the update command (six attempts an hour, then the reason <code>rate_limited</code>, recovering by itself), and the unit reports each outcome to the agent, so a server sees <code>senhub.update.state=failed</code> with the reason. The service unit also sets the directory modes the packages create (0750), which removes the <code>ConfigurationDirectory ... mode is different</code> warning at each start.</p>
+</li>
+<li>
+<p><strong>Windows MSI: a new install updates itself.</strong> The installer wrote <code>auto_update.enabled: false</code>, so an agent installed from the MSI stayed on its first version, although the MSI path is built to apply each new signed MSI. A new install now turns automatic updates on. Pass <code>AUTO_UPDATE=0</code> to <code>msiexec</code> when Intune, SCCM or another tool manages the version. An existing configuration is not changed: an agent installed before keeps its setting; to turn updates on there, set <code>enabled: true</code> under <code>auto_update</code> in <code>%ProgramData%\SenHub\agent.yaml</code>.</p>
+</li>
+<li>
+<p><strong>The update setting can be read from outside.</strong> Two self-metrics say what the updater does on each agent: <code>senhub.agent.update.info</code> (<code>enabled</code>, <code>include_beta</code>, <code>target</code>, and <code>source</code>: the local file or a server directive) and <code>senhub.agent.update.paused</code>. <code>senhub-agent status</code> prints the same line, and <code>status --json</code> carries it under <code>agent.update</code>; before, the setting could only be read with <code>config show</code> on the host, and a pause set by a fleet server was visible only in the log. A fleet server also receives <code>senhub.update.self_replace</code>, which says whether the agent can install a new version by itself, so it can refuse a target before sending it rather than when the agent applies it.</p>
+</li>
+<li>
+<p><strong>Docker Swarm: no failing default probe when the agent cannot open the Docker socket.</strong> The install wrote <code>probes.d/06-swarm.yaml</code> as soon as <code>/var/run/docker.sock</code> existed, and on a host where the <code>senhub</code> user is not in the <code>docker</code> group the probe failed every cycle while <code>doctor</code> reported it OK. The default fragment is now written as <code>06-swarm.yaml.disabled</code>, with the reason and the fix at the top, when the service user cannot open the socket. A Swarm probe that cannot reach the socket now reports its cycle as failed, so <code>status</code> and <code>doctor</code> show the error; its <code>senhub.swarm.up = 0</code> series is still sent.</p>
+</li>
+<li>
+<p><strong>ping_webapp: the error says how to allow ICMP under the packaged service.</strong> On Linux, a <code>ping</code> refused by the packaged unit now ends its error with the two fixes, a <code>CAP_NET_RAW</code> drop-in or <code>net.ipv4.ping_group_range</code>, which the <a href="../../probes/ping-webapp/">ping_webapp page</a> details. The unit itself is unchanged: no capability is granted by default.</p>
+</li>
+<li>
+<p><strong>Windows: the service comes back after a failed update, and <code>install</code> can be run again.</strong> The service manager restarted the agent only after a crash: an agent that stopped cleanly with an error, which is how it exits after rolling a failed update back, stayed stopped. The service now restarts on every failure, a clean exit with an error included, 10 seconds later, and the agent sets this itself at start on services installed by an earlier version or by the MSI. Running <code>senhub-agent install</code> again on a machine where the service is already registered no longer fails with <code>service senhub-agent already exists</code>: the registration is brought back to this install (command line, automatic start, recovery), nothing is restarted, and a service installed by the MSI keeps its command line.</p>
+</li>
+<li>
+<p><strong>The release signing key has a stable address.</strong> The minisign public key that signs every download, and that the agent embeds, is published at <code>https://packages.senhub.io/releases/minisign.pub</code> beside the release manifests, which name it in a new <code>signing_key_url</code> field. Before, it could only be copied from the documentation.</p>
+</li>
+<li>
+<p><strong>The redacted configuration shows the OTLP tenant header again.</strong> Since 0.7.1 every OTLP header value was masked in <code>config show --redact</code>, in the console and in the configuration sent to a fleet server. <code>X-Scope-OrgID</code> is now shown, so the tenant can be read; <code>Authorization</code>, <code>Cookie</code>, <code>X-Session</code> and every other header stay <code>***</code>.</p>
+</li>
+<li>
+<p><strong><code>config check</code> reports keys of the <code>agent:</code> block that do nothing.</strong> A key the agent does not read inside <code>agent:</code> was dropped without a word: a misspelt <code>licence:</code>, or settings of older versions such as <code>update_check_interval</code>, <code>mode</code> or <code>generated</code>. <code>config check</code> now names each one in a warning (exit code 1), as it already did for top-level and probe keys. Remove them from <code>agent.yaml</code>; nothing else changes, the update check still runs every hour, at start and on every configuration change.</p>
+</li>
+<li>
+<p><strong>Events sent to the SenHub cloud are no longer duplicated when an answer is lost.</strong> When the intake stored a batch of events but its answer was lost or late, the agent re-sent the whole batch, up to twelve times in one cycle, and every copy was stored again. Each event now carries a <code>senhub_event_id</code> set once when it is queued and kept on every resend, so the intake can recognise a copy, and the batch is posted once per attempt. The first resend of a failed batch now waits five to seven seconds, so the intake can already see the events it stored: the only retries left are the agent's own, and <code>senhub.export.send_failed</code> counts one failure per cycle that ends without delivery, as for the other outputs.</p>
+</li>
+<li>
+<p><strong>Events survive an intake outage of several hours.</strong> Events the SenHub intake does not acknowledge are now kept on disk (<code>event-queue</code> under the agent state directory), replayed in order when it answers again, and deleted only once acknowledged, so a restart during the outage loses nothing. The backlog is capped at 128 MiB and 24 hours (<code>backlog_max_bytes</code>, <code>backlog_max_age</code>, <code>backlog_path</code> on the <code>event</code> storage), the oldest events going first and being counted. Stopping the agent while the intake is down no longer waits up to two minutes: the final flush ends at the shutdown deadline and leaves the rest on disk.</p>
+</li>
+<li>
+<p><strong>Learned neighbours no longer come and go on every read.</strong> A switch forgets an idle MAC address within minutes, and the agent deleted the neighbour each time, then created it again at the next read: on a large network, thousands of false changes an hour in the topology. A <code>network.neighbor</code>, read over SNMP or from the host's ARP table, is no longer deleted when a read stops listing it. It announces a liveness interval of 24 hours and the topology retires it when no read has listed it for that long, so a neighbour that really left stays visible for up to a day. Above <code>max_neighbors</code>, a neighbour already published keeps its place against the others of its kind (resolved, with an address, or neither) while it is listed, instead of changing with every arrival.</p>
+</li>
+<li>
+<p><strong><code>senhub.neighbors.omitted</code> is replaced by <code>senhub.neighbors.truncated</code>.</strong> The number of neighbours cut by <code>max_neighbors</code> changed at almost every read on a cut device, and each change was recorded in the topology. The device entity now carries <code>senhub.neighbors.truncated</code>, a boolean that changes only when the cut starts or stops; <code>senhub.neighbors.limit</code> is unchanged, and the exact count stays in the agent log line <code>neighbor table bound: some neighbors omitted</code>.</p>
+</li>
+<li>
+<p><strong>The OTLP checkpoint is saved again when a metric is not a number.</strong> One NaN or infinite value in the metrics kept for the OTLP output made every checkpoint save fail (<code>OTLP checkpoint save failed: json: unsupported value: NaN</code>), so a restart restored old values or none. Such values are now left out of the checkpoint, and the agent logs the metric name once.</p>
+</li>
+<li>
+<p><strong>The network probe reports host TCP counters.</strong> Connections by state, connections opened, failed and reset, retransmitted segments, resets sent and, on Linux, listen queue overflows, for the whole host. They are on by default; <code>tcp_stats: false</code> leaves only the per-interface metrics. On Linux the connection counts come from the kernel socket table and need no extra privilege; on Windows the counters come from the IP Helper API, without listen overflows.</p>
+</li>
+<li>
+<p><strong>The configuration views mask more of what may be a secret.</strong> <code>config show --redact</code>, the console and the configuration an agent reports to its fleet server now also mask a value taken from <code>${env:}</code>, the path of a webhook URL (Slack, Teams, Discord, Google Chat, Logic Apps, and self-hosted hooks) and any value that looks like a token, a known prefix or an opaque high-entropy string, whatever its key is called. Before, a secret under a key with a harmless name, or in a webhook URL, was shown in clear.</p>
+</li>
+<li>
+<p><strong>Outbound dependencies report their connection quality.</strong> On Linux, for each dependency the agent publishes, the network probe now reports the mean round-trip time (<code>senhub.connection.rtt</code>), the segments retransmitted (<code>senhub.connection.retransmits</code>) and the bytes exchanged in each direction (<code>senhub.connection.io</code>). The series carry the keys of the dependency (service, server address and port, transport, and the host for a local target) and never the client port, so a connection coming and going does not create a series. The counters keep growing for as long as the dependency exists. They follow <code>tcp_stats</code>; a dependency excluded by <code>depends_on_exclude_cidrs</code> has none.</p>
+</li>
+<li>
+<p><strong>Inbound callers of local listeners, in the logs.</strong> With <code>entities.inbound_callers.enabled</code> (off by default, needs an OTLP output that sends logs), the agent reports which addresses connect to each listener of the host as log records <code>senhub.listener.caller.seen</code>, <code>.gone</code> and a 15-minute <code>.activity</code>, and as the metric <code>senhub.listener.caller.count</code>. Callers are never sent to the topology. Public addresses are reported in clear by default; <code>inbound_callers.public_addresses</code> keeps only their /24 or /48, or only counts them. See <a href="../../configuration/#entities-section">Configuration</a>.</p>
+</li>
+<li>
+<p><strong>Metrics and traces survive a collector outage.</strong> A push or a span export the collector did not take is now kept on disk, as the request the agent built with its own timestamps, and sent again in order when the collector answers, also after an agent restart: the history of a 4-hour outage reaches the collector instead of only the last value. A file is deleted only after the collector acknowledged it. The queues live next to the logs queue in <code>otlp-queue/</code> of the state directory, are on by default, and are bounded to 256 MiB for metrics and 64 MiB for traces, 24 hours each (<code>metrics_queue_max_bytes</code>, <code>metrics_queue_max_age</code>, <code>traces_queue_max_bytes</code>, <code>traces_queue_max_age</code>; <code>SENHUB_METRIC_QUEUE*</code> and <code>SENHUB_TRACE_QUEUE*</code>). What a cap or the age limit drops is counted in <code>senhub.agent.otlp.dropped</code> as <code>metrics_queue_full</code>, <code>metrics_dropped_by_age</code>, <code>traces_queue_full</code> or <code>traces_dropped_by_age</code>. See <a href="../../otlp/#logs-metrics-and-traces-survive-an-outage">Logs, metrics and traces survive an outage</a>. An overloaded collector is no longer hammered: the agent honours <code>Retry-After</code> (HTTP 429 and 503) and <code>RetryInfo</code> (gRPC) for logs, metrics and traces, waits at least that long, up to 10 minutes, keeps new data on disk meanwhile, and counts it in <code>senhub.agent.otlp.throttled</code> instead of the export errors. Logs relayed from an OTLP receiver are kept on disk in a queue of their own when the collector does not take them, instead of being dropped. The replay clock now tops out at 60 seconds instead of 5 minutes, and a live export that succeeds while a backlog waits starts the replay at once, so a returning collector gets the history before a capped queue evicts it. Traces now follow <code>fallback_endpoints</code> like metrics and logs, and so do the relays. A queue that evicts under its size cap logs one warning per minute with the totals instead of one per batch.</p>
+</li>
+<li>
+<p><strong><code>senhub.routes.omitted</code> is replaced by <code>senhub.routes.truncated</code> on SNMP devices.</strong> Same change as for neighbours: the number of routes cut by <code>max_routes</code> moved with the routing table and each move was recorded in the topology. The device entity now carries <code>senhub.routes.truncated</code>, a boolean that changes only when the cut starts or stops; <code>senhub.routes.limit</code> and <code>senhub.routes.filtered</code> are unchanged, and the exact count stays in the agent log line <code>route table bound: some routes omitted</code>. Host entities keep <code>senhub.routes.omitted</code>.</p>
+</li>
+<li>
+<p><strong>An SNMP interface that disappears for one sweep is now deleted reliably.</strong> When <code>interval</code> and <code>topology_interval</code> were equal, the poll cycle that fell one interval after a sweep started a few milliseconds early and skipped it, so the real sweep period was often twice the configured one and a short absence could fall between two sweeps without ever being deleted. The cycle now sweeps when it is within a tenth of <code>interval</code> of the topology interval. Each stored sweep is logged at debug level (<code>topology sweep stored</code>).</p>
+</li>
+<li>
+<p><strong><code>zabbix setup</code> now imports the template dashboards.</strong> On Zabbix 7.0 and later the command imported the templates but not their dashboards, so the <strong>Dashboards</strong> menu of a host stayed empty although the documentation promised one dashboard per template. Re-run <code>zabbix setup</code> against an existing server to add them. The widgets are also headed with the chart name ("CPU utilization") instead of the raw <code>{#PROBE}: CPU utilization</code> macro text.</p>
+</li>
+<li>
+<p><strong><code>zabbix setup --host</code> links the templates of a probe added after a host registered.</strong> The autoregistration action only runs when a host first registers, so a probe enabled later on a registered host got no template and no data in Zabbix. <code>zabbix setup --probe &lt;type&gt; --host &lt;name&gt;</code> now links, on the hosts you name, the templates of the run that they do not link yet, keeps what they already link, and touches no other host; <code>--dry-run</code> shows what it would link.</p>
+</li>
+</ul>
+<div class="rn-filter"></div>
+
+<ul>
+<li>
+<p><strong>A value read from <code>${secret:}</code>, <code>${env:}</code> or <code>${file:}</code> never appears in the agent log.</strong> The "Configuration changes detected" and "Starting new probe" lines masked only keys recognised by name (<code>password</code>, <code>bearer_token</code>...): a secret under a neutral key such as <code>x_ref</code>, or inside a URL, was written in clear. The agent now masks every value that came from a reference, whatever its key, including in the parameters of managed probes. A value taken from the <code>:-default</code> part of a reference is written in the file, not secret, and stays visible.</p>
+</li>
+<li>
+<p><strong><code>license show</code> and <code>doctor</code> say who signed the licence.</strong> For a licence issued through a delegating platform, <code>senhub-agent license show</code> prints the platform, the delegation key id and the date the delegation ends, and the <code>config.license</code> check of <code>senhub-agent doctor</code> carries the same information. A licence signed by the root key says so. Renew the licence, or ask the platform to renew its delegation, before the delegation ends.</p>
+</li>
+<li>
+<p><strong><code>senhub-agent doctor</code> warns when the dependency map cannot see other users' connections.</strong> With <code>entities.depends_on</code> on, a service account that holds neither <code>CAP_DAC_READ_SEARCH</code> nor <code>CAP_SYS_PTRACE</code> sees only its own connections, so a host with no dependencies and a host not allowed to see them looked the same. The new <code>install.depends_on_caps</code> check reads the unit and its drop-ins. The <a href="../../otlp/">OTLP</a> page now says the service account is enough once a drop-in grants those two capabilities, and that a loopback peer on a service port is kept while one on an ephemeral port is dropped.</p>
+</li>
+<li>
+<p><strong><code>filetail</code> no longer re-reads a whole file on Windows when its size lags.</strong> A writer that keeps the file open with buffered writes can leave the size seen by path behind what the agent has already read. The agent took that for a truncation and, after 30 seconds, read the file again from the first byte, sending its lines a second time. It now treats a shorter size as a truncation only when the first bytes of the file have changed too or the file is emptied; a stale size alone no longer restarts the tail.</p>
+</li>
+<li>
+<p><strong>OTLP exports each measurement once, at the time it was taken.</strong> A push no longer sends every stored series again stamped with the push time: a probe that runs every 60 s under a 30 s push now sends one point per run, and the points show the probe's cadence. A gauge from a probe that runs less often than <code>keepalive_interval</code> (4 minutes by default) is exported again at that interval while its probe still vouches for the value, so it stays visible under a 5-minute lookback; counters and histograms are never exported again. Set <code>keepalive_interval: 0s</code> to export every measurement once and only once. Dashboards that relied on a point every push for a slow probe should use a lookback of at least <code>keepalive_interval</code>. See <a href="../../otlp/#what-time-a-point-carries">What time a point carries</a>.</p>
+</li>
+<li>
+<p><strong>The release manifest lists the <code>jt400runner</code> binaries.</strong> <code>manifest.json</code> now carries <code>jt400runner-linux-amd64</code> and <code>jt400runner-linux-arm64</code> with their size and sha256, under the new <code>kind</code> value <code>native</code>, so a check of the files of a release covers them like the archives and packages. Clients that read only the <code>zip</code>, <code>msi</code>, <code>deb</code> and <code>rpm</code> entries are not affected. See <a href="../../releases/">Releases</a>.</p>
+</li>
+<li>
+<p><strong><code>config check</code> and <code>doctor</code> say when a single-file configuration cannot be split.</strong> An agent whose <code>agent.yaml</code> still holds <code>probes:</code> or <code>storage:</code> splits it into <code>probes.d/</code> and <code>strategies.d/</code> at start, but refuses when files you wrote already sit in those directories, since the agent ignores them today and the split would start them. That refusal was a log line at each start and nothing else. <code>config check</code> now names the files in a warning (exit code 1), which <code>doctor</code> shows too; move what they hold into <code>agent.yaml</code> or remove them, then run <code>senhub-agent config migrate</code>. A single-file configuration with nothing in the way gets an information line saying it is split at the next start.</p>
+</li>
+<li>
+<p><strong><code>config check</code> reads inside the OTLP and Zabbix sub-blocks.</strong> A misspelt key inside the <code>otlp</code> output's <code>tls</code>, <code>retry</code>, <code>persistence</code>, <code>memory_limit</code>, <code>relay</code> or <code>signals.&lt;signal&gt;</code> blocks (and a signal's own <code>tls</code>), or inside the <code>zabbix</code> output's <code>tls</code>, <code>passive</code> and <code>passive.tls</code>, was ignored without a word. <code>config check</code> now names it with its full path, for example <code>signals.logs.tls.ca_fiel</code>, in a warning (exit code 1). Blocks whose keys you choose, such as <code>headers</code> and <code>resource</code>, are not checked.</p>
+</li>
+<li>
+<p><strong>Redfish: an error is no longer taken for a missing resource because of its address.</strong> The probe treated any error whose text contained <code>404</code> as an absent resource and skipped it silently. The text carries the BMC address, so a BMC reached on a port or path containing <code>404</code> hid real 403 and 500 errors. The probe now reads the HTTP status code.</p>
+</li>
+<li>
+<p><strong>Docker: no more debug line per cycle for a container without a memory limit.</strong> <code>memory.max</code> and <code>pids.max</code> hold <code>max</code> on such a container, which the probe logged as an unreadable file at every cycle.</p>
+</li>
+<li>
+<p><strong>Licences: the tier is checked, and a licence can name an agent by its <code>service.instance.id</code>.</strong> A licence with no <code>tier</code>, or a tier other than <code>free</code>, <code>pro</code> or <code>enterprise</code> (any case), is now refused instead of being taken as a licence of unknown scope. A licence bound to one agent may give that agent's <code>service.instance.id</code> as its subject instead of the agent key, so the key no longer has to appear in a licence. The agent also checks <code>iss</code>, <code>aud</code> and <code>nbf</code> when a licence carries them, and selects the signing key by the <code>kid</code> header, which prepares a rotation of the signing key. Every licence issued so far stays valid. See <a href="https://github.com/senhub-io/senhub-agent/blob/master/docs/LICENSE-SYSTEM.md">the licence system</a>.</p>
+</li>
+<li>
+<p><strong>A configuration copied from another machine is reported, and <code>config regenerate-key</code> gives the copy its own identity.</strong> A server cloned after the agent was installed keeps the agent key, so two agents reported under one <code>service.instance.id</code> and nothing said so. The agent now records the host it runs on beside its identity and, at start, logs a warning when the configuration came from another machine; <code>senhub-agent doctor</code> fails with <code>install.identity</code>. When a fleet server refuses the connection because the same identity is already connected (<code>instance_uid already connected</code>), <code>doctor</code> fails with <code>install.identity.fleet</code>. <code>senhub-agent config regenerate-key</code> writes a new agent key after confirmation and lists what to update (service restart, PRTG URLs, a licence bound to the agent, the fleet record). See <a href="../../cli/#config-regenerate-key">config regenerate-key</a>.</p>
+</li>
+<li>
+<p><strong>Enterprise: the fleet server can deliver the licence, and revoke one.</strong> With <code>opamp.license_from_server: true</code>, the agent receives its licence from the server, checks it completely (signature, tier, binding to this agent, expiry), writes it to <code>license.jwt</code> and applies it without a restart; <code>license activate</code> and <code>license remove</code> then refuse, so the licence has one writer. The server can also send a signed revocation list: a revoked licence drops the agent to the Free tier at once, without grace, and an older list cannot be sent again to lift a revocation. A site with no outbound flow imports the list with <code>senhub-agent license revocations import -</code>. The agent reports <code>senhub.license.source</code>, <code>senhub.license.state</code> and <code>senhub.license.revocations.version</code> to the server. See <a href="../../opamp/#licence-delivered-by-the-server">OpAMP remote management</a>.</p>
+</li>
+<li>
+<p><strong>A new licence takes effect without a restart, and an expired one stops what it allowed.</strong> The agent validated its licence only while it had none, so a renewed licence waited for a restart, a licence that expired while the agent ran stayed in force, and a paid probe kept running after its licence was gone. The licence is now evaluated again at every configuration change and when it passes from valid to grace and from grace to expired, and a running probe the licence no longer allows is stopped.</p>
+</li>
+<li>
+<p><strong>An OpAMP token written in clear is sealed.</strong> At start the agent moves the secrets written in clear in its configuration into the OS secret store, but it left <code>opamp.token</code> in <code>agent.yaml</code> as typed. It is now sealed with the agent key, under <code>${secret:opamp.token}</code>. A token already given as a reference is left alone.</p>
+</li>
+<li>
+<p><strong>Console fixes.</strong> In a browser session, Settings no longer offers to reveal or copy the administration key, which it does not hold and showed as <code>_</code>; it says how to get it on the machine. A clean save no longer shows a warning banner. The Overview calls a probe that is not running yet "starting", as the Probes page does. A probe page whose current values cannot be read because the PRTG endpoint is off says so. A disabled output shows one Enable button, and "Add an output" opens the add form.</p>
+</li>
+<li>
+<p><strong>A container keeps one Zabbix host across deployments.</strong> The Zabbix output registers under the machine's host name, and a container platform such as Azure Container Apps gives each replica a new one on every revision: every deployment created a new Zabbix host and the old one went silent. <code>SENHUB_ZABBIX_HOSTNAME</code> in the container image, and <code>config init --zabbix-hostname</code> elsewhere, now set the name the host registers under. See <a href="../../container/">the container variables</a>.</p>
+</li>
+<li>
+<p><strong><code>license activate</code>, <code>license remove</code> and <code>license revocations import</code> apply on a running agent.</strong> The agent watched <code>agent.yaml</code> but not the <code>license.jwt</code> and <code>license.revocations.jwt</code> files beside it, so a licence set from the command line, or a file dropped in place, waited for a restart. The agent now watches the directory of <code>agent.yaml</code>, limited to that file and the two licence files, and applies a change within a few seconds. Other files in that directory still trigger nothing.</p>
+</li>
+<li>
+<p><strong><code>senhub.agent.license.expires_in</code>.</strong> A new self-metric gives the seconds until the licence in force expires, negative during the grace period, with <code>state</code> (<code>valid</code> or <code>grace</code>) and <code>platform</code> (the delegating platform, empty for a licence signed by Sensor Factory). An agent in its grace period can now be alerted on instead of being found in one log line.</p>
+</li>
+<li>
+<p><strong><code>license activate</code> on Windows no longer fails with <code>Access is denied</code> while the service runs.</strong> It rewrote <code>agent.yaml</code> to clear an inline licence even when there was none, and the running service held the file. <code>agent.yaml</code> is now left alone when it carries no inline licence.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../next/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Next (unreleased)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Next (unreleased)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../0.7.1/" class="md-footer__link md-footer__link--next" aria-label="Next: 0.7.1">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                0.7.1
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 SenHub Agent contributors · Apache 2.0 · Built by Sensor Factory
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/senhub-io/senhub-agent" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://senhub.io" target="_blank" rel="noopener" title="senhub.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "content.code.annotate", "content.action.edit", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/rn-filter.js"></script>
+      
+        <script src="../../javascripts/dev-banner.js"></script>
+      
+    
+  </body>
+</html>

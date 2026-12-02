@@ -1876,6 +1876,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1890,10 +1917,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1911,8 +1938,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4468,10 +4495,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4489,8 +4516,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4543,6 +4570,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -5822,6 +5877,12 @@ the OTLP receiver counters once that probe has received traffic.</p>
 <td>–</td>
 </tr>
 <tr>
+<td><code>senhub_agent_probes_target_down</code></td>
+<td>gauge</td>
+<td>Running probes whose last check found the target failing; they still count as healthy</td>
+<td>–</td>
+</tr>
+<tr>
 <td><code>senhub_agent_collect_errors_total</code></td>
 <td>counter</td>
 <td>Probe collection errors since start, per probe type and failure reason</td>
@@ -5905,6 +5966,18 @@ the OTLP receiver counters once that probe has received traffic.</p>
 <td>Agent build metadata</td>
 <td><code>version</code>, <code>commit</code></td>
 </tr>
+<tr>
+<td><code>senhub_agent_update_info</code></td>
+<td>gauge (=1)</td>
+<td>Automatic update setting in force: on or off, beta channel, target (<code>latest</code> or a pinned version), and whether it comes from the local file or a server directive</td>
+<td><code>enabled</code>, <code>include_beta</code>, <code>target</code>, <code>source</code> (<code>local</code>, <code>server</code>)</td>
+</tr>
+<tr>
+<td><code>senhub_agent_update_paused</code></td>
+<td>gauge</td>
+<td>1 while an extension (a fleet server) has suspended the hourly update check, 0 otherwise</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <p><code>senhub_agent_collect_errors_total</code> carries two bounded labels so a spike can be
@@ -5967,7 +6040,12 @@ lifetime total: <code>sum(senhub_agent_collect_errors_total)</code>.</p>
 <tr>
 <td><code>senhub_agent_otlp_dropped_total</code></td>
 <td>counter</td>
-<td>Records dropped before or during an OTLP export, by <code>reason</code>: <code>store_cap</code>, <code>probe_cardinality</code>, <code>memory_soft_limit</code>, <code>memory_hard_limit</code>, <code>staleness</code> (metrics); <code>logs_queue_full</code>, <code>dropped_by_age</code> (logs queue limits); <code>receiver_rejected</code> (the receiver refused the records on their merits); <code>record_too_large</code> (a single log record larger than the receiver accepts). Every reason is emitted from start at 0.</td>
+<td>Records dropped before or during an OTLP export, by <code>reason</code>: <code>store_cap</code>, <code>probe_cardinality</code>, <code>memory_soft_limit</code>, <code>memory_hard_limit</code>, <code>staleness</code> (metrics); <code>logs_queue_full</code>, <code>dropped_by_age</code> (logs queue limits); <code>metrics_queue_full</code>, <code>metrics_dropped_by_age</code>, <code>traces_queue_full</code>, <code>traces_dropped_by_age</code> (metrics and traces queue limits, in data points and spans); <code>queue_write_failed</code> (a queue could not write a request); <code>receiver_rejected</code> (the receiver refused the records on their merits); <code>record_too_large</code> (a single log record larger than the receiver accepts). Every reason is emitted from start at 0.</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_keepalive_points_total</code></td>
+<td>counter</td>
+<td>Cumulative count of gauge points exported again at export time because their probe, which runs less often than <code>keepalive_interval</code>, still vouched for the value.</td>
 </tr>
 <tr>
 <td><code>senhub_agent_otlp_endpoint_switches_total</code></td>
@@ -5983,6 +6061,31 @@ lifetime total: <code>sum(senhub_agent_collect_errors_total)</code>.</p>
 <td><code>senhub_agent_otlp_logs_pushed_total</code></td>
 <td>counter</td>
 <td>Cumulative count of log records emitted via OTLP/gRPC.</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_throttled_total</code></td>
+<td>counter</td>
+<td>Cumulative OTLP exports the backend answered with a throttle hint (HTTP 429/503 with Retry-After, gRPC RetryInfo), by <code>signal</code>. The data waited on disk; not counted as an export error.</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_queue_bytes</code></td>
+<td>gauge</td>
+<td>Bytes currently held by the on-disk queue of a signal, by <code>signal</code> (<code>metrics</code>, <code>traces</code>).</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_queue_queued_total</code></td>
+<td>counter</td>
+<td>Cumulative data points or spans written to the signal's queue after a failed export, by <code>signal</code>.</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_queue_records</code></td>
+<td>gauge</td>
+<td>Data points (metrics) or spans (traces) currently held in the signal's on-disk queue, awaiting replay, by <code>signal</code>.</td>
+</tr>
+<tr>
+<td><code>senhub_agent_otlp_queue_replayed_total</code></td>
+<td>counter</td>
+<td>Cumulative data points or spans the backend acknowledged after a replay, by <code>signal</code>.</td>
 </tr>
 <tr>
 <td><code>senhub_agent_otlp_logs_queue_bytes</code></td>
@@ -6512,9 +6615,9 @@ measurement (<code>up = 0</code>), never a missing series. Durations are seconds
 <td><code>httpcheck_target</code></td>
 </tr>
 <tr>
-<td><code>senhub_httpcheck_tls_expiry</code></td>
+<td><code>senhub_httpcheck_tls_expiry_seconds</code></td>
 <td>gauge</td>
-<td>days (negative once expired)</td>
+<td>s (negative once expired)</td>
 <td><code>httpcheck_target</code> (TLS targets only)</td>
 </tr>
 <tr>

@@ -965,6 +965,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#events-during-an-intake-outage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events during an intake outage
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2038,6 +2049,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -2052,10 +2090,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -2073,8 +2111,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4630,10 +4668,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4651,8 +4689,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4705,6 +4743,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -5561,6 +5627,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#events-during-an-intake-outage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events during an intake outage
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6094,7 +6171,7 @@
 <p>Two layouts are supported and the agent auto-detects which one you use:</p>
 <ul>
 <li><strong>Multi-file</strong>: <code>agent.yaml</code> for global settings plus <code>probes.d/</code> and <code>strategies.d/</code> directories for fragments. This is the layout <code>install</code>, <code>config init</code> and the Windows MSI generate. See <a href="#multi-file-configuration-layout">Multi-File Configuration Layout</a> below.</li>
-<li><strong>Single file</strong> (legacy): one <code>agent.yaml</code> or <code>agent-config.yaml</code> carrying top-level <code>probes:</code> and <code>storage:</code> blocks. Existing installs keep working; <code>senhub-agent config migrate</code> converts them. The single-file examples on this page show the same settings in one block for readability; in the multi-file layout, probes go under <code>probes.d/</code> and outputs under <code>strategies.d/</code>.</li>
+<li><strong>Single file</strong> (legacy): one <code>agent.yaml</code> or <code>agent-config.yaml</code> carrying top-level <code>probes:</code> and <code>storage:</code> blocks. The agent splits such a file into the multi-file layout at its next start (see <a href="#backward-compatibility">Backward compatibility</a>); <code>senhub-agent config migrate</code> does the same on demand. The single-file examples on this page show the same settings in one block for readability; in the multi-file layout, probes go under <code>probes.d/</code> and outputs under <code>strategies.d/</code>.</li>
 </ul>
 <h2 id="configuration-file-location">Configuration File Location<a class="headerlink" href="#configuration-file-location" title="Permanent link">&para;</a></h2>
 <p>The default configuration file is <code>agent.yaml</code> at the OS canonical path:</p>
@@ -6120,7 +6197,7 @@
 </tr>
 </tbody>
 </table>
-<p>Legacy <code>agent-config.yaml</code> files continue to work unchanged. You can override the path at install time; an absolute path is used as given, and a relative path resolves next to the binary:</p>
+<p>A legacy single-file <code>agent-config.yaml</code> is split into the multi-file layout at the next start. You can override the path at install time; an absolute path is used as given, and a relative path resolves next to the binary:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>./senhub-agent<span class="w"> </span>install<span class="w"> </span>--config-path<span class="w"> </span>/etc/senhub-agent/agent.yaml
 </code></pre></div>
 <h2 id="configuration-structure-overview">Configuration Structure Overview<a class="headerlink" href="#configuration-structure-overview" title="Permanent link">&para;</a></h2>
@@ -6228,6 +6305,9 @@ publishes that as a stream any output may consume.</p>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">debounce</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">exclude_cidrs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"10.50.0.0/16"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nt">inbound_callers</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">public_addresses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clear</span>
 </code></pre></div>
 <table>
 <thead>
@@ -6264,6 +6344,21 @@ publishes that as a stream any output may consume.</p>
 <td>Peer ranges to leave out entirely</td>
 </tr>
 <tr>
+<td><code>inbound_callers.enabled</code></td>
+<td><code>false</code></td>
+<td>Report who connects to this host's listeners, as OTLP <strong>log records</strong> and one metric, not as entities: the callers are workstations, clients and external addresses, which belong in the log store and not in the topology. Needs <code>enabled: true</code> above (the detector cycle is the clock of the socket read), an <code>otlp</code> output whose logs signal is on. It reads addresses, not processes, so it needs no privilege beyond reading the socket table. Off by default because which clients reach a host can be sensitive. Details below</td>
+</tr>
+<tr>
+<td><code>inbound_callers.public_addresses</code></td>
+<td><code>clear</code></td>
+<td>What leaves the host about a caller whose address is public: <code>clear</code> reports it, <code>truncated</code> reports only its /24 (IPv4) or /48 (IPv6) in <code>senhub.listener.caller.address.prefix</code> and no <code>client.address</code>, <code>count</code> only counts it and writes no record. Any other value is read as <code>count</code>. Private, CGNAT and unique-local addresses are always reported in clear</td>
+</tr>
+<tr>
+<td><code>ebpf.enabled</code></td>
+<td><code>true</code></td>
+<td>Lets the dependency scan consult the optional <code>senhub-ebpf</code> helper, when its socket <code>/run/senhub-ebpf/ebpf.sock</code> exists, for the process owning a socket the agent cannot read, and for per-socket retransmission counts. It does nothing without the helper. See <a href="../ebpf/">eBPF connection owners</a></td>
+</tr>
+<tr>
 <td><code>neighbors.enabled</code></td>
 <td><code>false</code></td>
 <td>Also report the hosts and devices this host sees in its ARP/NDP table, as <code>network.neighbor</code> entities (identity: this host and the neighbour MAC address, <code>AA-BB-CC-DD-EE-FF</code>), each linked to the local interface it was seen on. Neighbours seen only on link-local addresses or on the default Docker/Podman bridge ranges are left out. Off by default: the receiving Toise must know the <code>network.neighbor</code> type, or it rejects these entities</td>
@@ -6277,6 +6372,16 @@ publishes that as a stream any output may consume.</p>
 <td><code>aggregation.enabled</code></td>
 <td><code>false</code></td>
 <td>Link each member port of an Ethernet aggregate (LAG / LACP port-channel, Linux bond or team) to its aggregate interface (<code>aggregated_into</code>), on the host and on SNMP devices. The aggregate carries <code>senhub.interface.aggregation.mode</code> (<code>lacp</code>, <code>active-backup</code>, <code>static</code>); a member carries <code>senhub.interface.aggregation.state</code> (<code>active</code>, <code>standby</code>) only where the aggregate has a backup notion (LACP, active-backup). Addresses and routes sit on the aggregate while LLDP and switch tables see the members: without this link a path stops at every aggregate. Off by default: the receiving Toise must register the relation</td>
+</tr>
+<tr>
+<td><code>software.enabled</code></td>
+<td><code>false</code></td>
+<td>Report the software installed on this host as <code>host.software</code> entities, linked to the host by <code>installed_on</code>: the dpkg and rpm packages on Linux, the entries of the Windows Uninstall registry keys (64- and 32-bit views; system components and updates left out). Only changes are sent; an unchanged package is announced again every 6 hours and lives 24 hours. A database that cannot be read whole retracts nothing: the last read stays in force, with its own date. Off by default: the receiving Toise must register the type</td>
+</tr>
+<tr>
+<td><code>software.interval</code></td>
+<td><code>1h</code></td>
+<td>How often the package databases are read</td>
 </tr>
 </tbody>
 </table>
@@ -6293,6 +6398,8 @@ family between its interfaces (kernel switches on Linux, IP helper API on
 Windows), each absent when it could not be read: a path crosses a host only
 when it routes the path's address family, so a multi-homed server is not drawn
 as a gateway.</p>
+<p><strong>Inbound callers.</strong> With <code>inbound_callers.enabled</code>, each established connection to a listening port of the host is attributed to the listener (<code>service.endpoint</code>, the same value as the <code>service.listener</code> entity) and to the caller's address, never to its port. Three log events are sent: <code>senhub.listener.caller.seen</code> when a caller has been observed on <code>depends_on.debounce</code> reads (timestamped at its first read), <code>senhub.listener.caller.gone</code> when it has been missing for the same tolerance as a dependency (timestamped at its last read, with <code>senhub.listener.caller.presence.duration</code> in seconds), and <code>senhub.listener.caller.activity</code>, one per caller every 15 minutes, with <code>senhub.listener.caller.connection.observed</code> (distinct connections seen in the window), <code>senhub.listener.caller.connection.max</code> (most open at one read) and <code>senhub.listener.caller.window.duration</code>. Every record also carries <code>server.port</code>, <code>network.type</code> and <code>senhub.listener.caller.connection.count</code>, the connections open at the read that triggered it (0 on <code>gone</code>); the resource carries <code>host.id</code>. At most 32 callers per listener are reported: the set is frozen once full, and a place freed by a caller that went away goes to the candidate that appeared first, then by address.</p>
+<p>The metric <code>senhub.listener.caller.count</code> (unit <code>{address}</code>) is the number of distinct caller addresses of a listener at the last read, per <code>senhub.listener.caller.class</code>: <code>emitted</code> (reported, or about to be once the debounce is met; public addresses in <code>clear</code> and <code>truncated</code> modes included), <code>over_cap</code> (beyond the 32), <code>public</code> (public addresses in <code>count</code> mode only) and <code>local</code> (loopback, link-local, wildcard, an address of the host itself, the default Docker and Podman bridges, and any caller that reaches the host through a container bridge, veth or CNI interface or sits in the network of one: never reported). The four classes add up to the distinct addresses. The 32 and the 15 minutes are fixed. Nothing is sent to the topology backend.</p>
 <p>A loopback peer on an OS dynamic port (the client side of a one-shot local exchange) is never mapped as a dependency, whatever these settings say (since 0.6.2).</p>
 <p><strong>Why this is not under an output.</strong> What a host <em>is</em> does not depend on
 where the description is shipped. The detector feeds a channel that
@@ -6394,6 +6501,7 @@ has an answer that does not require reading the file.</p>
 </tr>
 </tbody>
 </table>
+<p>When a probe starts, or restarts because its configuration changed (an <code>interval</code> set by a fleet server included), it collects at once, then keeps a fixed phase of its own: up to 30 seconds, derived from the probe's name and the same on every start, so the probes of one agent do not all collect at the same second. The second collection therefore comes one interval plus that phase after the first, and the following ones exactly one interval apart.</p>
 <h3 id="custom-tags">Custom Tags<a class="headerlink" href="#custom-tags" title="Permanent link">&para;</a></h3>
 <p>You can attach custom tags to all metrics from a specific probe. Tags are included in the metric output for filtering and grouping in your monitoring system:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">probes</span><span class="p">:</span>
@@ -6510,6 +6618,11 @@ is refused by the web console.</p>
 <td><code>false</code></td>
 <td>Adds the Check Result channel (<code>senhub.probe.check.result</code>) and the unresolved-target channel (<code>senhub.probe.check.target.unresolved</code>) to PRTG sensors. Service channels (<code>host.service.running</code>) never use a lookup, with or without it. Leave it off unless the SenHub lookup files are installed on the PRTG core: a channel naming a lookup the core does not have turns the whole sensor Warning (PE272). See <a href="../web-interface/#installing-prtg-value-lookups">Installing PRTG value lookups</a></td>
 </tr>
+<tr>
+<td><code>prtg.target_down_warning</code></td>
+<td><code>true</code></td>
+<td>Turns the sensor of a probe whose last check failed (an <code>http_check</code> on a closed port, a database refusing the login) Warning, with the cause as the sensor text, for example <code>Target down: timeout</code>. It needs no lookup file. Set it to <code>false</code> to keep such sensors green, as before 0.7.2</td>
+</tr>
 </tbody>
 </table>
 <h3 id="available-endpoint-types">Available Endpoint Types<a class="headerlink" href="#available-endpoint-types" title="Permanent link">&para;</a></h3>
@@ -6600,6 +6713,7 @@ storage but <code>http</code>.</p>
 <a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">      </span><span class="nt">server_url</span><span class="p">:</span><span class="w"> </span><span class="s">"https://eu-west-1.intake.senhub.io"</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">      </span><span class="nt">queue_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">      </span><span class="nt">sync_interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30s</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">      </span><span class="nt">backlog_max_age</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24h</span>
 </code></pre></div>
 <table>
 <thead>
@@ -6641,8 +6755,30 @@ storage but <code>http</code>.</p>
 <td><code>30s</code></td>
 <td>How often the queue is flushed. A large batch is flushed earlier on its own</td>
 </tr>
+<tr>
+<td><code>backlog_path</code></td>
+<td><code>event</code></td>
+<td><code>event-queue</code> under the agent state directory</td>
+<td>Directory where events the intake has not acknowledged are kept</td>
+</tr>
+<tr>
+<td><code>backlog_max_bytes</code></td>
+<td><code>event</code></td>
+<td><code>134217728</code> (128 MiB)</td>
+<td>Disk cap of the undelivered events. Past it the oldest are dropped and counted</td>
+</tr>
+<tr>
+<td><code>backlog_max_age</code></td>
+<td><code>event</code></td>
+<td><code>24h</code></td>
+<td>Undelivered events older than this are dropped and counted</td>
+</tr>
 </tbody>
 </table>
+<h3 id="events-during-an-intake-outage">Events during an intake outage<a class="headerlink" href="#events-during-an-intake-outage" title="Permanent link">&para;</a></h3>
+<p>When the intake does not answer (network failure, timeout, 5xx, 408, 429, 401, 403), the <code>event</code> storage writes the events it could not deliver to disk, one file per batch, in <code>event-queue</code> under the agent state directory (<code>backlog_path</code> moves it). A restart during the outage loses nothing: the agent replays the files, oldest first, as soon as the intake answers, and deletes a file only after the intake has acknowledged it. Each event carries its <code>senhub_event_id</code> from the first attempt, so the intake can recognise a copy sent twice.</p>
+<p>The backlog is bounded. With the defaults it holds about 190,000 events (128 MiB at roughly 0.7 KB per event): four hours of a host emitting 13 events per second, and a day of a quieter one. Past the size cap or <code>backlog_max_age</code>, the oldest events are dropped, counted in <code>senhub.agent.push.buffer.dropped</code> (<code>strategy="event"</code>), and summarised in at most one warning a minute, with the number of events dropped. A batch the intake refuses for good (for example a 422) is dropped and counted, not kept. When the agent stops, the final flush stops at the shutdown deadline and whatever it did not send stays on disk for the next start.</p>
+<p>If the directory cannot be written, the agent logs one warning at start and keeps undelivered events in memory only (bounded, lost on restart), as before.</p>
 <h2 id="cache-section">Cache Section<a class="headerlink" href="#cache-section" title="Permanent link">&para;</a></h2>
 <p>The <code>cache</code> section controls how long collected metrics are kept in memory before being discarded.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">cache</span><span class="p">:</span>
@@ -6892,7 +7028,7 @@ storage but <code>http</code>.</p>
 <h3 id="obtaining-a-license">Obtaining a License<a class="headerlink" href="#obtaining-a-license" title="Permanent link">&para;</a></h3>
 <p>Contact SenHub support (support@senhub.io) to request a license token. Specify the probe types you need:</p>
 <ul>
-<li><strong>Pro license</strong>: adds the deep vendor, HA, cloud and active-check integrations — <code>citrix</code>, <code>netscaler</code>, <code>veeam</code>, <code>redfish</code>, <code>ibmi</code>, <code>powerstore</code>, <code>mssql_ha</code>, <code>oracle_enterprise</code>, <code>hyperv_ha</code>, <code>vsphere_ha</code>, <code>ad_hybrid</code>, <code>exchange_online</code>, <code>azure_container_apps</code>, <code>ping_gateway</code>, <code>ping_webapp</code>, <code>load_webapp</code></li>
+<li><strong>Pro license</strong>: adds the deep vendor, HA, cloud and active-check integrations — <code>citrix</code>, <code>netscaler</code>, <code>veeam</code>, <code>redfish</code>, <code>ibmi</code>, <code>powerstore</code>, <code>mssql_ha</code>, <code>oracle_enterprise</code>, <code>hyperv_ha</code>, <code>vsphere_ha</code>, <code>ad_hybrid</code>, <code>exchange_online</code>, <code>azure_container_apps</code>, <code>azure_container_app_jobs</code>, <code>azure_monitor</code>, <code>azure_log_query</code>, <code>entra_id</code>, <code>ping_gateway</code>, <code>ping_webapp</code>, <code>load_webapp</code></li>
 <li><strong>Enterprise license</strong>: all current and future probe types</li>
 </ul>
 <h3 id="where-the-license-is-stored">Where the license is stored<a class="headerlink" href="#where-the-license-is-stored" title="Permanent link">&para;</a></h3>
@@ -6917,11 +7053,9 @@ accepted; the agent says so when it meets one, and support re-issues it
 as a JWT.</p>
 <h3 id="activating-a-license">Activating a License<a class="headerlink" href="#activating-a-license" title="Permanent link">&para;</a></h3>
 <p><strong>Option A — drop the file (simplest).</strong> Save the license file you received
-from support as <code>license.jwt</code> next to <code>agent.yaml</code> (see paths above), then
-restart the agent:</p>
+from support as <code>license.jwt</code> next to <code>agent.yaml</code> (see paths above):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Linux</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo<span class="w"> </span>cp<span class="w"> </span>license.jwt<span class="w"> </span>/etc/senhub-agent/license.jwt
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>senhub-agent
 </code></pre></div>
 <p><strong>Option B — CLI.</strong> Activate with the token; this validates it, verifies that it
 is issued for this agent (or for your organisation), and writes <code>license.jwt</code> for you:</p>
@@ -6929,8 +7063,9 @@ is issued for this agent (or for your organisation), and writes <code>license.jw
 </code></pre></div>
 <p>Read from standard input, the token stays out of the process list and the
 shell history; it is also accepted as the argument.</p>
-<p>Either way, <strong>the license takes effect after restarting the agent</strong> — a license
-change is not picked up while the agent is running.</p>
+<p>Either way, a running agent applies the license within a few seconds, without
+a restart. Only an agent whose configuration watch is off (<code>senhub-agent doctor</code>
+reports it) needs a restart to see it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Never copy an agent key to another machine</p>
 <p>A licence bound to one agent key is valid on that agent only. To license
@@ -6977,7 +7112,7 @@ Free tier — the whole universal collection tier, abbreviated above; see the
 </tr>
 <tr>
 <td><strong>Pro</strong></td>
-<td>All free + citrix, netscaler, veeam, redfish, ibmi, powerstore, mssql_ha, oracle_enterprise, hyperv_ha, vsphere_ha, ad_hybrid, exchange_online, azure_container_apps, ping_gateway, ping_webapp, load_webapp</td>
+<td>All free + citrix, netscaler, veeam, redfish, ibmi, powerstore, mssql_ha, oracle_enterprise, hyperv_ha, vsphere_ha, ad_hybrid, exchange_online, azure_container_apps, azure_container_app_jobs, azure_monitor, azure_log_query, entra_id, ping_gateway, ping_webapp, load_webapp</td>
 </tr>
 <tr>
 <td><strong>Enterprise</strong></td>
@@ -7036,6 +7171,7 @@ Free tier — the whole universal collection tier, abbreviated above; see the
 </tr>
 </tbody>
 </table>
+<p><strong>Precedence.</strong> A fleet server connected through OpAMP can push an <code>update</code> block (see <a href="../opamp/#updates-driven-by-the-server-v2">Updates driven by the server</a>). While that block is in force it replaces <code>enabled</code> and <code>version</code> of this file: <code>auto: true</code> turns updates on even when <code>enabled: false</code>, and its <code>target_version</code> replaces <code>version</code>. <code>url</code> and <code>include_beta</code> always stay local. When the server stops sending the block, or the overlay is withdrawn, this file rules again at once, without a restart. A tarball install, or a <code>.deb</code> or <code>.rpm</code> install whose root update unit is disabled, answers such a target with <code>not_replaceable</code>; with the unit enabled, a package install applies it through <a href="../installation/#the-root-update-unit">the root update unit</a>, which ignores <code>url</code> and uses the release server built into the agent.</p>
 <p>Even with <code>enabled: false</code>, the agent checks for new versions at startup and logs a message if an update is available. Use <code>sudo /usr/local/bin/senhub-agent update --list</code> to see available versions and <code>sudo /usr/local/bin/senhub-agent update &lt;version&gt;</code> to install manually.</p>
 <h2 id="validating-configuration">Validating Configuration<a class="headerlink" href="#validating-configuration" title="Permanent link">&para;</a></h2>
 <p>Use the built-in configuration checker before deploying changes:</p>
@@ -7141,7 +7277,7 @@ Free tier — the whole universal collection tier, abbreviated above; see the
 <a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span><span class="nt">endpoints</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">prtg</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">nagios</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">prometheus</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">web</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <h3 id="backward-compatibility">Backward compatibility<a class="headerlink" href="#backward-compatibility" title="Permanent link">&para;</a></h3>
-<p>At each start, a main file that contains a top-level <code>probes:</code> or <code>storage:</code> block is split into the multi-file layout before it is loaded, by the same engine as <code>senhub-agent config migrate</code>. The globals stay in the main file, each strategy goes to its own <code>strategies.d/</code> file, and each probe to its own <code>probes.d/NN-&lt;name&gt;.yaml</code>, numbered from 10 in the original order (from 0.6.5; 0.6.2 to 0.6.4 put every probe in <code>probes.d/00-host.yaml</code>). Fragments the installer laid down and that were never edited (an empty file, or the default <code>probes.d/00-host.yaml</code>, <code>probes.d/05-services.yaml</code>, <code>probes.d/06-swarm.yaml</code> or <code>strategies.d/00-http.yaml</code>) are set aside with the suffix <code>.install-default</code> rather than blocking the split (from 0.6.4; earlier versions refused to split beside them). A fragment you wrote yourself still blocks it, since the split would start what the monolithic file had been ignoring. The agent checks that the split layout resolves to the same configuration as the original file, and restores the original otherwise. Inline secrets are then sealed into the secret store, as at any start. The log says which happened:</p>
+<p>At each start, a main file that contains a top-level <code>probes:</code> or <code>storage:</code> block is split into the multi-file layout before it is loaded, by the same engine as <code>senhub-agent config migrate</code>. The globals stay in the main file, each strategy goes to its own <code>strategies.d/</code> file, and each probe to its own <code>probes.d/NN-&lt;name&gt;.yaml</code>, numbered from 10 in the original order (from 0.6.5; 0.6.2 to 0.6.4 put every probe in <code>probes.d/00-host.yaml</code>). Fragments the installer laid down and that were never edited (an empty file, or the default <code>probes.d/00-host.yaml</code>, <code>probes.d/05-services.yaml</code>, <code>probes.d/06-swarm.yaml</code> or <code>strategies.d/00-http.yaml</code>) are set aside with the suffix <code>.install-default</code> rather than blocking the split (from 0.6.4; earlier versions refused to split beside them). A fragment you wrote yourself still blocks it, since the split would start what the monolithic file had been ignoring. The agent checks that the split layout resolves to the same configuration as the original file, and restores the original otherwise. The original file is kept as <code>&lt;file&gt;.pre-multi-file.&lt;timestamp&gt;</code> until the secrets are sealed, then deleted, since it may hold them in plain text. Inline secrets are then sealed into the secret store, as at any start. The log says which happened:</p>
 <blockquote>
 <p>Harmonised monolithic config to multi-file layout</p>
 <p>Monolithic config not split; continuing with the current layout</p>

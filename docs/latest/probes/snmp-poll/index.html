@@ -1292,6 +1292,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -1310,10 +1337,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1331,8 +1358,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4090,10 +4117,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4111,8 +4138,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4165,6 +4192,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -5031,7 +5086,34 @@ carries <code>senhub.link.peer_state</code>: <code>unread</code> (the far device
 <code>stale</code> (its last reading is older than three of its sweeps) or
 <code>unreachable</code> (it stopped answering). The attribute is absent when both ends
 were read. A device that stops answering is no longer reported after three
-topology intervals; it leaves the map as unmonitored, not as gone.</p>
+topology intervals. The agent sends no deletion for it: the consumer (Toise)
+expires its entities at the interval they were announced with, as a silent
+producer, so a short outage does not remove the device and its links. Only
+removing the target from the configuration retires it explicitly.</p>
+<p>A polled device is keyed by the first of these it answers: its chassis
+serial (with the vendor's enterprise number), the MAC read over SNMP (the
+bridge address, or else the hardware address of its first physical Ethernet
+interface), its SNMP engine ID, its <code>sysName</code>, then the polled address. The
+LLDP chassis MAC is reported as <code>senhub.lldp.chassis_mac</code> but never keys the
+polled device, so turning LLDP on or off does not change its identity. When
+the bridge address changes while the engine ID stays (a stack whose master
+changed, a replaced module), the device keeps its identity. On an upgrade
+that changes a device's key, the agent announces it once: a <code>same_as</code> link
+from the new key to the old one, then the retirement of the old one.</p>
+<p>Some devices answer a value they share with another device: lab images
+often report the same bridge address, and a configuration copied to another
+switch carries its engine ID. When two polled targets that are visibly two
+devices (a different <code>sysName</code>, chassis serial, first Ethernet MAC or engine
+ID) resolve to the same value, the agent stops using that value for both and
+keys each on the next one it answers. The decision is kept in the agent's
+state directory, so it survives a restart and the removal of one of the two
+targets. A device already published under that value moves to its new key
+with a <code>same_as</code> link; if both had been published under it, the merged
+device is retired without a link. After the agent starts, a device keyed on
+a MAC is published once every target has had time to answer, so a shared
+value is detected before anything is sent. The agent only compares the
+targets it polls itself: two agents polling one device each cannot see that
+they share a value.</p>
 <p>Topology is off until the <code>entities</code> block is enabled, and only the
 <a href="../../otlp/">OTLP output</a> carries it, see <a href="../../topology/">Topology</a>.</p>
 <p>One probe instance polls one device for its metrics. With a <code>discovery</code>
@@ -5501,7 +5583,7 @@ startup, not one at a time.</p>
 <p><code>retries</code> matters on a congested link: UDP loses packets, and each
 attempt costs one <code>timeout</code> before the device counts as unanswered.
 <code>topology_interval</code> is a slower rail, independent of <code>interval</code>: the
-topology is swept at most once per <code>topology_interval</code>, inside a poll
+topology is swept once per <code>topology_interval</code> (a poll cycle that starts up to a tenth of <code>interval</code> early still sweeps), inside a poll
 cycle. A sweep stops its walks once it has run for <code>interval</code> (30
 seconds at least) and still reads the device identity. It stops at its
 first read that times out when the device has answered nothing yet, so
@@ -5587,9 +5669,9 @@ error, never a silent gap. With <code>index_label</code>, the OID is walked as a
 table and the row index becomes that tag.</p>
 <h3 id="discovery">Discovery<a class="headerlink" href="#discovery" title="Permanent link">&para;</a></h3>
 <p>A <code>discovery</code> block makes the probe crawl outward from seed devices
-through their LLDP neighbor tables (CDP is not read), bounded by CIDR ranges and depth and
+through their LLDP and CDP neighbor tables, bounded by CIDR ranges and depth and
 device caps, and report every device found on the entity rail: the
-device, its interfaces and addresses, its routes and its LLDP links.
+device, its interfaces and addresses, its routes and its LLDP and CDP links.
 Discovered devices give topology only, no metrics: metrics stay with
 the polled <code>target</code>.</p>
 <p>The credentials are the only thing the block needs. Without <code>seeds</code>, the
@@ -5692,9 +5774,10 @@ at any time.</p>
 <p>The filter runs first, then at most <code>max_routes</code> routes are published per
 device (500 by default). Connected and default routes are always kept, outside
 the bound. The device entity carries <code>senhub.routes.filtered</code> (routes the
-filter left out), <code>senhub.routes.limit</code> and <code>senhub.routes.omitted</code> (routes the
-bound left out), so a table cut by the bound is never mistaken for a complete
-one. A device carrying a full Internet table
+filter left out), <code>senhub.routes.limit</code> and <code>senhub.routes.truncated</code> (true while the bound
+cuts the table), so a table cut by the bound is never mistaken for a complete
+one. The exact count stays in the agent log line <code>route table bound: some
+routes omitted</code>. A device carrying a full Internet table
 is not meant to be inventoried route by route.</p>
 <h4 id="learned-neighbours">Learned neighbours<a class="headerlink" href="#learned-neighbours" title="Permanent link">&para;</a></h4>
 <p>With <code>neighbors: true</code>, the bridge forwarding table (<code>dot1qTpFdbTable</code>, or
@@ -5731,15 +5814,20 @@ setting <code>entities.neighbors.resolves_to</code>. The relation carries a <cod
 table <code>senhub-agent/snmp-arp</code>.</p>
 <p>A MAC owned by the observing device itself, multicast and broadcast
 addresses, entries the device marks as its own and entries it has not learned
-are not published. A neighbour leaves, as <code>aged_out</code>, when a successful read
-of the tables no longer lists it; a read that fails keeps the neighbours of
-the previous one.</p>
+are not published. A neighbour is never deleted because a read stops listing
+it: a switch forgets an idle MAC within minutes, so its absence says nothing
+about the neighbour. Each neighbour announces a liveness interval of 24 hours,
+and the topology consumer retires it when no read has listed it for that long.
+A neighbour that really left therefore stays visible for up to 24 hours.</p>
 <p>At most <code>max_neighbors</code> neighbours are published per device (1000 by
 default). Above the bound, the neighbours resolved to an interface are kept
-first, then those with an IP address, then the others by MAC address. The
+first, then those with an IP address, then the others. Within each of these
+groups, the neighbours published at the previous read come first while they
+are still listed, then the others by MAC address, so the cut does not move
+with every arrival. The
 device entity carries <code>senhub.neighbors.limit</code> and
-<code>senhub.neighbors.omitted</code>, so a cut table is never mistaken for a complete
-one, and the agent logs <code>neighbor table bound: some neighbors omitted</code> at
+<code>senhub.neighbors.truncated</code> (true while the bound cuts the table), so a cut
+table is never mistaken for a complete one, and the agent logs <code>neighbor table bound: some neighbors omitted</code> at
 Info once per cut. A neighbour the bound leaves out after it was published
 is not retired explicitly: it leaves the topology when its liveness interval
 expires. VLAN membership (<code>dot1qVlanStaticTable</code>) is not published yet.</p>
@@ -5936,6 +6024,20 @@ series' tags.</p>
 <td>SNMP {instance} Identity Collisions</td>
 <td>#</td>
 <td>Sweeps since the agent started in which this target resolved to a device id another target of the same agent holds for a different device (other sysName or chassis MAC)</td>
+</tr>
+<tr>
+<td><code>senhub.snmp.cdp.unresolved</code></td>
+<td><code>snmp_poll_cdp_unresolved</code></td>
+<td>SNMP {instance} CDP Neighbours Unresolved</td>
+<td>#</td>
+<td>CDP neighbours the last topology sweep could not match to a polled device and port, so drew no link for; their local interface carries senhub.link.peer_state=unread</td>
+</tr>
+<tr>
+<td><code>senhub.snmp.topology.walk_failures</code></td>
+<td><code>snmp_poll_topology_walk_failures</code></td>
+<td>SNMP {instance} Topology Walk Failures {table}</td>
+<td>#</td>
+<td>Topology walks of this table that failed since the agent started (lldp, cdp, routes, ifmib, ipaddr, fdb, arp); a failed LLDP or CDP walk leaves the device without those links until the next read</td>
 </tr>
 <tr>
 <td><code>senhub.snmp.engine_id.mac_mismatch</code></td>

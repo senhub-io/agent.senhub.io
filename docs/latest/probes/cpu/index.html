@@ -1292,6 +1292,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ebpf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eBPF connection owners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -1310,10 +1337,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
         
           
-          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
+          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
             
   
   
@@ -1331,8 +1358,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_20">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_21">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4424,10 +4451,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
         
           
-          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
+          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
             
   
   
@@ -4445,8 +4472,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_22">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_23">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4499,6 +4526,34 @@
     
   
     Next (unreleased)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/0.7.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.2
   
 
     
@@ -5709,11 +5764,12 @@
 <p>On macOS, the <code>gopsutil</code> library has limited support for detailed CPU time metrics (<code>cpu.Times()</code>). The CPU probe implements graceful degradation:</p>
 <ul>
 <li><strong>If detailed CPU times unavailable</strong>: Probe continues with load average metrics (cpu_load1, cpu_load5, cpu_load15)</li>
-<li><strong>Always available</strong>: CPU usage percentage (cpu_usage_total, cpu_core_usage)</li>
+<li><strong>Always available</strong>: CPU usage percentage (cpu_usage_total, cpu_core_usage); where <code>cpu.Times()</code> is missing it is a one-second sample taken at each collection</li>
 <li><strong>Behavior</strong>: Logs warnings for unavailable metrics but remains active</li>
 </ul>
 <p>This ensures the probe stays functional even when platform limitations exist, providing at minimum load average and usage percentage metrics.</p>
 <h2 id="key-metrics-summary">Key Metrics Summary<a class="headerlink" href="#key-metrics-summary" title="Permanent link">&para;</a></h2>
+<p>On Linux and the other Unix systems, <code>cpu_usage_total</code> and <code>cpu_core_usage</code> are averages over the probe interval, computed from the same CPU time counters as the per-mode shares (<code>cpu_user</code>, <code>cpu_idle</code>, ...): usage is the share of time spent neither idle nor waiting on I/O. Like the per-mode shares, they appear from the second collection after a start.</p>
 <h3 id="cross-platform-metrics">Cross-Platform Metrics<a class="headerlink" href="#cross-platform-metrics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
