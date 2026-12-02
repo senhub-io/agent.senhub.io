@@ -1292,33 +1292,6 @@
       
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -1337,10 +1310,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" checked>
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1358,8 +1331,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4067,10 +4040,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -4088,8 +4061,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4142,34 +4115,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -5241,13 +5186,6 @@ mistake.</p>
   record still being assembled is not part of the saved position: after
   a crash it is read again, not lost. Plan deduplication downstream if
   exact-once matters.</li>
-<li><strong>A hard stop can lose the last records.</strong> The saved position moves
-  once a record is handed to the outputs, not once an output has sent
-  it. A <code>kill -9</code>, an out-of-memory kill or a power cut can therefore
-  lose the records read in the few seconds before it: they were in the
-  agent's memory, on their way to the output, and the position was
-  already past them. A normal stop, a restart or an update sends them
-  first, and an export the backend refuses is kept on disk.</li>
 <li><strong>Event-driven.</strong> No polling cycle: records ship as lines are
   written.</li>
 <li><strong>Start position.</strong> Default is tail-from-now. Set

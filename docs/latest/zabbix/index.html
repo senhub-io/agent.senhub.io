@@ -1658,33 +1658,6 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../ebpf/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    eBPF connection owners
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
     
@@ -1699,10 +1672,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_21" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
         
           
-          <label class="md-nav__link" for="__nav_21" id="__nav_21_label" tabindex="">
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="">
             
   
   
@@ -1720,8 +1693,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_21_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_21">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4277,10 +4250,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_23" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
         
           
-          <label class="md-nav__link" for="__nav_23" id="__nav_23_label" tabindex="">
+          <label class="md-nav__link" for="__nav_22" id="__nav_22_label" tabindex="">
             
   
   
@@ -4298,8 +4271,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_23_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_23">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_22">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4352,34 +4325,6 @@
     
   
     Next (unreleased)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../whats-new/0.7.2/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    0.7.2
   
 
     
@@ -5418,7 +5363,7 @@ is set, on the agent or in the Zabbix interface:</p>
 </tr>
 <tr>
 <td>Container</td>
-<td><code>SENHUB_ZABBIX_SERVER=zabbix.example.com:10051</code>, and <code>SENHUB_ZABBIX_HOSTNAME=&lt;name&gt;</code> where the platform renames the container on every deployment</td>
+<td><code>SENHUB_ZABBIX_SERVER=zabbix.example.com:10051</code></td>
 </tr>
 </tbody>
 </table>
@@ -6266,9 +6211,8 @@ are; <code>--version 8.0</code> is not needed and does not exist.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>senhub-agent zabbix setup --url &lt;frontend&gt; [--token-file &lt;path&gt;]
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>                          [--group &lt;name&gt;] [--metadata &lt;string&gt;]
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>                          [--action-name &lt;name&gt;] [--probe &lt;type&gt; ...] [--all-probes]
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>                          [--host &lt;name&gt; ...]
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>                          [--discovery-delay &lt;interval&gt; | --no-discovery-delay]
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>                          [--prefix &lt;key prefix&gt;] [--version 6.0|7.0] [--dry-run]
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>                          [--discovery-delay &lt;interval&gt; | --no-discovery-delay]
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>                          [--prefix &lt;key prefix&gt;] [--version 6.0|7.0] [--dry-run]
 </code></pre></div>
 <table>
 <thead>
@@ -6315,11 +6259,6 @@ are; <code>--version 8.0</code> is not needed and does not exist.</p>
 <td>Import and link every template that carries an item on the platform</td>
 </tr>
 <tr>
-<td><code>--host</code></td>
-<td></td>
-<td>Also link the templates of this run on this host, already registered; its technical name as the host page shows it. Repeatable. See <a href="#a-host-already-registered-keeps-the-templates-it-was-given">A host already registered</a></td>
-</tr>
-<tr>
 <td><code>--discovery-delay</code></td>
 <td><code>5m</code></td>
 <td>Interval set on the discovery rules of the imported templates</td>
@@ -6363,19 +6302,9 @@ afterwards. Re-running <code>zabbix setup</code> after an upgrade refreshes the
 content of every template, and hosts already linked to them receive the
 change. A template the action links for the first time, because you
 named a new probe with <code>--probe</code>, reaches only the hosts that register
-from then on. For the hosts already there, name them with <code>--host</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>senhub-agent<span class="w"> </span>zabbix<span class="w"> </span>setup<span class="w"> </span>--url<span class="w"> </span>https://zabbix.example.com<span class="w"> </span>--token-file<span class="w"> </span>~/.zbx-token<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span>--probe<span class="w"> </span>azure_container_apps<span class="w"> </span>--host<span class="w"> </span>web-01
-</code></pre></div>
-<p>Name every probe your hosts should get when they register, the ones
-already in use included: the action is replaced with the set of that
-run. The command
-links, on each named host, the templates of the run that the host does
-not link yet. It keeps what the host already links, leaves every other
-host alone, and finds the platform (Linux or Windows) of the host from
-the templates it already carries. Add <code>--dry-run</code> to read what it would
-link. Without <code>--host</code>, select the hosts under <strong>Data collection &gt;
-Hosts</strong>, then <strong>Mass update &gt; Templates &gt; Link</strong>.</p>
+from then on. For the hosts already there, link it yourself: select them
+under <strong>Data collection &gt; Hosts</strong>, then <strong>Mass update &gt; Templates &gt;
+Link</strong>.</p>
 
 
 
