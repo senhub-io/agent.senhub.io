@@ -605,7 +605,7 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Observability agent",
         "operatingSystem": "Linux, Windows",
-        "softwareVersion": "0.7.1",
+        "softwareVersion": "0.7.2",
         "description": "Open source OpenTelemetry agent that collects metrics, logs and traces once and serves OpenTelemetry (OTLP), Prometheus, Zabbix, PRTG and Nagios at the same time. Runs on Linux amd64 and arm64 and Windows amd64, also as container image, Helm chart for Kubernetes, and Podman.",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "codeRepository": "https://github.com/senhub-io/senhub-agent",
@@ -725,13 +725,13 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
           <pre class="tab-panel" id="install-deb" hidden>curl -fsSL https://packages.senhub.io/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/senhub.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/senhub.gpg] https://packages.senhub.io/apt stable main" | sudo tee /etc/apt/sources.list.d/senhub.list
 sudo apt update &amp;&amp; sudo apt install senhub-agent-oss</pre>
-          <pre class="tab-panel" id="install-win" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.1/senhub-agent-oss-0.7.1-amd64.msi -OutFile senhub-agent.msi
+          <pre class="tab-panel" id="install-win" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.2/senhub-agent-oss-0.7.2-amd64.msi -OutFile senhub-agent.msi
 msiexec /i senhub-agent.msi /qn</pre>
           <pre class="tab-panel" id="install-docker" hidden>docker run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent ghcr.io/senhub-io/senhub-agent:0.7</pre>
           <pre class="tab-panel" id="install-podman" hidden>podman run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent -p 8080:8080 ghcr.io/senhub-io/senhub-agent:0.7</pre>
           <pre class="tab-panel" id="install-helm" hidden>kubectl create namespace senhub
 kubectl label namespace senhub pod-security.kubernetes.io/enforce=privileged
-helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.1 -n senhub</pre>
+helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.2 -n senhub</pre>
         </div>
         <button class="copy" type="button">Copy</button>
       </div>
@@ -1221,6 +1221,12 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
     <hr class="rule center">
     <div class="news">
       <div class="item">
+        <div class="ver">0.7.2</div>
+        <div>
+          <h3>Steadier SNMP topology and fleet-driven updates</h3>
+          <p>A device that stops answering or returns a truncated interface table is no longer removed, and Cisco CDP links reach the map. Metrics, traces and events survive a collector or intake outage, and OTLP exports each measurement once. OpAMP (Enterprise) adopts local probes and delivers sealed secrets, while <code>.deb</code> and <code>.rpm</code> installs gain a root update unit.</p>
+        </div>
+      </div><div class="item">
         <div class="ver">0.7.1</div>
         <div>
           <h3>OpAMP remote management and parallel probes</h3>
@@ -1231,12 +1237,6 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
         <div>
           <h3>Secrets masked in log records</h3>
           <p>Log records are masked before leaving the agent, so clear passwords and tokens never reach the backend. The Proxmox VE probe now covers disk, ZFS, and backup health, and the console has a page per probe.</p>
-        </div>
-      </div><div class="item">
-        <div class="ver">0.6.4</div>
-        <div>
-          <h3>SNMP discovery and Kubernetes from the node</h3>
-          <p>The agent maps its network using routing tables, SNMP discovery over LLDP, and discovered machines. Kubernetes nodes report kubelet metrics and pod logs, and the series indicating service status are renamed.</p>
         </div>
       </div>
       <p class="all"><a href="/news.html">All releases →</a></p>

@@ -114,6 +114,25 @@
 
     <div class="entry current">
       <div class="side">
+        <div class="ver">0.7.2</div>
+        <div class="date">2026-12-02</div>
+      </div>
+      <div class="body">
+        <h2>Steadier SNMP topology and fleet-driven updates</h2>
+        <p>A device that stops answering or returns a truncated interface table is no longer removed, and turning LLDP on no longer changes its key. Cisco CDP links reach the map and failed table reads are counted in <code>senhub.snmp.topology.walk_failures</code>. Metrics, traces and events survive a collector or intake outage, and OTLP exports each measurement once. OpAMP (Enterprise) adopts local probes, delivers sealed secrets and licences, and drives updates; package installs gain a root update unit and a new Windows MSI updates itself.</p>
+        <h3>Before you upgrade</h3>
+        <ul class="pts">
+          <li>On IBM i, per-receiver journal series and per-queue writer series are off by default; set <code>journal_receiver_series: true</code> and <code>output_queue_writers: true</code> to keep them.</li>
+          <li>PRTG sensors turn Warning when their target is down; set <code>prtg:</code> <code>target_down_warning: false</code> in the <code>http</code> output to keep them as before.</li>
+          <li>Metrics no longer carry <code>os.version</code>, <code>os.build_id</code> and <code>os.description</code>; a query filtering on <code>os_version</code> or <code>os_build_id</code> should join on <code>senhub_agent_build_info</code> instead.</li>
+          <li>On Linux, <code>cpu_usage_total</code> and <code>cpu_core_usage</code> now average over the probe interval instead of one second; thresholds set on the old values may need a look.</li>
+        </ul>
+        <p class="more"><a href="/docs/latest/whats-new/0.7.2/">Full release note</a></p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="side">
         <div class="ver">0.7.1</div>
         <div class="date">2026-11-12</div>
       </div>
