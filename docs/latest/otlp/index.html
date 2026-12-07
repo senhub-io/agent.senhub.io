@@ -4503,6 +4503,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../whats-new/0.7.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../whats-new/0.7.2/" class="md-nav__link">
         
   
@@ -6110,7 +6138,8 @@ can keep the full attribute set while this one redacts.</p>
 <ul>
 <li><strong>Identity keys cannot be redacted.</strong> Keys that identify an entity
   (<code>host.id</code>, <code>service.instance.id</code>, <code>container.id</code>,
-  <code>network.device.id</code>, <code>db.instance.id</code>, <code>vmid</code>) are refused at config
+  <code>network.device.id</code>, <code>db.instance.id</code>, <code>toise.vmid</code>, <code>toise.mac</code>, and
+  <code>vmid</code>, the Hyper-V key before 0.7.3) are refused at config
   load with an error — removing an entity's identity would destroy the
   entity, not protect it. Any other key is accepted.</li>
 <li><strong>Trade-off on <code>hw.serial_number</code>.</strong> The hardware serial is the

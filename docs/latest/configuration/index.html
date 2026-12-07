@@ -4763,6 +4763,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../whats-new/0.7.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../whats-new/0.7.2/" class="md-nav__link">
         
   
@@ -6366,7 +6394,7 @@ publishes that as a stream any output may consume.</p>
 <tr>
 <td><code>neighbors.resolves_to</code></td>
 <td><code>false</code></td>
-<td>Also link a neighbour to the interface that owns its MAC (<code>resolves_to</code>, with a <code>basis</code> of <code>arp</code>, <code>ndp</code> or <code>fdb</code> and a <code>confidence</code>), only when this agent observed both ends: the host's gateway neighbour to the router interface its own <code>snmp_poll</code> read, and the host's own MAC learned on a switch port to the host's interface. Another host's MAC is never resolved. This is what lets a path descend from a host to its switch port. Off by default: the receiving Toise must accept the relation's attributes</td>
+<td>Also link a neighbour to the interface that owns its MAC (<code>resolves_to</code>, with a <code>toise.relationship.basis</code> of <code>arp</code>, <code>ndp</code> or <code>fdb</code> and a <code>toise.relationship.confidence</code>), only when this agent observed both ends: the host's gateway neighbour to the router interface its own <code>snmp_poll</code> read, and the host's own MAC learned on a switch port to the host's interface. Another host's MAC is never resolved. This is what lets a path descend from a host to its switch port. Off by default: the receiving Toise must accept the relation's attributes</td>
 </tr>
 <tr>
 <td><code>aggregation.enabled</code></td>

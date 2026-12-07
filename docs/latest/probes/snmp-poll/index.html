@@ -4212,6 +4212,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../whats-new/0.7.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../whats-new/0.7.2/" class="md-nav__link">
         
   
@@ -5808,8 +5836,8 @@ learned on: the bridge port for a forwarding entry, the interface of the ARP
 entry (often a VLAN interface). It is also linked with <code>resolves_to</code> to the
 interface that owns the MAC when this agent knows it, one of this host's own
 interfaces or an interface of another device this agent polls, without
-setting <code>entities.neighbors.resolves_to</code>. The relation carries a <code>basis</code> of
-<code>fdb</code> or <code>arp</code>. A neighbour found in the forwarding table rides the
+setting <code>entities.neighbors.resolves_to</code>. The relation carries a
+<code>toise.relationship.basis</code> of <code>fdb</code> or <code>arp</code>. A neighbour found in the forwarding table rides the
 <code>senhub-agent/snmp-fdb</code> instrumentation scope, one known only from the ARP
 table <code>senhub-agent/snmp-arp</code>.</p>
 <p>A MAC owned by the observing device itself, multicast and broadcast
