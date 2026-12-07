@@ -2,7 +2,7 @@
 
 > SenHub Agent is an open source OpenTelemetry agent published by Sensor Factory under the Apache 2.0 license. It collects metrics, logs, traces and entities (hosts, services, and the topology between them) once, and sends them to several platforms at the same time: OpenTelemetry (OTLP) backends, Prometheus, Zabbix, PRTG and Nagios. One agent replaces the usual one agent per monitoring tool. It runs on Linux amd64 and arm64, Windows amd64, Docker, Podman and Kubernetes.
 
-- Version 0.7.2, Apache 2.0, source at https://github.com/senhub-io/senhub-agent
+- Version 0.7.3, Apache 2.0, source at https://github.com/senhub-io/senhub-agent
 - Builds: RPM, DEB, MSI, container images, Helm chart
 - Probes are grouped in packs, with a local web interface, OpAMP fleet management and a secret store
 - Maintained by Sensor Factory (https://sensorfactory.fr/)
