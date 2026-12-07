@@ -605,7 +605,7 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Observability agent",
         "operatingSystem": "Linux, Windows",
-        "softwareVersion": "0.7.2",
+        "softwareVersion": "0.7.3",
         "description": "Open source OpenTelemetry agent that collects metrics, logs and traces once and serves OpenTelemetry (OTLP), Prometheus, Zabbix, PRTG and Nagios at the same time. Runs on Linux amd64 and arm64 and Windows amd64, also as container image, Helm chart for Kubernetes, and Podman.",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "codeRepository": "https://github.com/senhub-io/senhub-agent",
@@ -725,13 +725,13 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
           <pre class="tab-panel" id="install-deb" hidden>curl -fsSL https://packages.senhub.io/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/senhub.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/senhub.gpg] https://packages.senhub.io/apt stable main" | sudo tee /etc/apt/sources.list.d/senhub.list
 sudo apt update &amp;&amp; sudo apt install senhub-agent-oss</pre>
-          <pre class="tab-panel" id="install-win" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.2/senhub-agent-oss-0.7.2-amd64.msi -OutFile senhub-agent.msi
+          <pre class="tab-panel" id="install-win" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.3/senhub-agent-oss-0.7.3-amd64.msi -OutFile senhub-agent.msi
 msiexec /i senhub-agent.msi /qn</pre>
           <pre class="tab-panel" id="install-docker" hidden>docker run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent ghcr.io/senhub-io/senhub-agent:0.7</pre>
           <pre class="tab-panel" id="install-podman" hidden>podman run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent -p 8080:8080 ghcr.io/senhub-io/senhub-agent:0.7</pre>
           <pre class="tab-panel" id="install-helm" hidden>kubectl create namespace senhub
 kubectl label namespace senhub pod-security.kubernetes.io/enforce=privileged
-helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.2 -n senhub</pre>
+helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.3 -n senhub</pre>
         </div>
         <button class="copy" type="button">Copy</button>
       </div>
@@ -1221,6 +1221,12 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
     <hr class="rule center">
     <div class="news">
       <div class="item">
+        <div class="ver">0.7.3</div>
+        <div>
+          <h3>Standard names for entities, a cleaner topology map</h3>
+          <p>Entity attributes take their OpenTelemetry names, so a query reads the same in every tool. Every topology link joins two ports that are on the map, and devices outside the polled fleet appear as neighbours of the local interface. Monitored targets keep a steady link across restarts, and the agent reconnects to Fleet 0.7.0 or later on its own. Upgrade Toise to 0.27.0 first.</p>
+        </div>
+      </div><div class="item">
         <div class="ver">0.7.2</div>
         <div>
           <h3>Steadier SNMP topology and fleet-driven updates</h3>
@@ -1231,12 +1237,6 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
         <div>
           <h3>OpAMP remote management and parallel probes</h3>
           <p>0.7.1 replaces the unreleased 0.7.0 and fixes masking of configuration sent to a management server. The agent supports OpAMP Enterprise management with signed overlays, parallel probes with <code>collect_timeout</code>. The first PRTG or Nagios reading after a start waits for data.</p>
-        </div>
-      </div><div class="item">
-        <div class="ver">0.6.5</div>
-        <div>
-          <h3>Secrets masked in log records</h3>
-          <p>Log records are masked before leaving the agent, so clear passwords and tokens never reach the backend. The Proxmox VE probe now covers disk, ZFS, and backup health, and the console has a page per probe.</p>
         </div>
       </div>
       <p class="all"><a href="/news.html">All releases →</a></p>

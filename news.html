@@ -114,6 +114,23 @@
 
     <div class="entry current">
       <div class="side">
+        <div class="ver">0.7.3</div>
+        <div class="date">2026-12-07</div>
+      </div>
+      <div class="body">
+        <h2>Standard names for entities, a cleaner topology map</h2>
+        <p>One vocabulary across every tool, and a topology map you can trust. Entity attributes take their OpenTelemetry names: interfaces report <code>network.interface.operational_state</code>, <code>admin_state</code>, <code>bandwidth</code> in bit/s, <code>physical_address</code> and <code>mtu</code>, and extensions sit under <code>toise.*</code> and <code>senhub.*</code>, so a query reads the same in every tool. On the SNMP topology map, every <code>connected_to</code> link joins two ports that are on the map, with LLDP neighbours matched on long and short port names as for CDP. A device outside the polled fleet appears as a <code>network.neighbor</code> of the local interface, marked <code>senhub.link.peer_state = unread</code>. Monitored targets stay linked to their monitors across agent restarts. With Fleet 0.7.0 or later, the agent reconnects on its own after a restart or a network cut. File tailing publishes a line from a writer that appends without a final newline, such as a scheduled <code>curl &gt;&gt; file</code>, as soon as the line is complete.</p>
+        <h3>Before you upgrade</h3>
+        <ul class="pts">
+          <li>Upgrade Toise to 0.27.0 before the agents: it reads both spellings, and entities keep their identity and history across the change.</li>
+          <li>Metric names and labels stay the same. Queries and dashboards that read entity attributes in Toise use the new names.</li>
+        </ul>
+        <p class="more"><a href="/docs/latest/whats-new/0.7.3/">Full release note</a></p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="side">
         <div class="ver">0.7.2</div>
         <div class="date">2026-12-02</div>
       </div>
