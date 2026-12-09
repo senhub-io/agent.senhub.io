@@ -609,6 +609,10 @@ br.rot-br { display: none; }
   will-change: transform, opacity;
 }
 
+.rotate-word::before {
+  content: attr(data-w);
+}
+
 .rotate-word.is-out {
   transform: translateY(-100%);
   opacity: 0;
@@ -2297,7 +2301,7 @@ document.querySelectorAll('.install').forEach(function (box) {
 
     var current = document.createElement('span');
     current.className = 'rotate-word';
-    current.textContent = words[0];
+    current.setAttribute('data-w', words[0]);
     box.appendChild(current);
 
     span.textContent = '';
@@ -2312,7 +2316,7 @@ document.querySelectorAll('.install').forEach(function (box) {
     box.parentNode.insertBefore(measurer, box);
 
     function measure() {
-      measurer.textContent = words[index];
+      measurer.setAttribute('data-w', words[index]);
       box.style.width = measurer.offsetWidth + 'px';
     }
 
@@ -2338,7 +2342,7 @@ document.querySelectorAll('.install').forEach(function (box) {
       var outgoing = box.firstChild;
       var incoming = document.createElement('span');
       incoming.className = 'rotate-word is-in';
-      incoming.textContent = words[(index + 1) % words.length];
+      incoming.setAttribute('data-w', words[(index + 1) % words.length]);
       incoming.style.position = 'absolute';
       incoming.style.left = '0';
       incoming.style.top = '0';
