@@ -19,21 +19,17 @@ drawing and its other colours are unchanged.
 | `elasticsearch.svg`, `elasticsearch-white.svg` | Elasticsearch B.V. | Supplied under the SenHub Elastic partnership | Elastic partner agreement; https://www.elastic.co/legal/trademarks |
 | `splunk.svg`, `splunk-white.svg` | Splunk LLC (Cisco) | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
 | `datadog.png` | Datadog, Inc. | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
-| `dynatrace.svg`, `dynatrace-white.svg` | Dynatrace LLC | Dynatrace_Logo_PMS_Vert, Dynatrace brand kit | Authorised by SenHub (24/11/2026) |
-| `grafana.svg`, `grafana-white.svg` | Grafana Labs | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
+| `dynatrace.svg`, `dynatrace-white.svg`, `dynatrace-mark.svg`, `dynatrace-mark-white.svg` (icon cropped from the same file) | Dynatrace LLC | Dynatrace_Logo_PMS_Vert, Dynatrace brand kit | Authorised by SenHub (24/11/2026) |
+| `grafana.svg`, `grafana-white.svg`, `grafana-mark.svg`, `grafana-mark-white.svg` (icon cropped from the same file) | Grafana Labs | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
 | `newrelic.svg` | New Relic, Inc. | Current green symbol, Simple Icons | Authorised by SenHub (24/11/2026) |
 | `graylog.svg` | Graylog, Inc. | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
 | `azuremonitor.svg` | Microsoft | Azure Monitor icon, Microsoft Azure icon set | Authorised by SenHub (24/11/2026) |
 | `centreon.png`, `centreon-white.png` | Centreon | Wikimedia Commons | Authorised by SenHub (24/11/2026) |
 | `senhub-platform-light.svg`, `senhub-platform-dark.svg` | Sensor Factory (SenHub) | Final SenHub Observability Platform logo, version B "Empilé", chosen by Matthieu on 25/11/2026, finalised by the sh-app session | Own brand |
 | `senhub-platform-compact-light.svg`, `senhub-platform-compact-dark.svg` | Sensor Factory (SenHub) | Compact variant of the same logo (pictogram and "SenHub", no label), used below 40 px high (phone diagram) | Own brand |
-| `mimir.png` | Grafana Labs | `images/logo.png`, github.com/grafana/mimir | Authorised by SenHub (25/11/2026) |
-| `loki.png` | Grafana Labs | Wikimedia Commons, "Grafana loki logo.png" | Authorised by SenHub (25/11/2026) |
-| `tempo.png` | Grafana Labs | `docs/sources/tempo/logo_and_name.png`, github.com/grafana/tempo | Authorised by SenHub (25/11/2026) |
 | `jaeger.png` | The Linux Foundation (CNCF) | `projects/jaeger/horizontal/color`, github.com/cncf/artwork | https://www.linuxfoundation.org/trademark-usage |
 | `thanos.png` | The Linux Foundation (CNCF) | `projects/thanos/horizontal/color`, github.com/cncf/artwork | https://www.linuxfoundation.org/trademark-usage |
 | `signoz.png` | SigNoz | `frontend/src/assets/Logos/signoz-brand-logo.svg`, github.com/SigNoz/signoz | Authorised by SenHub (25/11/2026) |
-| `uptrace.png` | Uptrace | `vue/public/uptrace/logo-large.svg`, github.com/uptrace/uptrace | Authorised by SenHub (25/11/2026) |
 | `openobserve.png` | OpenObserve | `web/src/assets/images/common/open_observe_logo.svg`, github.com/openobserve/openobserve | Authorised by SenHub (25/11/2026) |
 | `clickhouse.png` | ClickHouse | Wikimedia Commons, "ClickHouse Logo.svg" | Authorised by SenHub (25/11/2026) |
 | `opensearch.png` | OpenSearch Software Foundation | `assets/brand/SVG/Logo/opensearch_logo_default.svg` and `_darkmode.svg`, github.com/opensearch-project/project-website | Authorised by SenHub (25/11/2026) |
