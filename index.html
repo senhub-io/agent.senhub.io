@@ -185,11 +185,12 @@ h2.center{text-align:center}
   :root:not([data-theme="light"]) .brand-logo .logo-dark{display:block}
 }
 .feeds-list li.feed-own{width:100%;height:80px}
-.feeds-legacy{margin-bottom:28px}
-.feeds-legacy li{width:16.66%}
+.feeds-list li{width:16.666%}
+.feeds-list li.lockup{flex-direction:row;gap:8px}
+.feeds-list li.lockup img{max-width:none}
+.feeds-list li.lockup .feed-name{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text);white-space:nowrap}
+@media (max-width:600px){.feeds-list li{width:33.333%}.feeds-list li.lockup{gap:5px}.feeds-list li.lockup .feed-name{font-size:13px}.feeds-list li.lockup img{height:20px!important}}
 .feeds-list li.feed-own img{max-width:none}
-.compat{display:flex;align-items:center;gap:16px;max-width:860px;margin:0 auto 12px;color:var(--text-2);font-size:14px}
-.compat::before,.compat::after{content:"";flex:1;height:1px;background:var(--line)}
 .feeds-list img{display:block;width:auto;max-width:90%}
 .feeds-list .logo-dark{display:none}
 :root[data-theme="dark"] .feeds-list .logo-light{display:none}
@@ -1068,44 +1069,39 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
 
 
 
-    <p class="compat"><span>The monitoring you run today</span></p>
-    <ul class="feeds-list feeds-legacy">
-        <li>
-          <img src="/assets/logos/zabbix.svg" alt="Zabbix" style="height:18px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/prtg.svg" alt="Paessler PRTG" style="height:25px">
-          <img class="logo-dark" src="/assets/logos/prtg-white.svg" alt="Paessler PRTG" style="height:25px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/nagios.svg" alt="Nagios" style="height:19px">
-          <img class="logo-dark" src="/assets/logos/nagios-white.svg" alt="Nagios" style="height:19px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/centreon.png" alt="Centreon" style="height:18px">
-          <img class="logo-dark" src="/assets/logos/centreon-white.png" alt="Centreon" style="height:18px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/icinga.png" alt="Icinga" style="height:28px">
-          <img class="logo-dark" src="/assets/logos/icinga-white.png" alt="Icinga" style="height:28px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/checkmk.png" alt="Checkmk" style="height:26px">
-          <img class="logo-dark" src="/assets/logos/checkmk-white.png" alt="Checkmk" style="height:26px">
-        </li>
-    </ul>
-    <p class="compat"><span>OpenTelemetry, Prometheus and observability backends</span></p>
     <ul class="feeds-list">
         <li class="feed-own">
           <img class="logo-light" src="/assets/logos/senhub-platform-light.svg" alt="SenHub Observability Platform" style="height:40px">
           <img class="logo-dark" src="/assets/logos/senhub-platform-dark.svg" alt="SenHub Observability Platform" style="height:40px">
         </li>
         <li>
-          <img src="/assets/logos/opentelemetry.svg" alt="OpenTelemetry" style="height:40px">
+          <img src="/assets/logos/zabbix.svg" alt="Zabbix" style="height:26px">
         </li>
         <li>
-          <img src="/assets/logos/prometheus.svg" alt="" style="height:31px">
-          <span class="feed-name">Prometheus</span>
+          <img class="logo-light" src="/assets/logos/prtg.svg" alt="Paessler PRTG" style="height:27px">
+          <img class="logo-dark" src="/assets/logos/prtg-white.svg" alt="Paessler PRTG" style="height:27px">
+        </li>
+        <li>
+          <img class="logo-light" src="/assets/logos/nagios.svg" alt="Nagios" style="height:25px">
+          <img class="logo-dark" src="/assets/logos/nagios-white.svg" alt="Nagios" style="height:25px">
+        </li>
+        <li>
+          <img class="logo-light" src="/assets/logos/centreon.png" alt="Centreon" style="height:21px">
+          <img class="logo-dark" src="/assets/logos/centreon-white.png" alt="Centreon" style="height:21px">
+        </li>
+        <li>
+          <img class="logo-light" src="/assets/logos/icinga.png" alt="Icinga" style="height:30px">
+          <img class="logo-dark" src="/assets/logos/icinga-white.png" alt="Icinga" style="height:30px">
+        </li>
+        <li>
+          <img class="logo-light" src="/assets/logos/checkmk.png" alt="Checkmk" style="height:27px">
+          <img class="logo-dark" src="/assets/logos/checkmk-white.png" alt="Checkmk" style="height:27px">
+        </li>
+        <li>
+          <img src="/assets/logos/opentelemetry.svg" alt="OpenTelemetry" style="height:30px">
+        </li>
+        <li class="lockup">
+          <img src="/assets/logos/prometheus.svg" alt="" style="height:26px"><span class="feed-name">Prometheus</span>
         </li>
         <li>
           <img class="logo-light" src="/assets/logos/victoriametrics.svg" alt="VictoriaMetrics" style="height:31px">
@@ -1116,107 +1112,75 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
           <img class="logo-dark" src="/assets/logos/elasticsearch-white.svg" alt="Elasticsearch" style="height:23px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/splunk.svg" alt="Splunk" style="height:22px">
-          <img class="logo-dark" src="/assets/logos/splunk-white.svg" alt="Splunk" style="height:22px">
+          <img class="logo-light" src="/assets/logos/splunk.svg" alt="Splunk" style="height:28px">
+          <img class="logo-dark" src="/assets/logos/splunk-white.svg" alt="Splunk" style="height:28px">
+        </li>
+        <li class="lockup">
+          <img src="/assets/logos/datadog.png" alt="" style="height:26px"><span class="feed-name">Datadog</span>
+        </li>
+        <li class="lockup">
+          <img class="logo-light" src="/assets/logos/dynatrace-mark.svg" alt="" style="height:26px"><img class="logo-dark" src="/assets/logos/dynatrace-mark-white.svg" alt="" style="height:26px"><span class="feed-name">Dynatrace</span>
+        </li>
+        <li class="lockup">
+          <img class="logo-light" src="/assets/logos/grafana-mark.svg" alt="" style="height:26px"><img class="logo-dark" src="/assets/logos/grafana-mark-white.svg" alt="" style="height:26px"><span class="feed-name">Grafana</span>
+        </li>
+        <li class="lockup">
+          <img src="/assets/logos/newrelic.svg" alt="" style="height:24px"><span class="feed-name">New Relic</span>
         </li>
         <li>
-          <img src="/assets/logos/datadog.png" alt="" style="height:31px">
-          <span class="feed-name">Datadog</span>
+          <img src="/assets/logos/graylog.svg" alt="Graylog" style="height:29px">
+        </li>
+        <li class="lockup">
+          <img src="/assets/logos/azuremonitor.svg" alt="" style="height:24px"><span class="feed-name">Azure Monitor</span>
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/dynatrace.svg" alt="Dynatrace" style="height:49px">
-          <img class="logo-dark" src="/assets/logos/dynatrace-white.svg" alt="Dynatrace" style="height:49px">
+          <img class="logo-light" src="/assets/logos/jaeger.png" alt="Jaeger" style="height:29px">
+          <img class="logo-dark" src="/assets/logos/jaeger-white.png" alt="Jaeger" style="height:29px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/grafana.svg" alt="Grafana" style="height:45px">
-          <img class="logo-dark" src="/assets/logos/grafana-white.svg" alt="Grafana" style="height:45px">
+          <img class="logo-light" src="/assets/logos/thanos.png" alt="Thanos" style="height:24px">
+          <img class="logo-dark" src="/assets/logos/thanos-white.png" alt="Thanos" style="height:24px">
+        </li>
+        <li class="lockup">
+          <img class="logo-light" src="/assets/logos/signoz.png" alt="" style="height:26px"><img class="logo-dark" src="/assets/logos/signoz-white.png" alt="" style="height:26px"><span class="feed-name">SigNoz</span>
         </li>
         <li>
-          <img src="/assets/logos/newrelic.svg" alt="" style="height:31px">
-          <span class="feed-name">New Relic</span>
-        </li>
-        <li>
-          <img src="/assets/logos/graylog.svg" alt="Graylog" style="height:20px">
-        </li>
-        <li>
-          <img src="/assets/logos/azuremonitor.svg" alt="" style="height:31px">
-          <span class="feed-name">Azure Monitor</span>
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/mimir.png" alt="" style="height:30px">
-          <img class="logo-dark" src="/assets/logos/mimir-white.png" alt="" style="height:30px">
-          <span class="feed-name">Grafana Mimir</span>
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/loki.png" alt="Grafana Loki" style="height:40px">
-          <img class="logo-dark" src="/assets/logos/loki-white.png" alt="Grafana Loki" style="height:40px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/tempo.png" alt="Grafana Tempo" style="height:18px">
-          <img class="logo-dark" src="/assets/logos/tempo-white.png" alt="Grafana Tempo" style="height:18px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/jaeger.png" alt="Jaeger" style="height:30px">
-          <img class="logo-dark" src="/assets/logos/jaeger-white.png" alt="Jaeger" style="height:30px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/thanos.png" alt="Thanos" style="height:26px">
-          <img class="logo-dark" src="/assets/logos/thanos-white.png" alt="Thanos" style="height:26px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/signoz.png" alt="" style="height:30px">
-          <img class="logo-dark" src="/assets/logos/signoz-white.png" alt="" style="height:30px">
-          <span class="feed-name">SigNoz</span>
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/uptrace.png" alt="Uptrace" style="height:26px">
-          <img class="logo-dark" src="/assets/logos/uptrace-white.png" alt="Uptrace" style="height:26px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/openobserve.png" alt="OpenObserve" style="height:24px">
-          <img class="logo-dark" src="/assets/logos/openobserve-white.png" alt="OpenObserve" style="height:24px">
+          <img class="logo-light" src="/assets/logos/openobserve.png" alt="OpenObserve" style="height:23px">
+          <img class="logo-dark" src="/assets/logos/openobserve-white.png" alt="OpenObserve" style="height:23px">
         </li>
         <li>
           <img class="logo-light" src="/assets/logos/clickhouse.png" alt="ClickHouse" style="height:22px">
           <img class="logo-dark" src="/assets/logos/clickhouse-white.png" alt="ClickHouse" style="height:22px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/opensearch.png" alt="OpenSearch" style="height:24px">
-          <img class="logo-dark" src="/assets/logos/opensearch-white.png" alt="OpenSearch" style="height:24px">
+          <img class="logo-light" src="/assets/logos/opensearch.png" alt="OpenSearch" style="height:22px">
+          <img class="logo-dark" src="/assets/logos/opensearch-white.png" alt="OpenSearch" style="height:22px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/honeycomb.png" alt="Honeycomb" style="height:32px">
-          <img class="logo-dark" src="/assets/logos/honeycomb-white.png" alt="Honeycomb" style="height:32px">
+          <img class="logo-light" src="/assets/logos/honeycomb.png" alt="Honeycomb" style="height:28px">
+          <img class="logo-dark" src="/assets/logos/honeycomb-white.png" alt="Honeycomb" style="height:28px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/googlecloud.png" alt="Google Cloud" style="height:24px">
-          <img class="logo-dark" src="/assets/logos/googlecloud-white.png" alt="Google Cloud" style="height:24px">
+          <img class="logo-light" src="/assets/logos/googlecloud.png" alt="Google Cloud" style="height:22px">
+          <img class="logo-dark" src="/assets/logos/googlecloud-white.png" alt="Google Cloud" style="height:22px">
         </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/ibm.png" alt="" style="height:22px">
-          <img class="logo-dark" src="/assets/logos/ibm-white.png" alt="" style="height:22px">
-          <span class="feed-name">Instana</span>
+        <li class="lockup">
+          <img class="logo-light" src="/assets/logos/ibm.png" alt="" style="height:20px"><img class="logo-dark" src="/assets/logos/ibm-white.png" alt="" style="height:20px"><span class="feed-name">Instana</span>
         </li>
         <li>
           <img class="logo-light" src="/assets/logos/sumologic.png" alt="Sumo Logic" style="height:22px">
           <img class="logo-dark" src="/assets/logos/sumologic-white.png" alt="Sumo Logic" style="height:22px">
         </li>
         <li>
-          <img class="logo-light" src="/assets/logos/coralogix.png" alt="Coralogix" style="height:24px">
-          <img class="logo-dark" src="/assets/logos/coralogix-white.png" alt="Coralogix" style="height:24px">
+          <img class="logo-light" src="/assets/logos/coralogix.png" alt="Coralogix" style="height:22px">
+          <img class="logo-dark" src="/assets/logos/coralogix-white.png" alt="Coralogix" style="height:22px">
         </li>
         <li>
           <img class="logo-light" src="/assets/logos/logzio.png" alt="Logz.io" style="height:28px">
           <img class="logo-dark" src="/assets/logos/logzio-white.png" alt="Logz.io" style="height:28px">
         </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/appdynamics.png" alt="AppDynamics" style="height:20px">
-          <img class="logo-dark" src="/assets/logos/appdynamics-white.png" alt="AppDynamics" style="height:20px">
-        </li>
-        <li>
-          <img class="logo-light" src="/assets/logos/cloudwatch.png" alt="" style="height:34px">
-          <img class="logo-dark" src="/assets/logos/cloudwatch-white.png" alt="" style="height:34px">
-          <span class="feed-name">Amazon CloudWatch</span>
+        <li class="lockup">
+          <img class="logo-light" src="/assets/logos/cloudwatch.png" alt="" style="height:26px"><img class="logo-dark" src="/assets/logos/cloudwatch-white.png" alt="" style="height:26px"><span class="feed-name">CloudWatch</span>
         </li>
     </ul>
   </div>
@@ -1326,7 +1290,7 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
     <div class="close">
       <h2>Open core</h2>
       <hr class="rule center">
-      <p>The agent, every output (OTLP, Prometheus, Zabbix, PRTG, Nagios) and the integrations of the open source edition are Apache-2.0. A licence adds the vendor and high-availability integrations (Citrix, NetScaler, Veeam, Redfish, IBM i, PowerStore, SQL Server AlwaysOn, Oracle Enterprise, Hyper-V HA, vSphere HA), the Azure and Microsoft 365 ones, the Ping gateway, Ping web app and Load web app checks, and Fleet management over OpAMP. The licence is checked on the host: no licence server, nothing reported.</p>
+      <p>The agent, every output (OTLP, Prometheus, Zabbix, PRTG, Nagios) and the integrations of the open source edition are Apache-2.0. A licence adds the vendor and high-availability integrations (Citrix, NetScaler, Veeam, Redfish, IBM i, PowerStore, SQL Server AlwaysOn, Oracle Enterprise, Hyper-V HA, vSphere HA), the Azure and Microsoft 365 ones, the Ping gateway, Ping web app and Load web app checks, Fleet management over OpAMP and series cardinality metering. The licence is checked on the host: no licence server, nothing reported.</p>
       <div class="btns">
         <a class="btn primary" href="/docs/latest/installation/">Installation guide</a>
         <a class="btn secondary" href="/docs/latest/">Read the docs</a>
