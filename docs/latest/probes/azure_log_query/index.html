@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#azure-log-query" class="md-skip">
           Skip to content
         </a>
       
@@ -2637,6 +2637,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Log Query
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2653,6 +2671,158 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-query-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The query contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-and-normalisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming and normalisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming and normalisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Collected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -4987,6 +5157,147 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-query-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The query contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-and-normalisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming and normalisation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming and normalisation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-collected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Collected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5013,10 +5324,10 @@
 <p><img src="../../assets/probe-logos/azure_log_query.svg" alt="" class="probe-page-logo probe-page-logo-si"></p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>License: Pro</strong> - Requires a Pro or Enterprise license.</p>
+<p><strong>License: Pro</strong>: requires a Pro or Enterprise license.</p>
 <p>Shipped in the <code>senhub-agent</code> edition only (package or MSI); the <code>senhub-agent-oss</code> edition does not contain this probe, nor <code>senhub-agent check azure</code>, which answers <code>unknown command or flag "check"</code> there.</p>
 </div>
-<h1 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h1>
+<h1 id="azure-log-query">Azure Log Query<a class="headerlink" href="#azure-log-query" title="Permanent link">&para;</a></h1>
 <p>The Azure Log Query probe runs one <strong>KQL query</strong> on one <strong>Azure Log Analytics workspace</strong> at each cycle and publishes every row of the result as a gauge metric. It turns any question you can ask a workspace (a count of failed sign-ins, the free space of a disk reported by VM Insights, the backlog of an application's own log table) into a metric, without installing anything next to the data.</p>
 <p>Authentication is an Entra ID app registration (client credentials). One probe instance runs one query on one workspace; declare several instances for several queries.</p>
 <p><strong>Collected data:</strong></p>
@@ -5024,7 +5335,7 @@
 <li>One gauge per result row, named after the row's <code>channel</code></li>
 <li><code>senhub.azure_log_query.rows</code>: the number of rows the last query returned</li>
 </ul>
-<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># probes.d/42-azure-log-query.yaml — each file under probes.d/ is a YAML array of probes</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">failed-signins</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_log_query</span>
@@ -5043,7 +5354,7 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">                </span><span class="no">value = todouble(value),</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">                </span><span class="no">unit = "{count}"</span>
 </code></pre></div>
-<h1 id="the-query-contract">The query contract<a class="headerlink" href="#the-query-contract" title="Permanent link">&para;</a></h1>
+<h2 id="the-query-contract">The query contract<a class="headerlink" href="#the-query-contract" title="Permanent link">&para;</a></h2>
 <p>The result of the query must contain three columns, whatever the rest of the query does. Column names are matched without regard to case.</p>
 <table>
 <thead>
@@ -5069,7 +5380,7 @@
 </table>
 <p>If a column is missing, the probe publishes nothing for that cycle and logs once which columns were expected and which were found. When the result has several tables, <code>PrimaryResult</code> is used, otherwise the first.</p>
 <p>Write the query so that it returns a bounded number of rows. At most <code>max_rows</code> rows (200 by default) are processed per cycle; the rest are ignored and counted in the log. The query time span is set by <code>timespan</code>, not by the query.</p>
-<h1 id="naming-and-normalisation">Naming and normalisation<a class="headerlink" href="#naming-and-normalisation" title="Permanent link">&para;</a></h1>
+<h2 id="naming-and-normalisation">Naming and normalisation<a class="headerlink" href="#naming-and-normalisation" title="Permanent link">&para;</a></h2>
 <p>The metric name is <code>azure.log_query.&lt;channel&gt;</code>, where the channel is normalised: lower-cased, accents folded to ASCII (<code>é</code> becomes <code>e</code>), every character that is not a letter, a digit or a dot replaced by <code>_</code>, runs of <code>_</code> and of <code>.</code> collapsed, separators at the edges removed, and the result cut at 100 characters. A row whose channel is empty once normalised is skipped. The name is never bare: it always carries the <code>azure.log_query.</code> prefix.</p>
 <table>
 <thead>
@@ -5090,15 +5401,15 @@
 </tbody>
 </table>
 <p>The channel as returned, before normalisation, is kept in the attribute <code>azure.log_query.channel</code> (cut at 128 characters). When two rows of one cycle give the same name and the same attributes, the last one wins.</p>
-<h2 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h2>
+<h3 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h3>
 <p>The <code>unit</code> column should be a UCUM unit: <code>1</code>, <code>%</code>, <code>By</code>, <code>bit</code>, <code>s</code>, <code>ms</code>, <code>us</code>, <code>ns</code>, <code>min</code>, <code>h</code>, <code>d</code>, <code>Cel</code>, <code>Hz</code>, <code>By/s</code>, <code>bit/s</code>, the usual prefixed byte units (<code>kBy</code>, <code>MBy</code>, <code>GBy</code>, <code>TBy</code>, <code>KiBy</code>, <code>MiBy</code>, <code>GiBy</code>), or an annotation in braces such as <code>{request}</code>. A few common words are translated: <code>Percent</code> to <code>%</code>, <code>Bytes</code> to <code>By</code>, <code>Seconds</code> to <code>s</code>, <code>MilliSeconds</code> to <code>ms</code>, <code>Count</code> to <code>{count}</code>, <code>BytesPerSecond</code> to <code>By/s</code>, <code>Cores</code> to <code>{core}</code>, <code>Unspecified</code> and <code>None</code> to <code>1</code>. Any other unit is replaced by <code>1</code> and logged once per cycle with an example.</p>
-<h1 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h1>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
 <li>An <strong>Entra ID app registration</strong> with a <strong>client secret</strong>.</li>
 <li>The role <strong><code>Log Analytics Reader</code></strong> assigned to the app registration on the Log Analytics workspace (or on its resource group or subscription).</li>
 <li>Outbound HTTPS from the agent host to <code>login.microsoftonline.com</code> and <code>api.loganalytics.io</code>.</li>
 </ul>
-<h2 id="shared-credentials">Shared credentials<a class="headerlink" href="#shared-credentials" title="Permanent link">&para;</a></h2>
+<h3 id="shared-credentials">Shared credentials<a class="headerlink" href="#shared-credentials" title="Permanent link">&para;</a></h3>
 <p>To avoid repeating the identity of the app registration in every entry, set it once in the agent's environment. It serves every Azure probe. A probe that sets a key itself keeps its own value for that key.</p>
 <table>
 <thead>
@@ -5127,7 +5438,7 @@
 </tbody>
 </table>
 <p>The secret is taken from the first of these that is set: <code>client_secret</code>, <code>client_secret_file</code>, <code>SENHUB_AZURE_CLIENT_SECRET</code>, <code>SENHUB_AZURE_CLIENT_SECRET_FILE</code>. A secret file that cannot be read is an error, not a fallback. The variables are read when the probe is configured, so changing them needs a restart. This probe needs no subscription.</p>
-<h1 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h1>
+<h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
 <!-- sha256:a2f4af32f55f258e13402941d2b72a027ab9b9f1f2face91c1f2b4d07e8cefb8 -->
@@ -5225,7 +5536,7 @@
 <!-- schema:params:end -->
 
 <p>Extra columns are not published unless named in <code>attribute_columns</code>: each distinct value of an attribute is a distinct series, so name only columns of bounded cardinality. A value is cut at 128 characters, and the column name is normalised like a channel.</p>
-<h1 id="metrics-collected">Metrics Collected<a class="headerlink" href="#metrics-collected" title="Permanent link">&para;</a></h1>
+<h2 id="metrics-collected">Metrics Collected<a class="headerlink" href="#metrics-collected" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -5250,7 +5561,7 @@
 </tr>
 </tbody>
 </table>
-<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -5286,7 +5597,7 @@
 </tbody>
 </table>
 <p>Each condition is logged once when it starts and once when it ends, not at every cycle. A role assigned a few minutes ago can take that long to be honoured by Azure.</p>
-<h1 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h1>
+<h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/failed-signins"</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/failed-signins"</span>

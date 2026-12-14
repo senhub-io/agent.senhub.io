@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#netscaler" class="md-skip">
           Skip to content
         </a>
       
@@ -2273,6 +2273,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NetScaler
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2289,6 +2307,508 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-user-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API User Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-production-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Production Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complete-parameter-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Parameter Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#critical-metrics-priority-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical Metrics (Priority 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complete-metrics-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Metrics List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#high-availability-ha-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High Availability (HA) Monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="High Availability (HA) Monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ha-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HA Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-node-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Node Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ha-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HA Tags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-alerting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Alerting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssl-certificate-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSL Certificate Monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SSL Certificate Monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-alert-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Alert Thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prtg-alert-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Alert Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PRTG Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#value-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value Lookups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing Lookups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prtg-sensor-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Sensor Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nagios-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nagios Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nagios Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-command-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Command Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-authentication-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Authentication Failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ssl-certificate-verification-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SSL Certificate Verification Failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-timeout-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Timeout Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ha-metrics-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HA Metrics Missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capturing-raw-nitro-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing raw NITRO statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#license-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        License Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -4987,6 +5507,497 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-user-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API User Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-production-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Production Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complete-parameter-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Parameter Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Metrics Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#critical-metrics-priority-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical Metrics (Priority 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#complete-metrics-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Metrics List
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#high-availability-ha-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High Availability (HA) Monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="High Availability (HA) Monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ha-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HA Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-node-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Node Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ha-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HA Tags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-alerting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Alerting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssl-certificate-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSL Certificate Monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SSL Certificate Monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recommended-alert-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Alert Thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prtg-alert-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Alert Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PRTG Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#value-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value Lookups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-lookups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing Lookups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prtg-sensor-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG Sensor Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nagios-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nagios Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nagios Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-command-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Command Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-authentication-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Authentication Failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ssl-certificate-verification-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. SSL Certificate Verification Failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-timeout-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Timeout Errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ha-metrics-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. HA Metrics Missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capturing-raw-nitro-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capturing raw NITRO statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#license-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        License Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metric-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metric reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -5013,9 +6024,9 @@
 <p><img src="../../assets/probe-logos/netscaler.svg" alt="" class="probe-page-logo probe-page-logo-mdi"></p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>License: Pro</strong> - Requires a Pro or Enterprise license.</p>
+<p><strong>License: Pro</strong>: requires a Pro or Enterprise license.</p>
 </div>
-<h1 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h1>
+<h1 id="netscaler">NetScaler<a class="headerlink" href="#netscaler" title="Permanent link">&para;</a></h1>
 <p>The NetScaler probe collects performance, health, and configuration metrics from Citrix NetScaler Application Delivery Controllers using the NITRO REST API. It provides comprehensive visibility into load balancing, SSL offloading, high availability, and system health.</p>
 <p><strong>Key Features:</strong>
 - Load Balancer Virtual Servers (LB vServers) monitoring
@@ -5028,14 +6039,14 @@
 - Citrix NetScaler 11.x, 12.x, 13.x
 - Citrix ADC 13.x, 14.x</p>
 <p><strong>API:</strong> NITRO REST API (HTTP/HTTPS)</p>
-<h1 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h1>
-<h2 id="required-components">Required Components<a class="headerlink" href="#required-components" title="Permanent link">&para;</a></h2>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<h3 id="required-components">Required Components<a class="headerlink" href="#required-components" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>NetScaler NITRO API</strong> - Enabled by default on all NetScaler appliances</li>
 <li><strong>Network Connectivity</strong> - Agent server must reach NetScaler NSIP (port 443)</li>
 <li><strong>API User Account</strong> - Local or LDAP user with read-only permissions</li>
 </ol>
-<h2 id="api-user-requirements">API User Requirements<a class="headerlink" href="#api-user-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="api-user-requirements">API User Requirements<a class="headerlink" href="#api-user-requirements" title="Permanent link">&para;</a></h3>
 <p><strong>Option 1: Local NetScaler User (Recommended)</strong></p>
 <p>Create dedicated monitoring user with read-only permissions:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># NetScaler CLI</span>
@@ -5046,14 +6057,14 @@
 <p>If using external authentication:
 - Permissions: Read-only access (Command Policy: <code>read-only</code>)
 - Session Timeout: 900 seconds minimum (API queries can take time)</p>
-<h2 id="network-requirements">Network Requirements<a class="headerlink" href="#network-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="network-requirements">Network Requirements<a class="headerlink" href="#network-requirements" title="Permanent link">&para;</a></h3>
 <p><strong>Ports:</strong>
 - <strong>443/tcp</strong>: HTTPS (NITRO API)
 - <strong>80/tcp</strong>: HTTP (optional, not recommended for production)</p>
 <p><strong>Firewall Rules:</strong>
 - Allow agent server &gt; NetScaler NSIP on port 443</p>
-<h1 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
-<h2 id="minimal-configuration">Minimal Configuration<a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<h3 id="minimal-configuration">Minimal Configuration<a class="headerlink" href="#minimal-configuration" title="Permanent link">&para;</a></h3>
 <p>Basic configuration for single NetScaler:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># probes.d/20-netscaler.yaml — each file under probes.d/ is a YAML array of probes</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"netscaler-prod"</span>
@@ -5064,7 +6075,7 @@
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${secret:netscaler-prod.password}</span><span class="w">   </span><span class="c1"># OS secret store; inline plaintext is auto-sealed on install</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 </code></pre></div>
-<h2 id="recommended-production-configuration">Recommended Production Configuration<a class="headerlink" href="#recommended-production-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="recommended-production-configuration">Recommended Production Configuration<a class="headerlink" href="#recommended-production-configuration" title="Permanent link">&para;</a></h3>
 <p>Full configuration for an HA pair, with SSL validation and custom tags:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># probes.d/20-netscaler.yaml</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">"netscaler-prod"</span>
@@ -5084,8 +6095,8 @@
 <p><code>custom_tags</code> is a map under <code>params</code>, not a list of <code>key</code> / <code>value</code>
 entries: a list is ignored without a warning, and so is a map placed
 outside <code>params</code>. Values must be strings.</p>
-<h1 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h1>
-<h2 id="complete-parameter-reference">Complete Parameter Reference<a class="headerlink" href="#complete-parameter-reference" title="Permanent link">&para;</a></h2>
+<h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
+<h3 id="complete-parameter-reference">Complete Parameter Reference<a class="headerlink" href="#complete-parameter-reference" title="Permanent link">&para;</a></h3>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
 <!-- sha256:d3f9eff436bf3710bb0b6aa9acecae40e74c8c5439f6ee0e110bddf595e6632f -->
@@ -5158,9 +6169,9 @@ outside <code>params</code>. Values must be strings.</p>
 </table>
 <!-- schema:params:end -->
 
-<h1 id="metrics-overview">Metrics Overview<a class="headerlink" href="#metrics-overview" title="Permanent link">&para;</a></h1>
+<h2 id="metrics-overview">Metrics Overview<a class="headerlink" href="#metrics-overview" title="Permanent link">&para;</a></h2>
 <p>The NetScaler probe collects <strong>33 metrics</strong> across <strong>13 resource types</strong>:</p>
-<h2 id="critical-metrics-priority-1">Critical Metrics (Priority 1)<a class="headerlink" href="#critical-metrics-priority-1" title="Permanent link">&para;</a></h2>
+<h3 id="critical-metrics-priority-1">Critical Metrics (Priority 1)<a class="headerlink" href="#critical-metrics-priority-1" title="Permanent link">&para;</a></h3>
 <p>These metrics prevent production outages:</p>
 <table>
 <thead>
@@ -5188,7 +6199,7 @@ outside <code>params</code>. Values must be strings.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="performance-metrics">Performance Metrics<a class="headerlink" href="#performance-metrics" title="Permanent link">&para;</a></h2>
+<h3 id="performance-metrics">Performance Metrics<a class="headerlink" href="#performance-metrics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -5225,7 +6236,7 @@ outside <code>params</code>. Values must be strings.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="complete-metrics-list">Complete Metrics List<a class="headerlink" href="#complete-metrics-list" title="Permanent link">&para;</a></h2>
+<h3 id="complete-metrics-list">Complete Metrics List<a class="headerlink" href="#complete-metrics-list" title="Permanent link">&para;</a></h3>
 <p><strong>System Metrics:</strong>
 - <code>netscaler.system.cpu.usage</code> - Management CPU utilization (%)
 - <code>netscaler.system.cpu.packet_engine</code> - Packet engine CPU usage (%)
@@ -5271,15 +6282,15 @@ outside <code>params</code>. Values must be strings.</p>
 - <code>netscaler.disk.used_mb</code> - Used space (MB)
 - <code>netscaler.disk.available_mb</code> - Available space (MB)</p>
 <p>Tags: <code>partition</code> (<code>/</code>, <code>/var</code>, <code>/flash</code>)</p>
-<h1 id="high-availability-ha-monitoring">High Availability (HA) Monitoring<a class="headerlink" href="#high-availability-ha-monitoring" title="Permanent link">&para;</a></h1>
+<h2 id="high-availability-ha-monitoring">High Availability (HA) Monitoring<a class="headerlink" href="#high-availability-ha-monitoring" title="Permanent link">&para;</a></h2>
 <p>The NetScaler probe fully supports <strong>High Availability clusters</strong>:</p>
-<h2 id="ha-architecture">HA Architecture<a class="headerlink" href="#ha-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="ha-architecture">HA Architecture<a class="headerlink" href="#ha-architecture" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Connects to <strong>ONE node</strong> (primary or secondary)</li>
 <li>Collects metrics for <strong>BOTH nodes</strong> (local + remote)</li>
 <li>Identifies nodes by IP address and node ID</li>
 </ul>
-<h2 id="per-node-metrics">Per-Node Metrics<a class="headerlink" href="#per-node-metrics" title="Permanent link">&para;</a></h2>
+<h3 id="per-node-metrics">Per-Node Metrics<a class="headerlink" href="#per-node-metrics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -5311,23 +6322,23 @@ outside <code>params</code>. Values must be strings.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="ha-tags">HA Tags<a class="headerlink" href="#ha-tags" title="Permanent link">&para;</a></h2>
+<h3 id="ha-tags">HA Tags<a class="headerlink" href="#ha-tags" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>ha_node_id</code>: Node ID (0 or 1)</li>
 <li><code>ha_node_ip</code>: Node IP address (e.g., "192.0.2.7")</li>
 <li><code>is_local_node</code>: "true" for connected node, "false" for remote</li>
 <li><code>connected_to</code>: Hostname of connected node</li>
 </ul>
-<h2 id="recommended-alerting">Recommended Alerting<a class="headerlink" href="#recommended-alerting" title="Permanent link">&para;</a></h2>
+<h3 id="recommended-alerting">Recommended Alerting<a class="headerlink" href="#recommended-alerting" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>WARNING</strong>: <code>ha.sync_status = 0</code> (FAILED) - Configuration out of sync, investigate network issues or config conflicts</li>
 <li><strong>CRITICAL</strong>: <code>ha.state = 0</code> (UNKNOWN - HA broken) - Immediate action required</li>
 <li><strong>INFO</strong>: <code>ha.sync_failures &gt; 0</code> - Intermittent sync issues, monitor if persistent</li>
 </ul>
-<h1 id="ssl-certificate-monitoring">SSL Certificate Monitoring<a class="headerlink" href="#ssl-certificate-monitoring" title="Permanent link">&para;</a></h1>
-<h2 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h2>
+<h2 id="ssl-certificate-monitoring">SSL Certificate Monitoring<a class="headerlink" href="#ssl-certificate-monitoring" title="Permanent link">&para;</a></h2>
+<h3 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h3>
 <p>Prevent production outages from expired SSL certificates.</p>
-<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -5350,14 +6361,14 @@ outside <code>params</code>. Values must be strings.</p>
 </tbody>
 </table>
 <p>Tags: <code>certname</code> (e.g., "wildcard_prod_2025")</p>
-<h2 id="recommended-alert-thresholds">Recommended Alert Thresholds<a class="headerlink" href="#recommended-alert-thresholds" title="Permanent link">&para;</a></h2>
+<h3 id="recommended-alert-thresholds">Recommended Alert Thresholds<a class="headerlink" href="#recommended-alert-thresholds" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>30 days</strong>: WARNING - Start renewal process</li>
 <li><strong>15 days</strong>: HIGH - Renewal urgent</li>
 <li><strong>7 days</strong>: CRITICAL - Imminent expiration</li>
 <li><strong>0 days</strong>: EXPIRED - Production outage risk</li>
 </ul>
-<h2 id="prtg-alert-configuration">PRTG Alert Configuration<a class="headerlink" href="#prtg-alert-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="prtg-alert-configuration">PRTG Alert Configuration<a class="headerlink" href="#prtg-alert-configuration" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">"prtg"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -5374,8 +6385,8 @@ outside <code>params</code>. Values must be strings.</p>
 <a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">  </span><span class="p">}</span>
 <a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
 </code></pre></div>
-<h1 id="prtg-integration">PRTG Integration<a class="headerlink" href="#prtg-integration" title="Permanent link">&para;</a></h1>
-<h2 id="value-lookups">Value Lookups<a class="headerlink" href="#value-lookups" title="Permanent link">&para;</a></h2>
+<h2 id="prtg-integration">PRTG Integration<a class="headerlink" href="#prtg-integration" title="Permanent link">&para;</a></h2>
+<h3 id="value-lookups">Value Lookups<a class="headerlink" href="#value-lookups" title="Permanent link">&para;</a></h3>
 <p>The NetScaler probe includes <strong>PRTG Value Lookups</strong> for human-readable status values.</p>
 <p><strong>Available Lookups:</strong>
 - <code>netscaler.lbvserver.state</code>: UP, DOWN, OUT OF SERVICE, BUSY, UNKNOWN
@@ -5386,7 +6397,7 @@ outside <code>params</code>. Values must be strings.</p>
 - <code>netscaler.ha.state</code>: PRIMARY, SECONDARY, UNKNOWN
 - <code>netscaler.ha.node.state</code>: UP, DOWN
 - <code>netscaler.ha.sync_status</code>: SUCCESS, FAILED</p>
-<h2 id="installing-lookups">Installing Lookups<a class="headerlink" href="#installing-lookups" title="Permanent link">&para;</a></h2>
+<h3 id="installing-lookups">Installing Lookups<a class="headerlink" href="#installing-lookups" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>Download lookups:</strong></li>
 <li>Open the SenHub Agent console: <code>http://localhost:8080/web/{agentkey}/</code></li>
@@ -5409,7 +6420,7 @@ outside <code>params</code>. Values must be strings.</p>
 <li>Click <strong>"Load Lookups and File Lists"</strong></li>
 <li>Verify lookups appear in sensor channel configuration</li>
 </ol>
-<h2 id="prtg-sensor-configuration">PRTG Sensor Configuration<a class="headerlink" href="#prtg-sensor-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="prtg-sensor-configuration">PRTG Sensor Configuration<a class="headerlink" href="#prtg-sensor-configuration" title="Permanent link">&para;</a></h3>
 <p><strong>Sensor 1: Load Balancing</strong></p>
 <table>
 <thead>
@@ -5538,8 +6549,8 @@ outside <code>params</code>. Values must be strings.</p>
 </tbody>
 </table>
 <p>Key Channels: HA State (with lookup), HA Node State (with lookup), HA Sync Status (with lookup), HA Sync Failures (counter)</p>
-<h1 id="nagios-integration">Nagios Integration<a class="headerlink" href="#nagios-integration" title="Permanent link">&para;</a></h1>
-<h2 id="check-command-configuration">Check Command Configuration<a class="headerlink" href="#check-command-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="nagios-integration">Nagios Integration<a class="headerlink" href="#nagios-integration" title="Permanent link">&para;</a></h2>
+<h3 id="check-command-configuration">Check Command Configuration<a class="headerlink" href="#check-command-configuration" title="Permanent link">&para;</a></h3>
 <p><strong>Check 1: Virtual Server Health</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>define<span class="w"> </span><span class="nb">command</span><span class="w"> </span><span class="o">{</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span>command_name<span class="w">    </span>check_senhub_netscaler_vserver
@@ -5578,8 +6589,8 @@ outside <code>params</code>. Values must be strings.</p>
 <a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">    </span>check_command<span class="w">           </span>check_senhub_netscaler_ssl_cert!<span class="o">{</span>agent-key<span class="o">}</span>!wildcard_prod_2025!30!7
 <a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="o">}</span>
 </code></pre></div></p>
-<h2 id="common-issues">Common Issues<a class="headerlink" href="#common-issues" title="Permanent link">&para;</a></h2>
-<h3 id="1-authentication-failed">1. Authentication Failed<a class="headerlink" href="#1-authentication-failed" title="Permanent link">&para;</a></h3>
+<h3 id="common-issues">Common Issues<a class="headerlink" href="#common-issues" title="Permanent link">&para;</a></h3>
+<h4 id="1-authentication-failed">1. Authentication Failed<a class="headerlink" href="#1-authentication-failed" title="Permanent link">&para;</a></h4>
 <p><strong>Error:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Failed to authenticate with Netscaler
 </code></pre></div></p>
@@ -5592,14 +6603,14 @@ outside <code>params</code>. Values must be strings.</p>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"login":{"username":"user","password":"pass"}}'</span>
 </code></pre></div></p>
-<h3 id="2-ssl-certificate-verification-failed">2. SSL Certificate Verification Failed<a class="headerlink" href="#2-ssl-certificate-verification-failed" title="Permanent link">&para;</a></h3>
+<h4 id="2-ssl-certificate-verification-failed">2. SSL Certificate Verification Failed<a class="headerlink" href="#2-ssl-certificate-verification-failed" title="Permanent link">&para;</a></h4>
 <p><strong>Error:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Failed to create NITRO client: x509: certificate signed by unknown authority
 </code></pre></div></p>
 <p><strong>Solutions:</strong>
 - <strong>Option 1 (Recommended)</strong>: Install NetScaler CA certificate on agent host
 - <strong>Option 2 (Not recommended)</strong>: Set <code>insecure_skip_verify: true</code> (testing only)</p>
-<h3 id="3-timeout-errors">3. Timeout Errors<a class="headerlink" href="#3-timeout-errors" title="Permanent link">&para;</a></h3>
+<h4 id="3-timeout-errors">3. Timeout Errors<a class="headerlink" href="#3-timeout-errors" title="Permanent link">&para;</a></h4>
 <p><strong>Error:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Context deadline exceeded
 </code></pre></div></p>
@@ -5607,13 +6618,13 @@ outside <code>params</code>. Values must be strings.</p>
 - Increase <code>timeout</code> parameter (try 60 seconds)
 - Check network latency to NetScaler
 - Verify NetScaler CPU usage is not maxed out</p>
-<h3 id="4-ha-metrics-missing">4. HA Metrics Missing<a class="headerlink" href="#4-ha-metrics-missing" title="Permanent link">&para;</a></h3>
+<h4 id="4-ha-metrics-missing">4. HA Metrics Missing<a class="headerlink" href="#4-ha-metrics-missing" title="Permanent link">&para;</a></h4>
 <p><strong>Error:</strong> No HA metrics collected</p>
 <p><strong>Possible causes:</strong>
 - NetScaler is not configured for High Availability (standalone mode)
 - This is expected behavior for standalone deployments
 - Check NetScaler: <code>show ha node</code> (should return 0 or 2 nodes)</p>
-<h2 id="debug-logging">Debug Logging<a class="headerlink" href="#debug-logging" title="Permanent link">&para;</a></h2>
+<h3 id="debug-logging">Debug Logging<a class="headerlink" href="#debug-logging" title="Permanent link">&para;</a></h3>
 <p>Enable debug logging for NetScaler probe:</p>
 <p><strong>Runtime log level change:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>agentkey<span class="o">}</span>/debug/logs<span class="w"> </span><span class="se">\</span>
@@ -5623,7 +6634,7 @@ outside <code>params</code>. Values must be strings.</p>
 <p><strong>Or start agent with verbose logging:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>senhub-agent<span class="w"> </span>run<span class="w"> </span>--filter<span class="w"> </span>probe.netscaler
 </code></pre></div></p>
-<h2 id="capturing-raw-nitro-statistics">Capturing raw NITRO statistics<a class="headerlink" href="#capturing-raw-nitro-statistics" title="Permanent link">&para;</a></h2>
+<h3 id="capturing-raw-nitro-statistics">Capturing raw NITRO statistics<a class="headerlink" href="#capturing-raw-nitro-statistics" title="Permanent link">&para;</a></h3>
 <p>When a metric reads 0 or looks wrong, the raw NITRO response shows what the
 appliance really returns. The agent can capture it with the credential of the
 configured probe, so the account does not have to be handed out:</p>
@@ -5673,7 +6684,7 @@ refused instead of written. Files are created readable by their owner only.
 The captures hold the appliance's counters and state names, so review them
 before sharing. Exit code 0 on success, 1 when a query fails, 2 on a usage or
 configuration error.</p>
-<h2 id="license-requirements">License Requirements<a class="headerlink" href="#license-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="license-requirements">License Requirements<a class="headerlink" href="#license-requirements" title="Permanent link">&para;</a></h3>
 <p>The NetScaler probe requires a <strong>Pro</strong> or <strong>Enterprise</strong> license.</p>
 <table>
 <thead>
@@ -5698,7 +6709,7 @@ configuration error.</p>
 </tbody>
 </table>
 <p>Contact support@senhub.io for license information.</p>
-<h2 id="support">Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h2>
+<h3 id="support">Support<a class="headerlink" href="#support" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Email</strong>: support@senhub.io</li>
 <li><strong>Documentation</strong>: <a href="https://agent.senhub.io/docs">agent.senhub.io/docs</a></li>
