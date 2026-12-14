@@ -10,7 +10,7 @@ drawing and its other colours are unchanged.
 
 | File | Owner | Source | Terms |
 |---|---|---|---|
-| `opentelemetry.svg` | The Linux Foundation (CNCF) | Wikimedia Commons | https://www.linuxfoundation.org/trademark-usage |
+| `opentelemetry.svg`, `opentelemetry-white.svg` (wordmark recoloured white for dark backgrounds) | The Linux Foundation (CNCF) | Wikimedia Commons | https://www.linuxfoundation.org/trademark-usage |
 | `prometheus.svg` | The Linux Foundation (CNCF) | Wikimedia Commons | https://www.linuxfoundation.org/trademark-usage |
 | `zabbix.svg` | Zabbix LLC | Wikimedia Commons; same mark as https://www.zabbix.com/logo | SenHub Zabbix partnership; https://www.zabbix.com/trademark |
 | `prtg.svg`, `prtg-white.svg` | Paessler GmbH | PaesslerPRTGLogo.svg, https://www.paessler.com/press/media-kit | SenHub Paessler partnership |
