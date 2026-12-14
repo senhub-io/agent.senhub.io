@@ -4739,6 +4739,7 @@
 <ul>
 <li><strong>Built with Go 1.26.12 and golang.org/x/net 0.64.0.</strong> They fix GO-2026-7037, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 in <code>net/http</code>, HTTP/2 and <code>mime/multipart</code>, the packages that serve the agent's own HTTP endpoints (event receiver, PRTG, Nagios, Prometheus, console). Upgrading is the fix.</li>
 <li><strong>PostgreSQL before 10: connections per state are read again.</strong> The probe counted backends with a filter on <code>pg_stat_activity.backend_type</code>, a column PostgreSQL added in version 10. On 9.x the query failed at every collection and the connections-per-state series never appeared. Before 10 the probe now counts the rows of the view other than autovacuum workers.</li>
+<li><strong>Swarm: no more false errors in the Docker daemon journal on worker nodes.</strong> The probe asked <code>GET /swarm</code> at every collection, which the Engine answers with 503 on a worker and logs at <code>level=error</code>. It now reads the node's role from <code>GET /info</code> first and asks <code>/swarm</code> only on a manager. The series and the reported role (<code>worker</code>, <code>not_in_swarm</code>) are unchanged.</li>
 </ul>
 
 
