@@ -13,14 +13,14 @@
     <meta property="og:site_name" content="SenHub Agent" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://agent.senhub.io/news.html" />
-    <meta property="og:image" content="https://agent.senhub.io/assets/og-image.png?v=5" />
+    <meta property="og:image" content="https://agent.senhub.io/assets/og-image.png?v=6" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SenHub Agent releases" />
     <meta name="twitter:description" content="A short summary of each SenHub Agent release, with a link to its full release note." />
-    <meta name="twitter:image" content="https://agent.senhub.io/assets/og-image.png?v=5" />
+    <meta name="twitter:image" content="https://agent.senhub.io/assets/og-image.png?v=6" />
   <link rel="preload" href="/assets/fonts/roboto-slab.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/pages.css">
@@ -112,14 +112,14 @@
 <div class="wrap">
   <div class="rel">
 
-    <div class="entry current">
+    <div class="entry current" id="v0.7.3">
       <div class="side">
-        <div class="ver">0.7.3</div>
-        <div class="date">2026-12-07</div>
+        <div class="ver"><a href="#v0.7.3">0.7.3</a></div>
+        <div class="date"><time datetime="2026-12-07">7 December 2026</time></div>
       </div>
       <div class="body">
         <h2>Standard names for entities, a cleaner topology map</h2>
-        <p>One vocabulary across every tool, and a topology map you can trust. Entity attributes take their OpenTelemetry names: interfaces report <code>network.interface.operational_state</code>, <code>admin_state</code>, <code>bandwidth</code> in bit/s, <code>physical_address</code> and <code>mtu</code>, and extensions sit under <code>toise.*</code> and <code>senhub.*</code>, so a query reads the same in every tool. On the SNMP topology map, every <code>connected_to</code> link joins two ports that are on the map, with LLDP neighbours matched on long and short port names as for CDP. A device outside the polled fleet appears as a <code>network.neighbor</code> of the local interface, marked <code>senhub.link.peer_state = unread</code>. Monitored targets stay linked to their monitors across agent restarts. With Fleet 0.7.0 or later, the agent reconnects on its own after a restart or a network cut. File tailing publishes a line from a writer that appends without a final newline, such as a scheduled <code>curl &gt;&gt; file</code>, as soon as the line is complete.</p>
+        <p>One vocabulary across every tool, and a topology map where every link joins two ports it knows. Entity attributes take their OpenTelemetry names: interfaces report <code>network.interface.operational_state</code>, <code>admin_state</code>, <code>bandwidth</code> in bit/s, <code>physical_address</code> and <code>mtu</code>, and extensions sit under <code>toise.*</code> and <code>senhub.*</code>, so a query reads the same in every tool. On the SNMP topology map, every <code>connected_to</code> link joins two ports that are on the map, with LLDP neighbours matched on long and short port names as for CDP. A device outside the polled fleet appears as a <code>network.neighbor</code> of the local interface, marked <code>senhub.link.peer_state = unread</code>. Monitored targets stay linked to their monitors across agent restarts. With Fleet 0.7.0 or later, the agent reconnects on its own after a restart or a network cut. File tailing publishes a line from a writer that appends without a final newline, such as a scheduled <code>curl &gt;&gt; file</code>, as soon as the line is complete.</p>
         <h3>Before you upgrade</h3>
         <ul class="pts">
           <li>Upgrade Toise to 0.27.0 before the agents: it reads both spellings, and entities keep their identity and history across the change.</li>
@@ -129,18 +129,18 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.7.2">
       <div class="side">
-        <div class="ver">0.7.2</div>
-        <div class="date">2026-12-02</div>
+        <div class="ver"><a href="#v0.7.2">0.7.2</a></div>
+        <div class="date"><time datetime="2026-12-02">2 December 2026</time></div>
       </div>
       <div class="body">
         <h2>Steadier SNMP topology and fleet-driven updates</h2>
-        <p>A device that stops answering or returns a truncated interface table is no longer removed, and turning LLDP on no longer changes its key. Cisco CDP links reach the map and failed table reads are counted in <code>senhub.snmp.topology.walk_failures</code>. Metrics, traces and events survive a collector or intake outage, and OTLP exports each measurement once. OpAMP (Enterprise) adopts local probes, delivers sealed secrets and licences, and drives updates; package installs gain a root update unit and a new Windows MSI updates itself.</p>
+        <p>A device that stops answering or returns a truncated interface table is no longer removed, and turning LLDP on no longer changes its key. Cisco CDP links reach the map and failed table reads are counted in <code>senhub.snmp.topology.walk_failures</code>. Metrics, traces and events survive a collector or intake outage, and OTLP exports each measurement once. OpAMP, with a licence, adopts local probes, delivers sealed secrets and licences, and drives updates; package installs gain a root update unit and a new Windows MSI updates itself.</p>
         <h3>Before you upgrade</h3>
         <ul class="pts">
           <li>On IBM i, per-receiver journal series and per-queue writer series are off by default; set <code>journal_receiver_series: true</code> and <code>output_queue_writers: true</code> to keep them.</li>
-          <li>PRTG sensors turn Warning when their target is down; set <code>prtg:</code> <code>target_down_warning: false</code> in the <code>http</code> output to keep them as before.</li>
+          <li>PRTG sensors turn Warning when their target is down; set <code>prtg.target_down_warning: false</code> in the <code>http</code> output to keep them as before.</li>
           <li>Metrics no longer carry <code>os.version</code>, <code>os.build_id</code> and <code>os.description</code>; a query filtering on <code>os_version</code> or <code>os_build_id</code> should join on <code>senhub_agent_build_info</code> instead.</li>
           <li>On Linux, <code>cpu_usage_total</code> and <code>cpu_core_usage</code> now average over the probe interval instead of one second; thresholds set on the old values may need a look.</li>
         </ul>
@@ -148,14 +148,14 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.7.1">
       <div class="side">
-        <div class="ver">0.7.1</div>
-        <div class="date">2026-11-12</div>
+        <div class="ver"><a href="#v0.7.1">0.7.1</a></div>
+        <div class="date"><time datetime="2026-11-12">12 November 2026</time></div>
       </div>
       <div class="body">
         <h2>OpAMP remote management and parallel probes</h2>
-        <p>0.7.0 was not released: 0.7.1 replaces it, with one more fix to the masking of the configuration shown and sent to a management server. The agent can be managed remotely through OpAMP Enterprise with signed overlays. Probes start in parallel and each accepts a <code>collect_timeout</code>. PRTG and Nagios first readings wait for initial data.</p>
+        <p>0.7.0 was not released: 0.7.1 replaces it, with one more fix to the masking of the configuration shown and sent to a management server. The agent can be managed remotely through OpAMP, which needs a licence, with signed overlays. Probes start in parallel and each accepts a <code>collect_timeout</code>. PRTG and Nagios first readings wait for initial data.</p>
         <h3>Before you upgrade</h3>
         <ul class="pts">
           <li>Linux <code>process</code> probe no longer reports kernel threads unless <code>include_kernel_threads: true</code> is set.</li>
@@ -167,10 +167,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.5">
       <div class="side">
-        <div class="ver">0.6.5</div>
-        <div class="date">2026-10-29</div>
+        <div class="ver"><a href="#v0.6.5">0.6.5</a></div>
+        <div class="date"><time datetime="2026-10-29">29 October 2026</time></div>
       </div>
       <div class="body">
         <h2>Secrets masked in log records</h2>
@@ -186,10 +186,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.4">
       <div class="side">
-        <div class="ver">0.6.4</div>
-        <div class="date">2026-10-18</div>
+        <div class="ver"><a href="#v0.6.4">0.6.4</a></div>
+        <div class="date"><time datetime="2026-10-18">18 October 2026</time></div>
       </div>
       <div class="body">
         <h2>SNMP discovery and Kubernetes from the node</h2>
@@ -205,10 +205,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.3">
       <div class="side">
-        <div class="ver">0.6.3</div>
-        <div class="date">2026-10-13</div>
+        <div class="ver"><a href="#v0.6.3">0.6.3</a></div>
+        <div class="date"><time datetime="2026-10-13">13 October 2026</time></div>
       </div>
       <div class="body">
         <h2>Azure Container Apps collector</h2>
@@ -217,10 +217,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.2">
       <div class="side">
-        <div class="ver">0.6.2</div>
-        <div class="date">2026-10-08</div>
+        <div class="ver"><a href="#v0.6.2">0.6.2</a></div>
+        <div class="date"><time datetime="2026-10-08">8 October 2026</time></div>
       </div>
       <div class="body">
         <h2>Fleet deployment and Linux packages</h2>
@@ -233,10 +233,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.1">
       <div class="side">
-        <div class="ver">0.6.1</div>
-        <div class="date">2026-09-30</div>
+        <div class="ver"><a href="#v0.6.1">0.6.1</a></div>
+        <div class="date"><time datetime="2026-09-30">30 September 2026</time></div>
       </div>
       <div class="body">
         <h2>Metric names and units follow the conventions</h2>
@@ -251,10 +251,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.6.0">
       <div class="side">
-        <div class="ver">0.6.0</div>
-        <div class="date">2026-09-29</div>
+        <div class="ver"><a href="#v0.6.0">0.6.0</a></div>
+        <div class="date"><time datetime="2026-09-29">29 September 2026</time></div>
       </div>
       <div class="body">
         <h2>Native Zabbix and a separate administration key</h2>
@@ -270,10 +270,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.6">
       <div class="side">
-        <div class="ver">0.5.6</div>
-        <div class="date">2026-09-17</div>
+        <div class="ver"><a href="#v0.5.6">0.5.6</a></div>
+        <div class="date"><time datetime="2026-09-17">17 September 2026</time></div>
       </div>
       <div class="body">
         <h2>Container image corrections</h2>
@@ -282,10 +282,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.5">
       <div class="side">
-        <div class="ver">0.5.5</div>
-        <div class="date">2026-09-16</div>
+        <div class="ver"><a href="#v0.5.5">0.5.5</a></div>
+        <div class="date"><time datetime="2026-09-16">16 September 2026</time></div>
       </div>
       <div class="body">
         <h2>Web console and official container image</h2>
@@ -298,10 +298,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.4">
       <div class="side">
-        <div class="ver">0.5.4</div>
-        <div class="date">2026-08-18</div>
+        <div class="ver"><a href="#v0.5.4">0.5.4</a></div>
+        <div class="date"><time datetime="2026-08-18">18 August 2026</time></div>
       </div>
       <div class="body">
         <h2>Per-container network counters</h2>
@@ -314,10 +314,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.3">
       <div class="side">
-        <div class="ver">0.5.3</div>
-        <div class="date">2026-08-03</div>
+        <div class="ver"><a href="#v0.5.3">0.5.3</a></div>
+        <div class="date"><time datetime="2026-08-03">3 August 2026</time></div>
       </div>
       <div class="body">
         <h2>OTLP logs and traces receiver</h2>
@@ -330,10 +330,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.1">
       <div class="side">
-        <div class="ver">0.5.1</div>
-        <div class="date">2026-07-06</div>
+        <div class="ver"><a href="#v0.5.1">0.5.1</a></div>
+        <div class="date"><time datetime="2026-07-06">6 July 2026</time></div>
       </div>
       <div class="body">
         <h2>Dell PowerStore</h2>
@@ -342,10 +342,10 @@
       </div>
     </div>
 
-    <div class="entry">
+    <div class="entry" id="v0.5.0">
       <div class="side">
-        <div class="ver">0.5.0</div>
-        <div class="date">2026-07-06</div>
+        <div class="ver"><a href="#v0.5.0">0.5.0</a></div>
+        <div class="date"><time datetime="2026-07-06">6 July 2026</time></div>
       </div>
       <div class="body">
         <h2>Secrets leave the configuration file</h2>
