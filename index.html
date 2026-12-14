@@ -773,7 +773,7 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
       <a href="/docs/latest/">Docs</a>
       <a href="/articles.html">Articles</a>
       <a href="/news.html">Releases</a>
-      <a href="https://github.com/senhub-io/senhub-agent">GitHub</a>
+      <a href="https://github.com/senhub-io/senhub-agent" data-goatcounter-click="out-github">GitHub</a>
     </div>
   </div>
 </nav>
@@ -827,12 +827,12 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
 
     <div class="install">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-rpm" aria-controls="install-rpm" aria-selected="true" tabindex="0" data-tab="install-rpm">RHEL / Rocky</button>
-        <button type="button" role="tab" id="tab-deb" aria-controls="install-deb" aria-selected="false" tabindex="-1" data-tab="install-deb">Debian / Ubuntu</button>
-        <button type="button" role="tab" id="tab-win" aria-controls="install-win" aria-selected="false" tabindex="-1" data-tab="install-win">Windows</button>
-        <button type="button" role="tab" id="tab-docker" aria-controls="install-docker" aria-selected="false" tabindex="-1" data-tab="install-docker">Docker</button>
-        <button type="button" role="tab" id="tab-podman" aria-controls="install-podman" aria-selected="false" tabindex="-1" data-tab="install-podman">Podman</button>
-        <button type="button" role="tab" id="tab-helm" aria-controls="install-helm" aria-selected="false" tabindex="-1" data-tab="install-helm">Kubernetes</button>
+        <button type="button" role="tab" id="tab-rpm" data-goatcounter-click="install-tab-rpm" aria-controls="install-rpm" aria-selected="true" tabindex="0" data-tab="install-rpm">RHEL / Rocky</button>
+        <button type="button" role="tab" id="tab-deb" data-goatcounter-click="install-tab-deb" aria-controls="install-deb" aria-selected="false" tabindex="-1" data-tab="install-deb">Debian / Ubuntu</button>
+        <button type="button" role="tab" id="tab-win" data-goatcounter-click="install-tab-win" aria-controls="install-win" aria-selected="false" tabindex="-1" data-tab="install-win">Windows</button>
+        <button type="button" role="tab" id="tab-docker" data-goatcounter-click="install-tab-docker" aria-controls="install-docker" aria-selected="false" tabindex="-1" data-tab="install-docker">Docker</button>
+        <button type="button" role="tab" id="tab-podman" data-goatcounter-click="install-tab-podman" aria-controls="install-podman" aria-selected="false" tabindex="-1" data-tab="install-podman">Podman</button>
+        <button type="button" role="tab" id="tab-helm" data-goatcounter-click="install-tab-helm" aria-controls="install-helm" aria-selected="false" tabindex="-1" data-tab="install-helm">Kubernetes</button>
       </div>
       <div class="panel-row">
         <div class="tab-panel-wrap">
@@ -848,7 +848,7 @@ msiexec /i senhub-agent.msi /qn</pre>
 kubectl label namespace senhub pod-security.kubernetes.io/enforce=privileged
 helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.3 -n senhub</pre>
         </div>
-        <button class="copy" type="button">Copy</button>
+        <button class="copy" type="button" data-goatcounter-click="install-copy">Copy</button>
         <span class="copy-status sr-only" aria-live="polite"></span>
       </div>
     </div>
@@ -1372,7 +1372,7 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
       <div class="col">
         <h3>Source</h3>
         <ul>
-          <li><a href="https://github.com/senhub-io/senhub-agent">GitHub</a></li>
+          <li><a href="https://github.com/senhub-io/senhub-agent" data-goatcounter-click="out-github">GitHub</a></li>
           <li><a href="/docs/latest/license/">Licence</a></li>
         </ul>
       </div>
@@ -2711,5 +2711,6 @@ document.querySelectorAll('.install').forEach(function (box) {
   }
 })();
 </script>
+<script data-goatcounter="https://senhub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
