@@ -6705,6 +6705,11 @@ token and fans out to the storage backends.</p>
   file (<code>${file:/etc/senhub-agent/bearer.token}</code>); never inline it.</li>
 <li><code>host.id</code>, <code>host.name</code> and <code>os.*</code> resource attributes are auto-detected
   and attached to every signal — don't set them manually.</li>
+<li>To name the host yourself (a machine without a DNS suffix reports its
+  short name), set <code>host.name</code> once: in <code>agent.global_tags</code> or in this
+  <code>resource:</code> block. Either way the name reaches every output and the host
+  entity. Setting it in both places with different values is an error that
+  <code>agent config check</code> reports.</li>
 <li><code>host.id</code> is the machine's own identifier: on Linux the SMBIOS
   product UUID when it is readable, otherwise <code>/etc/machine-id</code>; on
   Windows the <code>MachineGuid</code> registry value. The Windows value is not the
