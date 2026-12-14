@@ -4905,8 +4905,8 @@ service. It is the Windows counterpart of the <code>systemd</code> probe on Linu
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">winservices</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">winservices</span>
 </code></pre></div>
-<p>All services visible to the SCM are monitored by default. Use <code>services</code> to
-restrict to a subset.</p>
+<p>By default the probe watches the services configured for automatic start,
+delayed included. Use <code>services</code> to name the services to watch instead.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
@@ -4963,19 +4963,24 @@ than failing the whole collection.</p>
 <td>1 when the SCM is reachable and the probe completed its cycle</td>
 </tr>
 <tr>
+<td><code>host.service.running</code></td>
+<td>1</td>
+<td>1 when the service is running, 0 otherwise, per watched service. The only per-service series with <code>detail: state</code>, the default</td>
+</tr>
+<tr>
 <td><code>windows.service.state</code></td>
 <td>1</td>
-<td>1 when the service is in the Running state, 0 otherwise, tagged with <code>windows.service.name</code></td>
+<td>1 when the service is in the Running state, 0 otherwise, tagged with <code>windows.service.name</code>. With <code>detail: full</code> only</td>
 </tr>
 <tr>
 <td><code>windows.service.status</code></td>
 <td>1</td>
-<td>Raw SCM service status code (1=Stopped, 2=Start Pending, 3=Stop Pending, 4=Running, …) per service</td>
+<td>Raw SCM service status code (1=Stopped, 2=Start Pending, 3=Stop Pending, 4=Running, …) per service. With <code>detail: full</code> only</td>
 </tr>
 <tr>
 <td><code>windows.service.start_type</code></td>
 <td>1</td>
-<td>How the service is configured to start: 0 boot, 1 system, 2 automatic, 3 manual, 4 disabled, 5 automatic with delayed start. Absent for a service whose configuration cannot be read. Not a PRTG channel</td>
+<td>How the service is configured to start: 0 boot, 1 system, 2 automatic, 3 manual, 4 disabled, 5 automatic with delayed start. Absent for a service whose configuration cannot be read. Not a PRTG channel. With <code>detail: full</code> only</td>
 </tr>
 </tbody>
 </table>
