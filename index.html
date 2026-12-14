@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG and Nagios</title>
+<title>SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG, Nagios and Prometheus</title>
 <meta name="description" content="Open source OpenTelemetry agent. Collects metrics, logs and traces once and serves OpenTelemetry, Prometheus, Zabbix, PRTG, Nagios and more at the same time.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://agent.senhub.io/">
 <link rel="preload" href="/assets/fonts/roboto-slab.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:title" content="SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG and Nagios">
+<meta property="og:title" content="SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG, Nagios and Prometheus">
 <meta property="og:description" content="Open source OpenTelemetry agent. Collects metrics, logs and traces once and serves OpenTelemetry, Prometheus, Zabbix, PRTG, Nagios and more at the same time.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SenHub Agent">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://agent.senhub.io/">
-<meta property="og:image" content="https://agent.senhub.io/assets/og-image.png?v=5">
+<meta property="og:image" content="https://agent.senhub.io/assets/og-image.png?v=6">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG and Nagios">
+<meta name="twitter:title" content="SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG, Nagios and Prometheus">
 <meta name="twitter:description" content="Open source OpenTelemetry agent. Collects metrics, logs and traces once and serves OpenTelemetry, Prometheus, Zabbix, PRTG, Nagios and more at the same time.">
-<meta name="twitter:image" content="https://agent.senhub.io/assets/og-image.png?v=5">
+<meta name="twitter:image" content="https://agent.senhub.io/assets/og-image.png?v=6">
 <style>
 @font-face{font-family:"Roboto Slab";src:url(/assets/fonts/roboto-slab.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Roboto";src:url(/assets/fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -36,7 +36,7 @@
   --bg:#ffffff;
   --bg-alt:#f4f6fa;
   --text:#00102e;
-  --text-2:#6d7685;
+  --text-2:#5b6472;
   --head:#00102e;
   --card:#ffffff;
   --ink-2:#9fb0cb;
@@ -104,16 +104,16 @@ nav .links a{color:#e8edf5;text-decoration:none;font-size:15px}
 nav .links a:hover{color:var(--amber)}
 
 /* hero */
-.hero{padding:28px 0 84px;position:relative;overflow:hidden}
+.hero{padding:28px 0 84px;position:relative;overflow:hidden;overflow:clip}
 .hero::before{
   content:"";position:absolute;pointer-events:none;
   width:900px;height:600px;right:-200px;bottom:-180px;
   background:radial-gradient(closest-side,rgba(252,190,54,.09),rgba(252,190,54,0));
 }
 .hero .wrap{position:relative;max-width:760px}
-h1{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.01em}
-.tagline{font-family:"Roboto Slab",serif;color:var(--amber);font-size:20px;margin:18px 0 0}
-.lead{color:var(--ink-2);max-width:56ch;margin:14px 0 26px;font-size:18px}
+h1{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.tagline{font-family:"Roboto Slab",serif;color:var(--amber);font-size:20px;margin:18px 0 0;text-wrap:pretty}
+.lead{color:var(--ink-2);max-width:56ch;margin:14px 0 26px;font-size:18px;text-wrap:pretty}
 
 /* install widget */
 .install{border:1px solid var(--ink-line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.03)}
@@ -141,20 +141,28 @@ button.copy:hover{filter:brightness(1.05)}
 @media (max-width:600px){
   .install .panel-row{flex-direction:column;gap:0}
   .install button.copy{align-self:flex-start;margin:0 0 16px 18px}
+  .install .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .install .tabs::-webkit-scrollbar{height:6px}
+  .install .tabs::-webkit-scrollbar-thumb{background:var(--ink-2);border-radius:3px}
+  .install [role="tab"]{flex:0 0 auto;white-space:nowrap}
 }
 .install .note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
-.install .note a{color:#e8edf5}
+.install .note a{color:#e8edf5;display:inline-block;padding-block:4px}
 
 /* terminal */
 .terminal{margin:56px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--ink-line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .terminal .bar{display:flex;align-items:center;gap:8px;background:var(--shell-bar);padding:10px 14px}
 .terminal .dot{width:11px;height:11px;border-radius:50%;background:var(--ink-2);opacity:.7}
 .terminal .title{margin-left:8px;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2)}
-.terminal pre{margin:0;background:var(--shell);padding:18px;overflow-x:auto;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d5e6}
+.terminal pre{margin:0;background:var(--shell);padding:18px;overflow-x:auto;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d5e6;min-height:calc(10 * 1.75em + 36px)}
+@media (max-width:600px){
+  .terminal pre{white-space:pre-wrap;overflow-wrap:anywhere}
+}
 .terminal .p{color:var(--amber)}
 .terminal .k{color:#a9c3d6}
 .terminal .c{color:#9fb0cb}
 .term-note{color:var(--ink-2);font-size:14.5px;margin:14px 0 0}
+.term-note a{display:inline-block;padding-block:4px}
 
 /* light sections */
 section.light{background:var(--bg);color:var(--text);padding:88px 0}
@@ -175,6 +183,7 @@ h2.center{text-align:center}
   align-items:center;justify-content:center;gap:4px;flex:0 0 auto;
 }
 .feed-name{font-size:13px;font-weight:600;color:var(--text-2)}
+.feeds-legend{color:var(--text-2);font-size:15px;text-align:center;margin:8px 0 20px}
 .brand-logo{margin:0 0 10px}
 .brand-logo img{display:block}
 .brand-logo .logo-dark{display:none}
@@ -200,7 +209,8 @@ h2.center{text-align:center}
   :root:not([data-theme="light"]) .feeds-list .logo-dark{display:block}
 }
 @media (max-width:600px){
-  .feeds-list li{width:33.333%;min-width:106px}
+  .feeds-list li{width:33.333%;min-width:106px;padding-inline:6px}
+  .feeds-list li img{max-width:100%}
 }
 
 /* cards */
@@ -211,8 +221,9 @@ h2.center{text-align:center}
 }
 .cards h3{font-size:20px;margin-bottom:10px}
 .cards p{color:var(--text-2);margin:0 0 14px}
-.cards a{color:var(--text);font-weight:600;text-decoration:none;font-size:15px}
+.cards a{color:var(--text);font-weight:600;text-decoration:none;font-size:15px;display:inline-block;padding-block:4px}
 .cards a:hover{text-decoration:underline}
+.card a + a{margin-left:16px}
 .cards code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg-alt);border-radius:4px;padding:1px 5px}
 @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.cards{grid-template-columns:1fr}}
@@ -229,6 +240,9 @@ h2.center{text-align:center}
 .cat h3{font:650 15px "Roboto",sans-serif;color:var(--text);margin:0 0 10px}
 .cat h3 span{font-weight:400;color:var(--text-2)}
 .cat ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--text-2);line-height:1.6}
+.cat a{color:inherit;text-decoration:none;display:inline-block;padding-block:2px}
+.cat a:hover,.cat a:focus-visible{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.cats .hit a{color:var(--text)}
 @media (max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.cats{gap:28px 18px}}
 
@@ -245,7 +259,10 @@ h2.center{text-align:center}
 /* closing */
 .close{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:44px 40px;text-align:center}
 .close h2{font-size:30px}
-.close p{color:var(--text-2);margin:18px 0 28px}
+.close h2{text-align:center}
+.close .rule.center{text-align:center}
+.close p{color:var(--text-2);margin:18px 0 28px;text-align:left}
+.close p + p{margin-top:-10px}
 .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font:600 16px "Roboto",sans-serif;border-radius:6px;padding:12px 22px}
 .btn.primary{background:var(--amber);color:var(--ink);border:1px solid var(--amber)}
@@ -262,7 +279,7 @@ footer .fbrand p{color:var(--ink-2);font-size:14.5px;margin:0}
 footer .cols{display:flex;gap:56px;flex-wrap:wrap}
 footer .col h3{font:600 14px "Roboto",sans-serif;color:#fff;margin:0 0 12px}
 footer .col ul{list-style:none;margin:0;padding:0}
-footer .col a{color:var(--ink-2);text-decoration:none;font-size:14.5px;line-height:2}
+footer .col a{color:var(--ink-2);text-decoration:none;font-size:14.5px;line-height:2;display:inline-block;padding-block:4px}
 footer .col a:hover{color:var(--amber)}
 
 @media (max-width:700px){
@@ -312,14 +329,13 @@ footer .col a:hover{color:var(--amber)}
 .feeds-list li:hover img { transform: scale(1.06); }
 
 /* hero fade up on load */
-.hero h1, .hero .tagline, .hero .lead, .hero .install {
+.hero h1, .hero .tagline, .hero .lead {
   opacity: 0;
   animation: heroUp .7s cubic-bezier(.2,.7,.2,1) forwards;
 }
 .hero h1 { animation-delay: 0s; }
 .hero .tagline { animation-delay: .15s; }
 .hero .lead { animation-delay: .3s; }
-.hero .install { animation-delay: .45s; }
 @keyframes heroUp {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
@@ -335,7 +351,7 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
 
 /* ---------- reduced motion: final state at once, no movement ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hero h1, .hero .tagline, .hero .lead, .hero .install {
+  .hero h1, .hero .tagline, .hero .lead {
     animation: none;
     opacity: 1;
     transform: none;
@@ -353,13 +369,8 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
   cursor: pointer;
   outline: none;
 }
-.mascot:focus-visible .robot {
-  outline: 2px solid #00caf6;
-  outline-offset: 6px;
-  border-radius: 12px;
-}
 .robot { display: block; width: 100%; height: auto; overflow: visible; }
-@media (max-width:600px){ .mascot { width: 100px; margin: -6px 0 -12px -12px; } }
+@media (max-width:600px){ .mascot { display: none; } }
 
 /* 1. drop with squash and stretch */
 @keyframes rDrop {
@@ -592,8 +603,7 @@ h2.reveal.is-visible + .rule { transform: scaleX(1); }
 }
 
 .hero h1 { font-size: clamp(34px, 5vw, 47px); }
-br.rot-br { display: none; }
-@media (max-width: 520px) { br.rot-br { display: inline; } }
+@media (max-width: 520px) { .hero h1 { font-size: 31px; } }
 
 .rotate-box {
   display: inline-block;
@@ -662,6 +672,11 @@ br.rot-br { display: none; }
 .cat-search input:focus {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
+}
+
+.cat-search input::placeholder {
+  color: var(--text-2);
+  opacity: 1;
 }
 
 .cat-status {
@@ -765,7 +780,7 @@ br.rot-br { display: none; }
 
 <header class="hero ink">
   <div class="wrap">
-<div class="mascot" role="button" tabindex="0" aria-label="Say hello">
+<div class="mascot" aria-hidden="true">
   <svg class="robot" viewBox="-20 -30 160 160" aria-hidden="true" focusable="false">
     <circle class="r-ring r-ring1" cx="60" cy="18" r="9" fill="none" stroke="#fcbe36" stroke-width="2"/>
     <circle class="r-ring r-ring2" cx="60" cy="18" r="9" fill="none" stroke="#fcbe36" stroke-width="2"/>
@@ -800,7 +815,7 @@ br.rot-br { display: none; }
     </g>
   </svg>
 </div>
-    <h1>The OpenTelemetry agent that also speaks <br class="rot-br"><span class="rotate" data-words="Zabbix|PRTG|Nagios|Prometheus">Zabbix, PRTG, Nagios and Prometheus</span>.</h1>
+    <h1>The OpenTelemetry agent that also speaks <span class="rotate" data-words="Zabbix|PRTG|Nagios|Prometheus">Zabbix, PRTG, Nagios and Prometheus</span>.</h1>
     <p class="tagline">Move to OpenTelemetry without tearing out the monitoring you run today.</p>
     <ul class="signals" aria-label="Signals the agent emits">
       <li>Metrics</li>
@@ -808,32 +823,33 @@ br.rot-br { display: none; }
       <li>Traces</li>
       <li>Entities</li>
     </ul>
-    <p class="lead">Collected once, served to both at the same time. Free and Apache-2.0, for Linux, Windows, Docker and Kubernetes.</p>
+    <p class="lead">Collected once, served to your monitoring tool and to OpenTelemetry at the same time. Free and Apache-2.0, for Linux, Windows, Docker and Kubernetes.</p>
 
     <div class="install">
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-tab="install-rpm">RHEL / Rocky</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="install-deb">Debian / Ubuntu</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="install-win">Windows</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="install-docker">Docker</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="install-podman">Podman</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="install-helm">Kubernetes</button>
+        <button type="button" role="tab" id="tab-rpm" aria-controls="install-rpm" aria-selected="true" tabindex="0" data-tab="install-rpm">RHEL / Rocky</button>
+        <button type="button" role="tab" id="tab-deb" aria-controls="install-deb" aria-selected="false" tabindex="-1" data-tab="install-deb">Debian / Ubuntu</button>
+        <button type="button" role="tab" id="tab-win" aria-controls="install-win" aria-selected="false" tabindex="-1" data-tab="install-win">Windows</button>
+        <button type="button" role="tab" id="tab-docker" aria-controls="install-docker" aria-selected="false" tabindex="-1" data-tab="install-docker">Docker</button>
+        <button type="button" role="tab" id="tab-podman" aria-controls="install-podman" aria-selected="false" tabindex="-1" data-tab="install-podman">Podman</button>
+        <button type="button" role="tab" id="tab-helm" aria-controls="install-helm" aria-selected="false" tabindex="-1" data-tab="install-helm">Kubernetes</button>
       </div>
       <div class="panel-row">
         <div class="tab-panel-wrap">
-          <pre class="tab-panel" id="install-rpm">sudo curl -fsSLo /etc/yum.repos.d/senhub.repo https://packages.senhub.io/rpm/stable/senhub.repo &amp;&amp; sudo dnf install senhub-agent-oss</pre>
-          <pre class="tab-panel" id="install-deb" hidden>curl -fsSL https://packages.senhub.io/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/senhub.gpg
+          <pre class="tab-panel" id="install-rpm" role="tabpanel" aria-labelledby="tab-rpm" tabindex="0">sudo curl -fsSLo /etc/yum.repos.d/senhub.repo https://packages.senhub.io/rpm/stable/senhub.repo &amp;&amp; sudo dnf install senhub-agent-oss</pre>
+          <pre class="tab-panel" id="install-deb" role="tabpanel" aria-labelledby="tab-deb" tabindex="0" hidden>curl -fsSL https://packages.senhub.io/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/senhub.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/senhub.gpg] https://packages.senhub.io/apt stable main" | sudo tee /etc/apt/sources.list.d/senhub.list
 sudo apt update &amp;&amp; sudo apt install senhub-agent-oss</pre>
-          <pre class="tab-panel" id="install-win" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.3/senhub-agent-oss-0.7.3-amd64.msi -OutFile senhub-agent.msi
+          <pre class="tab-panel" id="install-win" role="tabpanel" aria-labelledby="tab-win" tabindex="0" hidden>Invoke-WebRequest https://github.com/senhub-io/senhub-agent/releases/download/0.7.3/senhub-agent-oss-0.7.3-amd64.msi -OutFile senhub-agent.msi
 msiexec /i senhub-agent.msi /qn</pre>
-          <pre class="tab-panel" id="install-docker" hidden>docker run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent ghcr.io/senhub-io/senhub-agent:0.7</pre>
-          <pre class="tab-panel" id="install-podman" hidden>podman run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent -p 8080:8080 ghcr.io/senhub-io/senhub-agent:0.7</pre>
-          <pre class="tab-panel" id="install-helm" hidden>kubectl create namespace senhub
+          <pre class="tab-panel" id="install-docker" role="tabpanel" aria-labelledby="tab-docker" tabindex="0" hidden>docker run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent ghcr.io/senhub-io/senhub-agent:0.7</pre>
+          <pre class="tab-panel" id="install-podman" role="tabpanel" aria-labelledby="tab-podman" tabindex="0" hidden>podman run -d --name senhub-agent -v senhub-state:/var/lib/senhub-agent -p 8080:8080 ghcr.io/senhub-io/senhub-agent:0.7</pre>
+          <pre class="tab-panel" id="install-helm" role="tabpanel" aria-labelledby="tab-helm" tabindex="0" hidden>kubectl create namespace senhub
 kubectl label namespace senhub pod-security.kubernetes.io/enforce=privileged
 helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 0.7.3 -n senhub</pre>
         </div>
         <button class="copy" type="button">Copy</button>
+        <span class="copy-status sr-only" aria-live="polite"></span>
       </div>
     </div>
     <p class="note" style="margin-top:12px"><span id="rel-version" hidden><a href="/news.html">Version <span id="rel-num"></span></a>. </span>Signed packages and images, amd64 and arm64. Full guides for <a href="/docs/latest/installation/">Linux and Windows</a>, <a href="/docs/latest/container/">Docker</a>, <a href="/docs/latest/podman/">Podman</a>, <a href="/docs/latest/kubernetes-helm/">Kubernetes</a> and <a href="/docs/latest/ansible/">Ansible</a>.</p>
@@ -986,7 +1002,7 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
         <circle cx="10" cy="19" r="2.4" fill="currentColor"/>
       </symbol>
     </defs>
-    <style>.m5-src-label{font:600 13px Roboto,Arial,sans-serif;fill:var(--text)}.m5-plat-label{font:600 12px Roboto,Arial,sans-serif;fill:var(--text)}</style>
+    <style>.m5-src-label{font:600 13px Roboto,Arial,sans-serif;fill:var(--text)}.m5-plat-label{font:600 13px Roboto,Arial,sans-serif;fill:var(--text)}</style>
     <path id="m5-in-0" d="M132,27 L139,150" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
     <path id="m5-in-1" d="M132,71 L139,150" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
     <path id="m5-in-2" d="M132,115 L139,150" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
@@ -1069,6 +1085,7 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
 
 
 
+    <p class="feeds-legend">Every one of them, from the same agent.</p>
     <ul class="feeds-list">
         <li class="feed-own">
           <img class="logo-light" src="/assets/logos/senhub-platform-light.svg" alt="SenHub Observability Platform" style="height:40px">
@@ -1098,7 +1115,8 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
           <img class="logo-dark" src="/assets/logos/checkmk-white.png" alt="Checkmk" style="height:27px">
         </li>
         <li>
-          <img src="/assets/logos/opentelemetry.svg" alt="OpenTelemetry" style="height:30px">
+          <img class="logo-light" src="/assets/logos/opentelemetry.svg" alt="OpenTelemetry" style="height:30px">
+          <img class="logo-dark" src="/assets/logos/opentelemetry-white.svg" alt="OpenTelemetry" style="height:30px">
         </li>
         <li class="lockup">
           <img src="/assets/logos/prometheus.svg" alt="" style="height:26px"><span class="feed-name">Prometheus</span>
@@ -1194,32 +1212,32 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
       <div class="card">
         <h3>Zabbix, both directions</h3>
         <p>Active with autoregistration, passive with TLS. Templates and low-level discovery are generated from the probes, and <code>senhub-agent zabbix setup</code> imports them. Verified against Zabbix 7.0 and 8.0.</p>
-        <a href="/docs/latest/zabbix/">Learn more →</a>
+        <a href="/docs/latest/zabbix/">Zabbix guide →</a>
       </div>
       <div class="card">
         <h3>PRTG and Nagios, no setup</h3>
         <p>Served natively from the built-in HTTP output, next to the Prometheus endpoint, by the same process that collects.</p>
-        <a href="/docs/latest/nagios/">Learn more →</a>
+        <a href="/docs/latest/http-https/#prtg-metrics-response">PRTG guide →</a> <a href="/docs/latest/nagios/">Nagios guide →</a>
       </div>
       <div class="card">
         <h3>OpenTelemetry first</h3>
         <p>Metrics, logs and traces over OTLP, modelled on OpenTelemetry semantic conventions, to a collector or straight to a backend.</p>
-        <a href="/docs/latest/otlp/">Learn more →</a>
+        <a href="/docs/latest/otlp/">OTLP output →</a>
       </div>
       <div class="card">
         <h3>Resource attributes</h3>
         <p>Owner, criticality, site and lifecycle are declared once and ride with every metric and log, on every output. When an alert fires, the owning team is already in the signal.</p>
-        <a href="/docs/latest/configuration/">Learn more →</a>
+        <a href="/docs/latest/configuration/">Configuration reference →</a>
       </div>
       <div class="card">
         <h3>One binary, its own console</h3>
         <p>A static Go binary for Linux amd64 and arm64 and Windows amd64, as signed packages, an MSI and a container image, with a local console for probes, outputs and failures.</p>
-        <a href="/docs/latest/web-interface/">Learn more →</a>
+        <a href="/docs/latest/web-interface/">Web console →</a>
       </div>
       <div class="card">
         <h3>Entities and relations</h3>
         <p>Hosts, services, containers and interfaces, with the relations between them, as OpenTelemetry entity events. The newest part of the agent, still early.</p>
-        <a href="/docs/latest/topology/">Learn more →</a>
+        <a href="/docs/latest/topology/">Topology →</a>
       </div>
     </div>
   </div>
@@ -1246,40 +1264,55 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
     <div class="cats">
       <section class="cat">
         <h3>Databases</h3>
-        <ul><li>Apache Cassandra</li><li>Apache Solr</li><li>ClickHouse</li><li>CouchDB</li><li>Elasticsearch</li><li>InfluxDB</li><li>Memcached</li><li>Microsoft SQL Server</li><li>MongoDB</li><li>MySQL / MariaDB</li><li>OpenSearch</li><li>Oracle Database</li><li>Oracle Enterprise</li><li>PostgreSQL</li><li>Redis / Valkey</li><li>SQL Server AlwaysOn</li></ul>
-      </section><section class="cat">
+        <ul><li><a href="/docs/latest/probes/cassandra/">Apache Cassandra</a></li><li><a href="/docs/latest/probes/solr/">Apache Solr</a></li><li><a href="/docs/latest/probes/clickhouse/">ClickHouse</a></li><li><a href="/docs/latest/probes/couchdb/">CouchDB</a></li><li><a href="/docs/latest/probes/elasticsearch/">Elasticsearch</a></li><li><a href="/docs/latest/probes/influxdb/">InfluxDB</a></li><li><a href="/docs/latest/probes/memcached/">Memcached</a></li><li data-k="mssql sql server"><a href="/docs/latest/probes/mssql/">Microsoft SQL Server</a></li><li><a href="/docs/latest/probes/mongodb/">MongoDB</a></li><li data-k="mariadb"><a href="/docs/latest/probes/mysql/">MySQL / MariaDB</a></li><li><a href="/docs/latest/probes/opensearch/">OpenSearch</a></li><li data-k="oracle db"><a href="/docs/latest/probes/oracle/">Oracle Database</a></li><li><a href="/docs/latest/probes/oracle_enterprise/">Oracle Enterprise</a></li><li data-k="postgres pg"><a href="/docs/latest/probes/postgresql/">PostgreSQL</a></li><li data-k="valkey"><a href="/docs/latest/probes/redis/">Redis / Valkey</a></li><li><a href="/docs/latest/probes/mssql_ha/">SQL Server AlwaysOn</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Host</h3>
-        <ul><li>CPU</li><li>Chrony (NTP)</li><li>IBM i</li><li>IPMI sensors</li><li>Logical disk</li><li>Memory</li><li>NVIDIA GPU</li><li>Network interfaces</li><li>OS updates</li><li>Process monitor</li><li>Redfish hardware</li><li>S.M.A.R.T. disk health</li><li>Systemd units</li><li>Wi-Fi signal</li><li>Windows services</li></ul>
-      </section><section class="cat">
-        <h3>Integrations</h3>
-        <ul><li>Citrix NetScaler</li><li>Event receiver</li><li>HashiCorp Consul</li><li>Jenkins</li><li>Load web app</li><li>OTLP receiver</li><li>Ping gateway</li><li>Ping web app</li><li>Prometheus scrape</li><li>Veeam Backup & Replication</li></ul>
-      </section><section class="cat">
+        <ul><li data-k="processor load"><a href="/docs/latest/probes/cpu/">CPU</a></li><li><a href="/docs/latest/probes/chrony/">Chrony (NTP)</a></li><li data-k="mainframe as400 iseries as/400"><a href="/docs/latest/probes/ibmi/">IBM i</a></li><li data-k="bmc"><a href="/docs/latest/probes/ipmi/">IPMI sensors</a></li><li data-k="disk filesystem"><a href="/docs/latest/probes/logicaldisk/">Logical disk</a></li><li data-k="ram"><a href="/docs/latest/probes/memory/">Memory</a></li><li data-k="gpu cuda"><a href="/docs/latest/probes/nvidia/">NVIDIA GPU</a></li><li data-k="nic interface bandwidth"><a href="/docs/latest/probes/network/">Network interfaces</a></li><li><a href="/docs/latest/probes/os-updates/">OS updates</a></li><li data-k="processes"><a href="/docs/latest/probes/process/">Process monitor</a></li><li data-k="idrac ilo bmc"><a href="/docs/latest/probes/redfish/">Redfish hardware</a></li><li data-k="smart disk"><a href="/docs/latest/probes/smart/">S.M.A.R.T. disk health</a></li><li><a href="/docs/latest/probes/systemd/">Systemd units</a></li><li><a href="/docs/latest/probes/wifi-signal-strength/">Wi-Fi signal</a></li><li><a href="/docs/latest/probes/windows-services/">Windows services</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Web servers</h3>
-        <ul><li>Apache HTTP Server</li><li>Apache Tomcat</li><li>Envoy Proxy</li><li>HAProxy</li><li>HTTP check</li><li>Nginx</li><li>PHP-FPM</li><li>Varnish Cache</li><li>WildFly / JBoss EAP</li></ul>
-      </section><section class="cat">
+        <ul><li><a href="/docs/latest/probes/apache/">Apache HTTP Server</a></li><li><a href="/docs/latest/probes/tomcat/">Apache Tomcat</a></li><li><a href="/docs/latest/probes/envoy/">Envoy Proxy</a></li><li><a href="/docs/latest/probes/haproxy/">HAProxy</a></li><li><a href="/docs/latest/probes/nginx/">Nginx</a></li><li><a href="/docs/latest/probes/php-fpm/">PHP-FPM</a></li><li data-k="cache"><a href="/docs/latest/probes/varnish/">Varnish Cache</a></li><li data-k="jboss"><a href="/docs/latest/probes/wildfly/">WildFly / JBoss EAP</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Network</h3>
-        <ul><li>DNS latency</li><li>ICMP check</li><li>Modbus TCP</li><li>NTP</li><li>SNMP poll</li><li>SNMP trap receiver</li><li>TCP dial</li><li>UniFi Controller</li></ul>
-      </section><section class="cat">
+        <ul><li data-k="adc"><a href="/docs/latest/probes/netscaler/">Citrix NetScaler</a></li><li data-k="plc scada"><a href="/docs/latest/probes/modbus/">Modbus TCP</a></li><li><a href="/docs/latest/probes/ntp/">NTP</a></li><li data-k="switch router"><a href="/docs/latest/probes/snmp-poll/">SNMP poll</a></li><li><a href="/docs/latest/probes/snmp-trap/">SNMP trap receiver</a></li><li><a href="/docs/latest/probes/unifi/">UniFi Controller</a></li></ul>
+      </section>
+      <section class="cat">
+        <h3>Synthetic checks</h3>
+        <ul><li><a href="/docs/latest/probes/dns-latency/">DNS latency</a></li><li data-k="https tls certificate ssl url"><a href="/docs/latest/probes/http-check/">HTTP check</a></li><li data-k="ping"><a href="/docs/latest/probes/icmp-check/">ICMP check</a></li><li><a href="/docs/latest/probes/load-webapp/">Load web app</a></li><li><a href="/docs/latest/probes/ping-gateway/">Ping gateway</a></li><li><a href="/docs/latest/probes/ping-webapp/">Ping web app</a></li><li data-k="port"><a href="/docs/latest/probes/tcp-dial/">TCP dial</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Messaging</h3>
-        <ul><li>Apache ActiveMQ</li><li>Apache Kafka</li><li>Apache Pulsar</li><li>Apache ZooKeeper</li><li>NATS</li><li>RabbitMQ</li></ul>
-      </section><section class="cat">
+        <ul><li><a href="/docs/latest/probes/activemq/">Apache ActiveMQ</a></li><li><a href="/docs/latest/probes/kafka/">Apache Kafka</a></li><li><a href="/docs/latest/probes/pulsar/">Apache Pulsar</a></li><li><a href="/docs/latest/probes/zookeeper/">Apache ZooKeeper</a></li><li><a href="/docs/latest/probes/nats/">NATS</a></li><li><a href="/docs/latest/probes/rabbitmq/">RabbitMQ</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Virtualisation</h3>
-        <ul><li>Citrix Virtual Apps and Desktops</li><li>Proxmox VE</li><li>VMware vSphere HA</li><li>Windows Hyper-V</li><li>Windows Hyper-V HA</li></ul>
-      </section><section class="cat">
+        <ul><li data-k="xenapp xendesktop cvad"><a href="/docs/latest/probes/citrix/">Citrix Virtual Apps and Desktops</a></li><li><a href="/docs/latest/probes/proxmox/">Proxmox VE</a></li><li data-k="vmware esxi vcenter"><a href="/docs/latest/probes/vsphere_ha/">VMware vSphere HA</a></li><li data-k="hyper-v"><a href="/docs/latest/probes/hyperv/">Windows Hyper-V</a></li><li data-k="hyper-v"><a href="/docs/latest/probes/hyperv_ha/">Windows Hyper-V HA</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Logs</h3>
-        <ul><li>File tail</li><li>Linux journal</li><li>Syslog receiver</li><li>Windows Event Log</li></ul>
-      </section><section class="cat">
+        <ul><li><a href="/docs/latest/probes/filetail/">File tail</a></li><li data-k="k8s pod"><a href="/docs/latest/probes/kubernetes_logs/">Kubernetes pod logs</a></li><li data-k="journald"><a href="/docs/latest/probes/linux-logs/">Linux journal</a></li><li><a href="/docs/latest/probes/syslog/">Syslog receiver</a></li><li data-k="eventlog evtx"><a href="/docs/latest/probes/windows-eventlog/">Windows Event Log</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Cloud</h3>
-        <ul><li>Azure AD Connect Health</li><li>Azure Container App Jobs</li><li>Azure Container Apps</li><li>Exchange Online</li></ul>
-      </section><section class="cat">
+        <ul><li data-k="active directory entra"><a href="/docs/latest/probes/ad_hybrid/">Azure AD Connect Health</a></li><li><a href="/docs/latest/probes/azure_container_app_jobs/">Azure Container App Jobs</a></li><li><a href="/docs/latest/probes/azure_container_apps/">Azure Container Apps</a></li><li data-k="log analytics kql"><a href="/docs/latest/probes/azure_log_query/">Azure Log Query</a></li><li data-k="azure metrics"><a href="/docs/latest/probes/azure_monitor/">Azure Monitor</a></li><li data-k="microsoft 365 office 365 m365"><a href="/docs/latest/probes/exchange_online/">Exchange Online</a></li><li data-k="azure ad active directory"><a href="/docs/latest/probes/entra_id/">Microsoft Entra ID</a></li></ul>
+      </section>
+      <section class="cat">
         <h3>Containers</h3>
-        <ul><li>Docker</li><li>Docker Swarm</li><li>Kubernetes</li></ul>
-      </section><section class="cat">
-        <h3>Storage</h3>
-        <ul><li>Ceph</li><li>Dell PowerStore</li></ul>
-      </section><section class="cat">
-        <h3>Custom</h3>
-        <ul><li>Exec check</li></ul>
+        <ul><li><a href="/docs/latest/probes/docker/">Docker</a></li><li data-k="docker"><a href="/docs/latest/probes/swarm/">Docker Swarm</a></li><li data-k="k8s pod container"><a href="/docs/latest/probes/kubelet_stats/">Kubelet stats</a></li><li data-k="k8s"><a href="/docs/latest/probes/kubernetes/">Kubernetes</a></li></ul>
+      </section>
+      <section class="cat">
+        <h3>Storage and backup</h3>
+        <ul><li data-k="storage"><a href="/docs/latest/probes/ceph/">Ceph</a></li><li data-k="dell emc"><a href="/docs/latest/probes/powerstore/">Dell PowerStore</a></li><li data-k="backup"><a href="/docs/latest/probes/veeam/">Veeam Backup &amp; Replication</a></li></ul>
+      </section>
+      <section class="cat">
+        <h3>Platform services</h3>
+        <ul><li><a href="/docs/latest/probes/consul/">HashiCorp Consul</a></li><li><a href="/docs/latest/probes/jenkins/">Jenkins</a></li></ul>
+      </section>
+      <section class="cat">
+        <h3>Receivers and custom</h3>
+        <ul><li data-k="webhook"><a href="/docs/latest/probes/event/">Event receiver</a></li><li data-k="script plugin custom"><a href="/docs/latest/probes/exec/">Exec check</a></li><li data-k="opentelemetry otel"><a href="/docs/latest/probes/otlp-receiver/">OTLP receiver</a></li><li data-k="exporter metrics"><a href="/docs/latest/probes/prometheus-scrape/">Prometheus scrape</a></li></ul>
       </section>
     </div>
   </div>
@@ -1290,7 +1323,8 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
     <div class="close">
       <h2>Open core</h2>
       <hr class="rule center">
-      <p>The agent, every output (OTLP, Prometheus, Zabbix, PRTG, Nagios) and the integrations of the open source edition are Apache-2.0. A licence adds the vendor and high-availability integrations (Citrix, NetScaler, Veeam, Redfish, IBM i, PowerStore, SQL Server AlwaysOn, Oracle Enterprise, Hyper-V HA, vSphere HA), the Azure and Microsoft 365 ones, the Ping gateway, Ping web app and Load web app checks, Fleet management over OpAMP and series cardinality metering. The licence is checked on the host: no licence server, nothing reported.</p>
+      <p>The agent, every output (OTLP, Prometheus, Zabbix, PRTG, Nagios) and the integrations of the open source edition are Apache-2.0.</p>
+      <p>A licence adds the vendor and high-availability integrations (Citrix, NetScaler, Veeam, Redfish, IBM i, PowerStore, SQL Server AlwaysOn, Oracle Enterprise, Hyper-V HA, vSphere HA), the Azure and Microsoft 365 ones, the Ping gateway, Ping web app and Load web app checks, Fleet management over OpAMP and series cardinality metering. The licence is checked on the host: no licence server, nothing reported.</p>
       <div class="btns">
         <a class="btn primary" href="/docs/latest/installation/">Installation guide</a>
         <a class="btn secondary" href="/docs/latest/">Read the docs</a>
@@ -1354,23 +1388,54 @@ helm install senhub-agent oci://ghcr.io/senhub-io/charts/senhub-agent --version 
 
 <script>
 document.querySelectorAll('.install').forEach(function (box) {
-  var tabs = box.querySelectorAll('[role="tab"]');
+  var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
   var copy = box.querySelector('button.copy');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (o) {
-        var on = o === t;
-        o.setAttribute('aria-selected', on);
-        document.getElementById(o.dataset.tab).hidden = !on;
-      });
+  var status = box.querySelector('.copy-status');
+
+  function activate(tab, focus) {
+    tabs.forEach(function (o) {
+      var on = o === tab;
+      o.setAttribute('aria-selected', on ? 'true' : 'false');
+      o.tabIndex = on ? 0 : -1;
+      document.getElementById(o.dataset.tab).hidden = !on;
+    });
+    if (focus) { tab.focus(); }
+  }
+
+  tabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () { activate(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') { next = tabs[(idx + 1) % tabs.length]; }
+      else if (e.key === 'ArrowLeft') { next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === 'Home') { next = tabs[0]; }
+      else if (e.key === 'End') { next = tabs[tabs.length - 1]; }
+      if (next) { e.preventDefault(); activate(next, true); }
     });
   });
+
   copy.addEventListener('click', function () {
     var shown = box.querySelector('.tab-panel:not([hidden])');
-    navigator.clipboard.writeText(shown.textContent).then(function () {
+    function ok() {
       copy.textContent = 'Copied';
+      if (status) { status.textContent = 'Copied to clipboard'; }
       setTimeout(function () { copy.textContent = 'Copy'; }, 1500);
-    });
+    }
+    function fallback() {
+      copy.textContent = 'Select and copy';
+      setTimeout(function () { copy.textContent = 'Copy'; }, 4000);
+      var sel = window.getSelection();
+      var range = document.createRange();
+      range.selectNodeContents(shown);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      if (status) { status.textContent = 'Command selected, copy it manually.'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shown.textContent).then(ok, fallback);
+    } else {
+      fallback();
+    }
   });
 });
 </script>
@@ -2383,7 +2448,7 @@ document.querySelectorAll('.install').forEach(function (box) {
       for (j = 0; j < lis.length; j++) {
         items.push({
           el: lis[j],
-          text: normalizeText(lis[j].textContent)
+          text: normalizeText((lis[j].textContent || '') + ' ' + (lis[j].getAttribute('data-k') || ''))
         });
       }
       sections.push({
@@ -2391,6 +2456,58 @@ document.querySelectorAll('.install').forEach(function (box) {
         heading: normalizeText(h3.textContent),
         items: items
       });
+    }
+
+    var outputTools = {
+      zabbix: { name: 'Zabbix', url: '/docs/latest/zabbix/', link: 'Zabbix guide' },
+      prtg: { name: 'PRTG', url: '/docs/latest/http-https/#prtg-metrics-response', link: 'PRTG guide' },
+      nagios: { name: 'Nagios', url: '/docs/latest/nagios/', link: 'Nagios guide' },
+      icinga: { name: 'Icinga', url: '/docs/latest/nagios/', link: 'Nagios guide' },
+      centreon: { name: 'Centreon', url: '/docs/latest/nagios/', link: 'Nagios guide' },
+      checkmk: { name: 'Checkmk', url: '/docs/latest/nagios/', link: 'Nagios guide' },
+      otlp: { name: 'OTLP', url: '/docs/latest/otlp/', link: 'OTLP output' },
+      opentelemetry: { name: 'OTLP', url: '/docs/latest/otlp/', link: 'OTLP output' },
+      otel: { name: 'OTLP', url: '/docs/latest/otlp/', link: 'OTLP output' }
+    };
+    var sinkTools = {
+      grafana: 'Grafana',
+      datadog: 'Datadog',
+      dynatrace: 'Dynatrace',
+      splunk: 'Splunk',
+      'new relic': 'New Relic',
+      elastic: 'Elastic',
+      victoriametrics: 'VictoriaMetrics',
+      mimir: 'Mimir',
+      loki: 'Loki',
+      tempo: 'Tempo',
+      jaeger: 'Jaeger',
+      honeycomb: 'Honeycomb'
+    };
+
+    function tipLine(text, url, linkText) {
+      var frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(text + ' '));
+      var a = document.createElement('a');
+      a.href = url;
+      a.textContent = linkText;
+      frag.appendChild(a);
+      return frag;
+    }
+
+    function outputTip(q) {
+      var words = q.split(/\s+/);
+      var w, key;
+      for (w = 0; w < words.length; w++) {
+        if (Object.prototype.hasOwnProperty.call(outputTools, words[w])) {
+          return tipLine(outputTools[words[w]].name + ' is an output: the agent sends to it rather than watching it.', outputTools[words[w]].url, outputTools[words[w]].link);
+        }
+      }
+      for (key in sinkTools) {
+        if (sinkTools.hasOwnProperty(key) && q.indexOf(key) !== -1) {
+          return tipLine(sinkTools[key] + ' receives what the agent sends over OTLP or Prometheus.', '/docs/latest/otlp/', 'OTLP output');
+        }
+      }
+      return null;
     }
 
     function apply() {
@@ -2439,7 +2556,13 @@ document.querySelectorAll('.install').forEach(function (box) {
       } else if (total > 1) {
         status.textContent = total + ' integrations match.';
       } else {
-        status.textContent = 'Not in the catalogue yet. The Exec check and Prometheus scrape integrations cover custom cases.';
+        var tip = outputTip(query);
+        if (tip) {
+          status.textContent = '';
+          status.appendChild(tip);
+        } else {
+          status.textContent = 'Not in the catalogue yet. The Exec check and Prometheus scrape integrations cover custom cases.';
+        }
       }
     }
 
