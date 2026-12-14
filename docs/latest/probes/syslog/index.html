@@ -6026,7 +6026,7 @@
 
 
   
-    <a href="https://github.com/senhub-io/senhub-agent/edit/dev/docs/user-guide/docs/probes/syslog.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/senhub-io/senhub-agent/edit/master/docs/user-guide/docs/probes/syslog.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -6366,7 +6366,7 @@ so: <code>bind: permission denied: port 514 is below 1024</code>. Two ways out:<
 </code></pre></div>
 <p><code>setcap</code> on the binary does not help: the unit's empty capability bounding
 set removes file capabilities, and an update replaces the file. See
-<a href="https://github.com/senhub-io/senhub-agent/blob/dev/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>.</p>
+<a href="https://github.com/senhub-io/senhub-agent/blob/master/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>.</p>
 <p><strong>Configure syslog sources to use alternate port:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># rsyslog configuration (/etc/rsyslog.conf or /etc/rsyslog.d/*.conf)</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>*.*<span class="w"> </span>@syslog-server:1514<span class="w">  </span><span class="c1"># UDP</span>

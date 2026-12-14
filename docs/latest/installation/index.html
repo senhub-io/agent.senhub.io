@@ -5814,7 +5814,7 @@
 
 
   
-    <a href="https://github.com/senhub-io/senhub-agent/edit/dev/docs/user-guide/docs/installation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/senhub-io/senhub-agent/edit/master/docs/user-guide/docs/installation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -6122,7 +6122,7 @@ installed; the running agent picks the output up and the host registers
 in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>config<span class="w"> </span>init<span class="w"> </span>--zabbix-server<span class="w"> </span>zabbix.example.com:10051
 </code></pre></div>
-<p>If a probe needs a privilege the default unit does not grant (for example <code>snmp_trap</code> on UDP/162 or ICMP raw sockets), grant the single capability with a unit drop-in — see <a href="https://github.com/senhub-io/senhub-agent/blob/dev/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>. To keep the previous behavior of running the service as root:</p>
+<p>If a probe needs a privilege the default unit does not grant (for example <code>snmp_trap</code> on UDP/162 or ICMP raw sockets), grant the single capability with a unit drop-in — see <a href="https://github.com/senhub-io/senhub-agent/blob/master/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>. To keep the previous behavior of running the service as root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>/opt/senhub/bin/senhub-agent<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>root
 </code></pre></div>
 <div class="admonition note">
