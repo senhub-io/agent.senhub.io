@@ -5244,7 +5244,7 @@
 <h2 id="operational-notes">Operational notes<a class="headerlink" href="#operational-notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Multiple instances are supported: one instance per listener.</li>
-<li>Port 514, the default, requires CAP_NET_BIND_SERVICE. On Linux the packaged service runs as the <code>senhub</code> user with every capability dropped, so binding 514 fails unless you add a systemd override that grants it (the commented <code>CAP_NET_BIND_SERVICE</code> lines of the unit). A port above 1024 avoids this.</li>
+<li>Port 514, the default, requires CAP_NET_BIND_SERVICE. On Linux the packaged service runs as the <code>senhub</code> user without that capability, so binding 514 fails unless you add a systemd override that grants it (the commented <code>CAP_NET_BIND_SERVICE</code> lines of the unit). A port above 1024 avoids this.</li>
 <li>If <code>bind_address</code> names an address that does not exist yet at boot (assigned by DHCP, for example), the probe is shown as failed and started again on a timer; once the address appears it starts and logs <code>Probe started after a failed start</code>. Messages sent before then are lost. Binding to <code>0.0.0.0</code> and filtering with a host firewall avoids the dependency.</li>
 <li>A message without a <code>&lt;PRI&gt;</code> still yields its timestamp, hostname and tag. It carries no facility or priority, and its severity is 5 (notice), unless the body is a CEF record, whose header then sets the severity.</li>
 </ul>

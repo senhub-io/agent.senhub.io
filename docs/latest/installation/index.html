@@ -6459,7 +6459,7 @@ installed; the running agent picks the output up and the host registers
 in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>config<span class="w"> </span>init<span class="w"> </span>--zabbix-server<span class="w"> </span>zabbix.example.com:10051
 </code></pre></div>
-<p>If a probe needs a privilege the default unit does not grant (for example <code>snmp_trap</code> on UDP/162 or ICMP raw sockets), grant the single capability with a unit drop-in — see <a href="https://github.com/senhub-io/senhub-agent/blob/master/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>. To keep the previous behavior of running the service as root:</p>
+<p>If a probe needs a privilege the default unit does not grant (for example <code>snmp_trap</code> on UDP/162), grant the single capability with a unit drop-in — see <a href="https://github.com/senhub-io/senhub-agent/blob/master/docs/admin-guide/LEAST-PRIVILEGE.md">Running the agent least-privilege</a>. To keep the previous behavior of running the service as root:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>sudo<span class="w"> </span>/opt/senhub/bin/senhub-agent<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>root
 </code></pre></div>
 <div class="admonition note">

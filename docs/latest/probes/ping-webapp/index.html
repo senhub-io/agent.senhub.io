@@ -5240,7 +5240,7 @@
 <li>The probe type in <code>probes.d</code> files is <code>ping_webapp</code>, distinct from <code>load_webapp</code>, which measures HTTP load time instead of ICMP.</li>
 <li>Durations are measured in milliseconds, the unit shown in the tables and in PRTG. The OTLP, Prometheus and Zabbix outputs carry them in seconds, under the <code>_seconds</code> metric name.</li>
 <li><code>packet_loss_ratio</code> is shown in percent in the tables and in PRTG. The OTLP, Prometheus and Zabbix outputs carry it as a ratio from 0 to 1.</li>
-<li>The probe runs the system <code>ping</code> command. On Linux, the packaged service runs as the <code>senhub</code> user with every capability dropped and <code>NoNewPrivileges</code> set, which can stop <code>ping</code> from opening its socket. If the probe fails to start, uncomment the CAP_NET_RAW lines of the systemd unit.</li>
+<li>On Linux the probe opens raw ICMP sockets with the CAP_NET_RAW capability the packaged service grants, so it works on a stock install. Under a unit without that capability, the error in the log names the drop-in to add.</li>
 </ul>
 <h2 id="metric-reference">Metric reference<a class="headerlink" href="#metric-reference" title="Permanent link">&para;</a></h2>
 <p>Every metric this probe can emit. <strong>Metric</strong> is the OpenTelemetry name the
