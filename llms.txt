@@ -33,7 +33,7 @@
 - [OTLP / OpenTelemetry](https://agent.senhub.io/docs/latest/otlp/): Sending to OpenTelemetry backends
 - [Prometheus](https://agent.senhub.io/docs/latest/prometheus/): Exposing metrics for Prometheus
 - [Zabbix](https://agent.senhub.io/docs/latest/zabbix/): Sending to Zabbix
-- [PRTG (HTTP/HTTPS endpoint)](https://agent.senhub.io/docs/latest/http-https/): HTTP/HTTPS endpoint that serves PRTG
+- [PRTG](https://agent.senhub.io/docs/latest/prtg/): Feeding PRTG HTTP Data Advanced sensors
 - [Nagios](https://agent.senhub.io/docs/latest/nagios/): Serving Nagios checks
 
 ## Project
