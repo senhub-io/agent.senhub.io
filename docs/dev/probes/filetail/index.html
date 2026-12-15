@@ -5446,7 +5446,10 @@ that pauses, or set <code>0</code> to wait for the next message as before:</p>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">flush_timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30s</span><span class="w">   </span><span class="c1"># a duration, or a number of seconds; 0 turns it off</span>
 </code></pre></div>
 <p>A record that would pass <code>max_bytes_per_line</code> is sent as it stands and
-the line that did not fit starts the next one; no line is dropped.</p>
+the line that did not fit starts the next one; no line is dropped. This
+covers folding only: one physical line longer than <code>max_bytes_per_line</code>
+is cut to that size, its end is lost, and nothing marks or counts the
+cut.</p>
 <h3 id="structured-parsing">Structured parsing<a class="headerlink" href="#structured-parsing" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">params</span><span class="p">:</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">/var/log/nginx/access.log</span><span class="p p-Indicator">]</span>

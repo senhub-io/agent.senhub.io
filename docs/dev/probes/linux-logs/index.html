@@ -5265,8 +5265,15 @@ identical to records produced by the <code>syslog</code> and <code>event</code> 
 
 <p>Each <code>units</code> entry becomes a <code>--unit=</code> filter and each <code>identifiers</code> entry a
 <code>--identifier=</code> filter on the journalctl command line, so several entries
-widen the selection. Without <code>include_boot</code>, the stream starts at the
-moment the probe starts (<code>--since=now</code>).</p>
+widen the selection.</p>
+<p>The probe saves its journal position in the agent state directory and, at
+the next start, resumes right after the last entry it read
+(<code>--after-cursor</code>): lines written while the agent was stopped, including
+those of a host shutdown on a persistent journal, are collected after the
+restart. Only at the very first start, with no saved position, does the
+stream start at the moment the probe starts (<code>--since=now</code>), or at the
+current boot with <code>include_boot</code>. If journalctl refuses the saved
+position, the probe resumes from now and logs a warning.</p>
 <p>Examples:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># probes.d/10-linux_logs.yaml</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Only ssh + kernel, error severity and above</span>
