@@ -6343,6 +6343,27 @@ series' tags.</p>
 <td>Topology walks of this table that failed since the agent started (lldp, cdp, routes, ifmib, ipaddr, fdb, arp); a failed LLDP or CDP walk leaves the device without those links until the next read</td>
 </tr>
 <tr>
+<td><code>senhub.snmp.topology.sweep.state</code></td>
+<td><code>snmp_poll_topology_sweep_state</code></td>
+<td>SNMP {instance} Topology Sweep State {state}</td>
+<td>#</td>
+<td>Outcome of the last topology sweep: ok = read everything; partial = the device was published but some tables were not read; held = the sweep failed and the previous view is replayed; silent = failing past the silence threshold, the device is no longer asserted and expires from the map</td>
+</tr>
+<tr>
+<td><code>senhub.snmp.topology.sweep.age</code></td>
+<td><code>snmp_poll_topology_sweep_age</code></td>
+<td>SNMP {instance} Topology Sweep Age</td>
+<td>s</td>
+<td>Seconds since the last complete topology sweep of this device; a growing age means recent sweeps were partial or held, so links and interfaces may be stale</td>
+</tr>
+<tr>
+<td><code>senhub.snmp.topology.sweep.budget</code></td>
+<td><code>snmp_poll_topology_sweep_budget</code></td>
+<td>SNMP {instance} Topology Sweep Budget</td>
+<td>s</td>
+<td>Wall-clock budget the next topology sweep gets; it adapts between the poll interval (min 30s) and four times that, growing when walks are cut for budget and shrinking back when sweeps finish comfortably</td>
+</tr>
+<tr>
 <td><code>senhub.snmp.engine_id.mac_mismatch</code></td>
 <td><code>snmp_poll_engine_id_mac_mismatch</code></td>
 <td>SNMP {instance} Engine ID MAC Mismatch</td>
