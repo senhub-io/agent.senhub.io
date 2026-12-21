@@ -2894,22 +2894,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#collected-metrics" class="md-nav__link">
+  <a href="#where-events-go" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collected Metrics
+        Where events go
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Collected Metrics">
+    <nav class="md-nav" aria-label="Where events go">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tags-attached-to-each-event" class="md-nav__link">
+  <a href="#on-the-event-output" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tags Attached to Each Event
+        On the event output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-otlp-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the OTLP output
       
     </span>
   </a>
@@ -5447,22 +5458,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#collected-metrics" class="md-nav__link">
+  <a href="#where-events-go" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Collected Metrics
+        Where events go
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Collected Metrics">
+    <nav class="md-nav" aria-label="Where events go">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tags-attached-to-each-event" class="md-nav__link">
+  <a href="#on-the-event-output" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tags Attached to Each Event
+        On the event output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-the-otlp-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On the OTLP output
       
     </span>
   </a>
@@ -5621,7 +5643,7 @@
 <p><strong>License: Free</strong> — part of the universal collection tier.</p>
 </div>
 <h1 id="event-probe">Event Probe<a class="headerlink" href="#event-probe" title="Permanent link">&para;</a></h1>
-<p>The Event probe exposes an HTTP endpoint that accepts custom events from applications, scripts, or external systems. Events are validated, enriched with timestamps and tags, and forwarded to the configured strategies (Senhub, PRTG, Nagios) for storage and alerting.</p>
+<p>The Event probe exposes an HTTP endpoint that accepts custom events from applications, scripts, or external systems. Each event is validated, timestamped, and sent as one log record to the outputs that take logs: the <code>event</code> output and the <a href="../../otlp/">OTLP output</a> (<code>signals.logs</code>). See <a href="#where-events-go">Where events go</a>.</p>
 <p>Use cases:
 - Application lifecycle events (deployment, restart, upgrade)
 - Custom business events (user login, transaction, alert)
@@ -5805,29 +5827,23 @@
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="s1">    "context": {"retry": 2, "backoff": "exponential"}</span>
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="s1">  }'</span>
 </code></pre></div>
-<h2 id="collected-metrics">Collected Metrics<a class="headerlink" href="#collected-metrics" title="Permanent link">&para;</a></h2>
-<p>The Event probe emits a single datapoint per received event:</p>
+<h2 id="where-events-go">Where events go<a class="headerlink" href="#where-events-go" title="Permanent link">&para;</a></h2>
+<p>An event is a log record. It goes to every log output configured on the agent, <code>event</code> and <code>otlp</code>, unless the probe entry names its outputs with <code>log_strategies</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># probes.d/10-event.yaml</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">event</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">log_strategies</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">event</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">otlp</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># both outputs; [otlp] for OTLP only, [event] for the event output only</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5656</span>
+</code></pre></div>
+<p>With both outputs listed, each event is received once and delivered to each of them, so the two destinations can be compared event for event while moving from the <code>event</code> output to OTLP logs. Removing <code>event</code> from the list then sends the events to OTLP only. The same setting can come from the environment: <code>SENHUB_PROBE_&lt;NAME&gt;_LOG_STRATEGIES=event,otlp</code>.</p>
+<p>Only outputs that take logs are accepted. <code>agent config check</code> reports <code>logs routed to event, otlp</code> for the example above, and refuses any other value (<code>prometheus</code>, <code>prtg</code>, <code>http</code>) instead of letting the events go nowhere.</p>
+<h3 id="on-the-event-output">On the <code>event</code> output<a class="headerlink" href="#on-the-event-output" title="Permanent link">&para;</a></h3>
+<p>The record is sent to the intake as one JSON object per event:</p>
 <table>
 <thead>
 <tr>
-<th>Metric</th>
-<th>Unit</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>event_event</code></td>
-<td>Count</td>
-<td>Always <code>1</code> per event. Use tags to filter and aggregate</td>
-</tr>
-</tbody>
-</table>
-<h3 id="tags-attached-to-each-event">Tags Attached to Each Event<a class="headerlink" href="#tags-attached-to-each-event" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Tag</th>
+<th>Field</th>
 <th>Source</th>
 <th>Description</th>
 </tr>
@@ -5840,8 +5856,8 @@
 </tr>
 <tr>
 <td><code>severity</code></td>
-<td>request body</td>
-<td>RFC 5424 severity level (required field)</td>
+<td>agent</td>
+<td><code>notice</code> for every event: this output does not carry the severity sent, OTLP does</td>
 </tr>
 <tr>
 <td><code>message</code></td>
@@ -5849,18 +5865,68 @@
 <td>Event message (required field)</td>
 </tr>
 <tr>
-<td><code>&lt;custom&gt;</code></td>
-<td>request body</td>
-<td>Any additional fields sent in the JSON body</td>
+<td><code>timestamp</code></td>
+<td>request body or agent clock</td>
+<td>Event time</td>
 </tr>
 <tr>
-<td><code>_complex_values</code></td>
-<td>auto-generated</td>
-<td>JSON-serialized complex fields (arrays, nested objects) when present</td>
+<td><code>&lt;custom&gt;</code></td>
+<td>request body</td>
+<td>Any additional field sent in the JSON body</td>
+</tr>
+<tr>
+<td><code>senhub_event_id</code></td>
+<td>agent</td>
+<td>Random identifier set once when the event is queued, kept on every resend so the intake can recognise a copy</td>
 </tr>
 </tbody>
 </table>
-<p>All custom fields are stored as string tags. Complex types (arrays, objects) are additionally preserved in the <code>_complex_values</code> tag in their original JSON form.</p>
+<p>Arrays and nested objects keep their structure.</p>
+<h3 id="on-the-otlp-output">On the OTLP output<a class="headerlink" href="#on-the-otlp-output" title="Permanent link">&para;</a></h3>
+<p>The record follows the agent's <a href="../../otlp/">log conventions</a>:</p>
+<table>
+<thead>
+<tr>
+<th>OTLP field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body</td>
+<td><code>message</code></td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td><code>timestamp</code>, or the agent clock when absent</td>
+</tr>
+<tr>
+<td>SeverityText</td>
+<td><code>severity</code> as sent (<code>ERR</code>, <code>WARNING</code>, ...)</td>
+</tr>
+<tr>
+<td>SeverityNumber</td>
+<td><code>severity</code> mapped to the OpenTelemetry scale: <code>EMERG</code>, <code>ALERT</code>, <code>CRIT</code> 21 (FATAL), <code>ERR</code> 17 (ERROR), <code>WARNING</code> 13 (WARN), <code>NOTICE</code> and <code>INFO</code> 9 (INFO), <code>DEBUG</code> 5 (DEBUG)</td>
+</tr>
+<tr>
+<td><code>event.host</code></td>
+<td><code>host</code> from the request body</td>
+</tr>
+<tr>
+<td><code>event.severity</code></td>
+<td><code>severity</code> from the request body</td>
+</tr>
+<tr>
+<td><code>senhub.event.&lt;key&gt;</code></td>
+<td>each custom field, as a string</td>
+</tr>
+<tr>
+<td><code>senhub.probe.name</code>, <code>senhub.probe.type</code></td>
+<td>the probe instance name and <code>event</code></td>
+</tr>
+</tbody>
+</table>
+<p>The agent's own host is on the resource (<code>host.name</code>, <code>host.id</code>), not on the record. <code>senhub_event_id</code> belongs to the <code>event</code> output's delivery and is not sent on OTLP.</p>
 <h2 id="http-responses">HTTP Responses<a class="headerlink" href="#http-responses" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5890,10 +5956,10 @@
 </table>
 <h2 id="prtg-integration">PRTG Integration<a class="headerlink" href="#prtg-integration" title="Permanent link">&para;</a></h2>
 <p>Query event metrics via the agent's PRTG endpoint:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>http://&lt;agent-ip&gt;:&lt;http-port&gt;/api/&lt;agent-key&gt;/prtg/metrics/event
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>http://&lt;agent-ip&gt;:&lt;http-port&gt;/api/&lt;agent-key&gt;/prtg/metrics/event
 </code></pre></div>
 <p>Filter by severity or custom tags using the <code>?tags=</code> query parameter:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>http://&lt;agent-ip&gt;:&lt;http-port&gt;/api/&lt;agent-key&gt;/prtg/metrics/event?tags=severity:ERR
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>http://&lt;agent-ip&gt;:&lt;http-port&gt;/api/&lt;agent-key&gt;/prtg/metrics/event?tags=severity:ERR
 </code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <h3 id="400-bad-request-missing-required-field"><code>400 Bad Request</code> — missing required field<a class="headerlink" href="#400-bad-request-missing-required-field" title="Permanent link">&para;</a></h3>
@@ -5907,12 +5973,12 @@
 <h3 id="event-received-but-not-visible-in-prtg">Event received but not visible in PRTG<a class="headerlink" href="#event-received-but-not-visible-in-prtg" title="Permanent link">&para;</a></h3>
 <p>Verify the event strategy is enabled in your agent config and that the PRTG query filters (tags, probe name) match the events you are sending.</p>
 <h2 id="debug-logging">Debug Logging<a class="headerlink" href="#debug-logging" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/debug/logs<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"module_levels": [{"module": "probe.event", "level": "debug"}]}'</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/debug/logs<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"module_levels": [{"module": "probe.event", "level": "debug"}]}'</span>
 </code></pre></div>
 <p>Or start the agent with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>senhub-agent<span class="w"> </span>run<span class="w"> </span>--filter<span class="w"> </span>probe.event
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>senhub-agent<span class="w"> </span>run<span class="w"> </span>--filter<span class="w"> </span>probe.event
 </code></pre></div>
 <h2 id="metric-reference">Metric reference<a class="headerlink" href="#metric-reference" title="Permanent link">&para;</a></h2>
 <p>Every metric this probe can emit. <strong>Metric</strong> is the OpenTelemetry name the
