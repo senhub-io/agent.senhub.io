@@ -6260,6 +6260,18 @@ the OTLP receiver counters once that probe has received traffic.</p>
 <td><code>signal</code>, <code>reason</code></td>
 </tr>
 <tr>
+<td><code>senhub_agent_export_sent_total</code></td>
+<td>counter</td>
+<td>Batches a push output (<code>otlp</code>, <code>cloud</code>, <code>http</code> push) delivered successfully, per output and signal</td>
+<td><code>strategy</code>, <code>signal</code></td>
+</tr>
+<tr>
+<td><code>senhub_agent_export_send_failed_total</code></td>
+<td>counter</td>
+<td>Failed delivery attempts of a push output, per output and reason (<code>transport</code>: the batch is kept and retried; <code>validation</code>, <code>configuration</code>: the batch is dropped); with <code>senhub_agent_export_sent_total</code> it gives an output's success ratio</td>
+<td><code>strategy</code>, <code>reason</code></td>
+</tr>
+<tr>
 <td><code>senhub_agent_http_requests_total</code></td>
 <td>counter</td>
 <td>HTTP requests served per route template</td>

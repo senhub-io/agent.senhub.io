@@ -1158,6 +1158,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#restart-requested-by-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart requested by the server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#state-and-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5317,6 +5339,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#restart-requested-by-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restart requested by the server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnostics-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnostics report
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#state-and-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5464,7 +5508,7 @@
 <h2 id="managed-probes-v2">Managed probes (v2)<a class="headerlink" href="#managed-probes-v2" title="Permanent link">&para;</a></h2>
 <p>The agent publishes its catalogue of probe types and parameters. The server can only create types in that catalogue. <code>exec</code> is never in the catalogue unless the operator lists it in <code>opamp.overlay.managed_probe_types</code>. When that list is set, only its types can be managed. Managed outputs are not supported in this version.</p>
 <h2 id="auto-update-pause-v2">Auto-update pause (v2)<a class="headerlink" href="#auto-update-pause-v2" title="Permanent link">&para;</a></h2>
-<p><code>auto_update: paused</code> from the server suspends the agent's hourly update check. Withdrawing the overlay, disabling OpAMP, or stopping the service resumes it. The pause is kept across a restart while the stored overlay verifies. <code>senhub-agent status</code> shows it (<code>Paused by an extension</code>, and <code>agent.update.paused</code> in <code>--json</code>), and the self-metric <code>senhub.agent.update.paused</code> is 1 while it lasts.</p>
+<p><code>auto_update: paused</code> from the server suspends the agent's hourly update check. Withdrawing the overlay, disabling OpAMP, or stopping the service resumes it. The pause is kept across a restart while the stored overlay verifies, and it holds from the first update check after that restart: the agent makes no check until the pause is restored. <code>senhub-agent status</code> shows it (<code>Paused by an extension</code>, and <code>agent.update.paused</code> in <code>--json</code>), and the self-metric <code>senhub.agent.update.paused</code> is 1 while it lasts.</p>
 <h2 id="updates-driven-by-the-server-v2">Updates driven by the server (v2)<a class="headerlink" href="#updates-driven-by-the-server-v2" title="Permanent link">&para;</a></h2>
 <p>A fleet server can turn the automatic update on or off for an agent and give it the version to run. The agent announces <code>io.senhub.update-control/v2</code> besides <code>io.senhub.update-control/v1</code>; a server sends the <code>update</code> block only to an agent that announces v2.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"update"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"auto"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"target_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"allow_downgrade"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"retry"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
@@ -5677,7 +5721,31 @@
 </tr>
 </tbody>
 </table>
+<p>Each component also carries the time of its last success, as a child entry:</p>
+<ul>
+<li>under <code>probe:&lt;name&gt;</code>, <code>last_collection</code> is the last time the probe delivered points, with the status <code>collected</code>, or <code>received</code> for a probe whose data arrives as events rather than by polling;</li>
+<li>under <code>output:&lt;name&gt;</code>, <code>last_sent</code> is the last time the output delivered a batch. It appears once the output has delivered one, and is counted by <code>senhub.agent.export.sent</code>.</li>
+</ul>
+<p>When only these times change, the agent sends its health at most every five minutes, so a fleet of agents adds one message per agent every five minutes, not one per collection.</p>
 <p>A target that is down does not make the probe unhealthy: the agent still runs it and reports the outage as data (<code>up = 0</code>, <code>senhub.probe.check.result</code>). <code>target_down</code> comes from probes that publish <code>senhub.probe.check.result</code>: active checks, databases, brokers and application probes. An output is <code>running</code>, <code>degraded</code> while its exports fail, or <code>failed</code> when it could not start.</p>
+<h2 id="restart-requested-by-the-server">Restart requested by the server<a class="headerlink" href="#restart-requested-by-the-server" title="Permanent link">&para;</a></h2>
+<p>The agent announces <code>AcceptsRestartCommand</code>. When a server sends the restart command, the agent stops as a service stop would and exits, and the service manager starts it again: systemd through the unit's <code>Restart=always</code> on Linux, the service recovery action on Windows, which the agent sets at every start. The server sees the success when the agent reconnects with a new start time.</p>
+<p>The agent refuses the command, and keeps running, when:</p>
+<ul>
+<li>it started less than five minutes ago: the command carries no signature, so this bounds how often a server can restart it;</li>
+<li>nothing would start it again: it runs in a terminal, in a container without systemd, or as a Windows service without a restart recovery action;</li>
+<li>the command came on a connection that has since ended (it is then ignored, not refused).</li>
+</ul>
+<p>A refusal is reported in the health, as a component <code>command:restart</code> with <code>healthy: false</code>, the status <code>refused</code> and the reason in <code>last_error</code>, until the next command. It is also logged at WARN.</p>
+<h2 id="diagnostics-report">Diagnostics report<a class="headerlink" href="#diagnostics-report" title="Permanent link">&para;</a></h2>
+<p>A server can ask for a diagnostics report through the custom capability <code>io.senhub.diagnostics/v1</code>. It needs no licence beyond the one OpAMP requires. The report has six sections: <code>health</code>, <code>status</code>, <code>doctor</code>, <code>runtime</code>, <code>effective_config</code> and <code>log_tail</code>, the end of the agent's log (200 lines by default, with an optional minimum level). The server may ask for some of them only.</p>
+<ul>
+<li>Secrets are masked in every section.</li>
+<li>A section that cannot be read is listed in <code>refused</code> with its reason, and the others are still sent.</li>
+<li>The report is built in at most 20 seconds and kept under 256 KiB. When it is larger, sections are left out in this order: <code>log_tail</code>, <code>effective_config</code>, <code>runtime</code>, <code>doctor</code>, <code>status</code>, <code>health</code> last, and the report is marked <code>truncated</code>.</li>
+<li>Requests closer than ten seconds apart are refused (<code>rate_limited</code>); a repeated <code>request_id</code> returns the report already built.</li>
+<li>On Windows, <code>log_tail</code> reads the agent's log file only, not the event log.</li>
+</ul>
 <h2 id="state-and-persistence">State and persistence<a class="headerlink" href="#state-and-persistence" title="Permanent link">&para;</a></h2>
 <p>The applied overlay and its replay floor are stored in the agent's state directory: <code>/var/lib/senhub-agent</code> on Linux, <code>%ProgramData%\SenHub</code> on Windows, or <code>$SENHUB_STATE_DIR</code>. An agent run outside its service as a non-root user must set <code>SENHUB_STATE_DIR</code> to a writable directory, or the overlay is not persisted.</p>
 <p>The key pair, with the previous key while a rotation waits for the server, is kept in the agent's secret store, never in the state directory. The state directory holds only <code>opamp-key.json</code>, which carries public information (key id and fingerprint) and is what <code>senhub-agent opamp key</code> reads, and the rotation request written by <code>opamp rotate-keys</code>. An agent that loses its secret store generates a new key pair, which an administrator must approve again on the server.</p>
