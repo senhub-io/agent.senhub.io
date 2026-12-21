@@ -1,0 +1,896 @@
+# SenHub Agent
+
+> SenHub Agent is an open source OpenTelemetry agent published by Sensor Factory under the Apache 2.0 license. It collects metrics, logs, traces and entities (hosts, services, and the topology between them) once, and sends them to several platforms at the same time: OpenTelemetry (OTLP) backends, Prometheus, Zabbix, PRTG and Nagios. One agent replaces the usual one agent per monitoring tool. It runs on Linux amd64 and arm64, Windows amd64, Docker, Podman and Kubernetes.
+
+- Version 0.7.3, Apache 2.0, source at https://github.com/senhub-io/senhub-agent
+- Builds: RPM, DEB, MSI, container images, Helm chart
+- Probes are grouped in packs, with a local web interface, OpAMP fleet management and a secret store
+- Maintained by Sensor Factory (https://sensorfactory.fr/)
+
+## What the agent adds to each platform
+The agent collects what a monitoring platform cannot reach on its own, from inside the host, and hands it over in the format that platform already reads. Nothing changes on the platform side beyond a sensor, a template or a receiver.
+- PRTG: one HTTP Data Advanced sensor per probe, with lookup files for the states, gives PRTG host, database and application metrics from Linux and Windows without SNMP or custom scripts. Guide: https://agent.senhub.io/docs/latest/prtg/
+- Zabbix: the agent is a native Zabbix active agent. It registers the host through autoregistration, links the generated templates and pushes values to the server or proxy on port 10051. Tested against Zabbix 7.0 and 8.0, with 6.0 LTS supported. Guide: https://agent.senhub.io/docs/latest/zabbix/
+- Nagios and tools that run Nagios plugins: the agent answers like a plugin (one status line with performance data) over HTTP, with a set of ready checks and thresholds. Guide: https://agent.senhub.io/docs/latest/nagios/
+- Prometheus and VictoriaMetrics: a /metrics endpoint in Prometheus text format, with OpenTelemetry metric names, alert rules and dashboards. Guide: https://agent.senhub.io/docs/latest/prometheus/
+- OpenTelemetry backends: native OTLP push over gRPC or HTTP of metrics, logs, traces and entities to a collector or any OTLP receiver, with the same names as the Prometheus endpoint. Guide: https://agent.senhub.io/docs/latest/otlp/
+- Several platforms at once: the same agent serves all of the above at the same time, so a site can run PRTG or Zabbix today and add an OpenTelemetry backend without a second agent.
+
+## Docs
+- [Overview](https://agent.senhub.io/docs/latest/): Docs root, what the agent does and how it is organized
+- [Installation](https://agent.senhub.io/docs/latest/installation/): Installing the agent on Linux, Windows and containers
+- [Configuration](https://agent.senhub.io/docs/latest/configuration/): Configuring the agent
+- [Container image](https://agent.senhub.io/docs/latest/container/): Running the agent in Docker
+- [Podman](https://agent.senhub.io/docs/latest/podman/): Running the agent in Podman
+- [Kubernetes with Helm](https://agent.senhub.io/docs/latest/kubernetes-helm/): Deploying the agent on Kubernetes with the Helm chart
+- [Ansible](https://agent.senhub.io/docs/latest/ansible/): Deploying the agent with Ansible
+- [Probes](https://agent.senhub.io/docs/latest/probes/): Available probes and what they collect
+- [Packs](https://agent.senhub.io/docs/latest/packs/): How probes are grouped in packs
+- [Topology and entities](https://agent.senhub.io/docs/latest/topology/): Hosts, services and the topology between them
+- [Web interface](https://agent.senhub.io/docs/latest/web-interface/): Local web interface showing probes, series, configuration and recent events
+- [CLI](https://agent.senhub.io/docs/latest/cli/): Command line usage
+- [Secret store](https://agent.senhub.io/docs/latest/secret-store/): Storing secrets used by the agent
+- [OpAMP](https://agent.senhub.io/docs/latest/opamp/): Fleet management through OpAMP
+- [Troubleshooting](https://agent.senhub.io/docs/latest/troubleshooting/): Common problems and fixes
+- [License](https://agent.senhub.io/docs/latest/license/): Apache 2.0 license terms
+- [What's new](https://agent.senhub.io/docs/latest/whats-new/): Changes in recent versions
+- [Presentation of the agent](https://agent.senhub.io/docs/latest/presentation/): What the agent is and how it works
+- [Deployment overview](https://agent.senhub.io/docs/latest/deploying/): Where and how the agent can be deployed
+- [Downloading and verifying releases](https://agent.senhub.io/docs/latest/releases/): Downloading packages and verifying them
+
+## Outputs
+- [OTLP / OpenTelemetry](https://agent.senhub.io/docs/latest/otlp/): Sending to OpenTelemetry backends
+- [Prometheus](https://agent.senhub.io/docs/latest/prometheus/): Exposing metrics for Prometheus
+- [Zabbix](https://agent.senhub.io/docs/latest/zabbix/): Sending to Zabbix
+- [PRTG](https://agent.senhub.io/docs/latest/prtg/): Feeding PRTG HTTP Data Advanced sensors
+- [Nagios](https://agent.senhub.io/docs/latest/nagios/): Serving Nagios checks
+
+## Project
+- [Releases summary](https://agent.senhub.io/news.html): Notes on each release
+- [Articles](https://agent.senhub.io/articles.html): Articles about the agent and observability
+- [How to name a metric so tools read it right](https://agent.senhub.io/articles/how-to-name-a-metric.html): Metric naming rules across monitoring tools
+- [Source code](https://github.com/senhub-io/senhub-agent): GitHub repository
+- [Releases](https://github.com/senhub-io/senhub-agent/releases): GitHub release pages
+
+## Optional
+- [Full text of this site](https://agent.senhub.io/llms-full.txt): This file followed by the text of the home page, the release summaries and the articles
+- [Full sitemap of the docs](https://agent.senhub.io/docs/latest/sitemap.xml): Machine readable list of all doc pages
+
+
+# SenHub Agent: the OpenTelemetry agent that also speaks Zabbix, PRTG, Nagios and Prometheus
+Source: https://agent.senhub.io/
+
+## The OpenTelemetry agent that also speaks Zabbix, PRTG, Nagios and Prometheus.
+
+Move to OpenTelemetry without tearing out the monitoring you run today.
+
+- Metrics
+
+- Logs
+
+- Traces
+
+- Entities
+
+Collected once, served to your monitoring tool and to OpenTelemetry at the same time. Free and Apache-2.0, for Linux, Windows, Docker and Kubernetes.
+
+```
+sudo curl -fsSLo /etc/yum.repos.d/senhub.repo https://packages.senhub.io/rpm/stable/senhub.repo && sudo dnf install senhub-agent-oss
+```
+
+Signed packages and images, amd64 and arm64. Full guides for Linux and Windows, Docker, Podman, Kubernetes and Ansible.
+
+senhub-agent
+
+```
+$ senhub-agent config init --otlp-endpoint otel-collector.internal:4317
+$ cat /etc/senhub-agent/probes.d/10-postgresql.yaml
+- name: postgresql
+  type: postgresql
+  params:
+    host: db.example.com
+    port: 5432
+    username: senhub_monitor
+    password: ${secret:postgres.password}
+```
+
+PRTG, Nagios and Prometheus need no configuration: they are served from the built-in HTTP output.
+
+### Feeds the platforms you already run.
+
+Every one of them, from the same agent.
+
+SenHub Observability Platform
+
+Zabbix
+
+Paessler PRTG
+
+Nagios
+
+Centreon
+
+Icinga
+
+Checkmk
+
+OpenTelemetry
+
+Prometheus
+
+VictoriaMetrics
+
+Elasticsearch
+
+Splunk
+
+Datadog
+
+Dynatrace
+
+Grafana
+
+New Relic
+
+Graylog
+
+Azure Monitor
+
+Jaeger
+
+Thanos
+
+SigNoz
+
+OpenObserve
+
+ClickHouse
+
+OpenSearch
+
+Honeycomb
+
+Google Cloud
+
+Instana
+
+Sumo Logic
+
+Coralogix
+
+Logz.io
+
+CloudWatch
+
+### Collected once, served where you need it.
+
+#### Zabbix, both directions
+
+Active with autoregistration, passive with TLS. Templates and low-level discovery are generated from the probes, and senhub-agent zabbix setup imports them. Verified against Zabbix 7.0 and 8.0.
+
+Zabbix guide →
+
+#### PRTG and Nagios, no setup
+
+Served natively from the built-in HTTP output, next to the Prometheus endpoint, by the same process that collects.
+
+PRTG guide → Nagios guide →
+
+#### OpenTelemetry first
+
+Metrics, logs and traces over OTLP, modelled on OpenTelemetry semantic conventions, to a collector or straight to a backend.
+
+OTLP output →
+
+#### Resource attributes
+
+Owner, criticality, site and lifecycle are declared once and ride with every metric and log, on every output. When an alert fires, the owning team is already in the signal.
+
+Configuration reference →
+
+#### One binary, its own console
+
+A static Go binary for Linux amd64 and arm64 and Windows amd64, as signed packages, an MSI and a container image, with a local console for probes, outputs and failures.
+
+Web console →
+
+#### Entities and relations
+
+Hosts, services, containers and interfaces, with the relations between them, as OpenTelemetry entity events. The newest part of the agent, still early.
+
+Topology →
+
+The SenHub Agent console: seven probes with their state and metric counts, two outputs, and the agent's own version, uptime and licence tier.
+Each agent has a local console showing probes, outputs and current failures.
+
+### What it watches
+
+#### Databases
+
+- Apache Cassandra
+
+- Apache Solr
+
+- ClickHouse
+
+- CouchDB
+
+- Elasticsearch
+
+- InfluxDB
+
+- Memcached
+
+- Microsoft SQL Server
+
+- MongoDB
+
+- MySQL / MariaDB
+
+- OpenSearch
+
+- Oracle Database
+
+- Oracle Enterprise
+
+- PostgreSQL
+
+- Redis / Valkey
+
+- SQL Server AlwaysOn
+
+#### Host
+
+- CPU
+
+- Chrony (NTP)
+
+- IBM i
+
+- IPMI sensors
+
+- Logical disk
+
+- Memory
+
+- NVIDIA GPU
+
+- Network interfaces
+
+- OS updates
+
+- Process monitor
+
+- Redfish hardware
+
+- S.M.A.R.T. disk health
+
+- Systemd units
+
+- Wi-Fi signal
+
+- Windows services
+
+#### Web servers
+
+- Apache HTTP Server
+
+- Apache Tomcat
+
+- Envoy Proxy
+
+- HAProxy
+
+- Nginx
+
+- PHP-FPM
+
+- Varnish Cache
+
+- WildFly / JBoss EAP
+
+#### Network
+
+- Citrix NetScaler
+
+- Modbus TCP
+
+- NTP
+
+- SNMP poll
+
+- SNMP trap receiver
+
+- UniFi Controller
+
+#### Synthetic checks
+
+- DNS latency
+
+- HTTP check
+
+- ICMP check
+
+- Load web app
+
+- Ping gateway
+
+- Ping web app
+
+- TCP dial
+
+#### Messaging
+
+- Apache ActiveMQ
+
+- Apache Kafka
+
+- Apache Pulsar
+
+- Apache ZooKeeper
+
+- NATS
+
+- RabbitMQ
+
+#### Virtualisation
+
+- Citrix Virtual Apps and Desktops
+
+- Proxmox VE
+
+- VMware vSphere HA
+
+- Windows Hyper-V
+
+- Windows Hyper-V HA
+
+#### Logs
+
+- File tail
+
+- Kubernetes pod logs
+
+- Linux journal
+
+- Syslog receiver
+
+- Windows Event Log
+
+#### Cloud
+
+- Azure AD Connect Health
+
+- Azure Container App Jobs
+
+- Azure Container Apps
+
+- Azure Log Query
+
+- Azure Monitor
+
+- Exchange Online
+
+- Microsoft Entra ID
+
+#### Containers
+
+- Docker
+
+- Docker Swarm
+
+- Kubelet stats
+
+- Kubernetes
+
+#### Storage and backup
+
+- Ceph
+
+- Dell PowerStore
+
+- Veeam Backup & Replication
+
+#### Platform services
+
+- HashiCorp Consul
+
+- Jenkins
+
+#### Receivers and custom
+
+- Event receiver
+
+- Exec check
+
+- OTLP receiver
+
+- Prometheus scrape
+
+### Open core
+
+The agent, every output (OTLP, Prometheus, Zabbix, PRTG, Nagios) and the integrations of the open source edition are Apache-2.0.
+
+A licence adds the vendor and high-availability integrations (Citrix, NetScaler, Veeam, Redfish, IBM i, PowerStore, SQL Server AlwaysOn, Oracle Enterprise, Hyper-V HA, vSphere HA), the Azure and Microsoft 365 ones, the Ping gateway, Ping web app and Load web app checks, Fleet management over OpAMP and series cardinality metering. The licence is checked on the host: no licence server, nothing reported.
+
+Installation guide
+Read the docs
+
+### From the same team
+
+#### Toise
+
+The living, queryable map of your infrastructure, built from the entities and relations the agent emits.
+
+Visit toise.dev →
+
+
+# Releases | SenHub Agent
+Source: https://agent.senhub.io/news.html
+
+## Releases
+
+A short summary of each SenHub Agent release. The full release note, with
+every change and the upgrade steps, is in the documentation.
+
+0.7.3
+
+7 December 2026
+
+### Standard names for entities, a cleaner topology map
+
+One vocabulary across every tool, and a topology map where every link joins two ports it knows. Entity attributes take their OpenTelemetry names: interfaces report network.interface.operational_state, admin_state, bandwidth in bit/s, physical_address and mtu, and extensions sit under toise.* and senhub.*, so a query reads the same in every tool. On the SNMP topology map, every connected_to link joins two ports that are on the map, with LLDP neighbours matched on long and short port names as for CDP. A device outside the polled fleet appears as a network.neighbor of the local interface, marked senhub.link.peer_state = unread. Monitored targets stay linked to their monitors across agent restarts. With Fleet 0.7.0 or later, the agent reconnects on its own after a restart or a network cut. File tailing publishes a line from a writer that appends without a final newline, such as a scheduled curl >> file, as soon as the line is complete.
+
+#### Before you upgrade
+
+- Upgrade Toise to 0.27.0 before the agents: it reads both spellings, and entities keep their identity and history across the change.
+
+- Metric names and labels stay the same. Queries and dashboards that read entity attributes in Toise use the new names.
+
+Full release note
+
+0.7.2
+
+2 December 2026
+
+### Steadier SNMP topology and fleet-driven updates
+
+A device that stops answering or returns a truncated interface table is no longer removed, and turning LLDP on no longer changes its key. Cisco CDP links reach the map and failed table reads are counted in senhub.snmp.topology.walk_failures. Metrics, traces and events survive a collector or intake outage, and OTLP exports each measurement once. OpAMP, with a licence, adopts local probes, delivers sealed secrets and licences, and drives updates; package installs gain a root update unit and a new Windows MSI updates itself.
+
+#### Before you upgrade
+
+- On IBM i, per-receiver journal series and per-queue writer series are off by default; set journal_receiver_series: true and output_queue_writers: true to keep them.
+
+- PRTG sensors turn Warning when their target is down; set prtg.target_down_warning: false in the http output to keep them as before.
+
+- Metrics no longer carry os.version, os.build_id and os.description; a query filtering on os_version or os_build_id should join on senhub_agent_build_info instead.
+
+- On Linux, cpu_usage_total and cpu_core_usage now average over the probe interval instead of one second; thresholds set on the old values may need a look.
+
+Full release note
+
+0.7.1
+
+12 November 2026
+
+### OpAMP remote management and parallel probes
+
+0.7.0 was not released: 0.7.1 replaces it, with one more fix to the masking of the configuration shown and sent to a management server. The agent can be managed remotely through OpAMP, which needs a licence, with signed overlays. Probes start in parallel and each accepts a collect_timeout. PRTG and Nagios first readings wait for initial data.
+
+#### Before you upgrade
+
+- Linux process probe no longer reports kernel threads unless include_kernel_threads: true is set.
+
+- config show --redact and remote management mask more values, including any parameter whose name contains pass, token, key, cookie, dsn, or uri.
+
+- Network interface oper_state now uses the seven RFC 2863 snake_case values and administrative state moves to admin_state.
+
+- Keep host:port for OTLP outputs while a rollback to 0.6.5 or earlier is possible.
+
+Full release note
+
+0.6.5
+
+29 October 2026
+
+### Secrets masked in log records
+
+Every log record now passes through a masking step before it leaves the agent, so passwords and tokens in clear do not reach the backend. The Proxmox VE probe reads disk, ZFS, and backup health. The console gains a page per probe.
+
+#### Before you upgrade
+
+- Secrets are masked in log records by default; logs.redact.preset: false turns off built-in rules and log_redact: false leaves one probe unmasked.
+
+- config check warns on keys nothing reads, so a configuration that exited 0 may now exit 1.
+
+- PRTG sensors lose the Check Result channel by default; set prtg.check_result_channel: true to keep it.
+
+- filetail sends a multiline record after 5 seconds of quiet; adjust multiline.flush_timeout if a writer pauses longer.
+
+Full release note
+
+0.6.4
+
+18 October 2026
+
+### SNMP discovery and Kubernetes from the node
+
+The agent draws the network it sits on: routing tables, SNMP discovery over LLDP, and machines found along the way. Each Kubernetes node reports its kubelet metrics and pod logs. The series that say whether a service is running are renamed.
+
+#### Before you upgrade
+
+- host.service.running replaces systemd.unit.active_state and windows.service.state; alerts on old names return nothing.
+
+- With no list configured, systemd and winservices watch only what the supervisor starts by itself: enabled units and automatic services.
+
+- Both probes are added by default as probes.d/05-services.yaml; rename to *.disabled to opt out.
+
+- SNMP topology is swept every minute instead of every ten minutes; devices no longer carry mgmt.ip.
+
+Full release note
+
+0.6.3
+
+13 October 2026
+
+### Azure Container Apps collector
+
+The Azure Container Apps collector covers applications and jobs, reports its own coverage, and shares one Azure identity. The senhub-agent check azure command verifies access before deployment.
+
+Full release note
+
+0.6.2
+
+8 October 2026
+
+### Fleet deployment and Linux packages
+
+Signed Linux packages and repositories, with Ansible, Helm, and Podman Quadlet for large deployments. Probes can be declared from environment variables. The agent log masks a credential embedded in a probe's connection URI.
+
+#### Before you upgrade
+
+- A host.name override that only reached metrics and logs now also names the host entity and its systemd units; host.id is unchanged.
+
+Full release note
+
+0.6.1
+
+30 September 2026
+
+### Metric names and units follow the conventions
+
+A corrective release that renames series after promtool check metrics flagged 0.6.0. Durations are now in seconds and throughputs in bytes per second. Dashboards and alerts on old names need updating; the full note includes the table.
+
+#### Before you upgrade
+
+- Durations are in seconds and throughputs in bytes per second; a list of gauges loses its .total suffix.
+
+- Zabbix item keys follow the metric names; re-run zabbix setup to refresh templates.
+
+- A senhub-agent update run by 0.6.0 installs the binary without restarting; run sudo systemctl restart senhub-agent.
+
+Full release note
+
+0.6.0
+
+29 September 2026
+
+### Native Zabbix and a separate administration key
+
+The largest release so far. It adds native Zabbix support in both directions, a separate administration key for the console, and entities by default in the container. Read the upgrade list before installing.
+
+#### Before you upgrade
+
+- The console and configuration API no longer answer to the agent key; use senhub-agent console to open it.
+
+- service.instance.id becomes a UUID and changes once, so series keyed on it restart.
+
+- An unfiltered process probe keeps only its per-name roll-up.
+
+- ActiveMQ and Redfish metrics are renamed, and SNMP interface series move to network_interface_name.
+
+Full release note
+
+0.5.6
+
+17 September 2026
+
+### Container image corrections
+
+Fixes to the official container image first published in 0.5.5.
+
+Full release note
+
+0.5.5
+
+16 September 2026
+
+### Web console and official container image
+
+A rebuilt web console with a Probes page and Settings page, self-signed TLS by default, and an official container image at ghcr.io/senhub-io/senhub-agent. Operational fixes include config check reading values and uninstall cleanup.
+
+#### Before you upgrade
+
+- Three changes to tag and channel names can break an existing configuration; the full note lists them.
+
+Full release note
+
+0.5.4
+
+18 August 2026
+
+### Per-container network counters
+
+Container networking counters are read from the container's own network namespace, and containers include restart count, names, images, labels, and state.
+
+#### Before you upgrade
+
+- The service unit now marks /var/lib/senhub-agent non-executable; the unit and binary move together.
+
+Full release note
+
+0.5.3
+
+3 August 2026
+
+### OTLP logs and traces receiver
+
+The OTLP receiver now accepts logs and traces, not just metrics, with a signals list to choose. The licence moves to its own license.jwt file next to agent.yaml. A free OS Updates probe reports pending updates and whether a reboot is required.
+
+#### Before you upgrade
+
+- The licence now lives in its own file, license.jwt, next to agent.yaml.
+
+Full release note
+
+0.5.1
+
+6 July 2026
+
+### Dell PowerStore
+
+A PowerStore probe monitors storage arrays over the PowerStore REST API: cluster state, hardware faults, and capacity.
+
+Full release note
+
+0.5.0
+
+6 July 2026
+
+### Secrets leave the configuration file
+
+${secret:NAME} references resolve at config load time, so passwords and tokens do not sit in plaintext on disk. OS-native backends are chosen per platform. The CLI manages secrets without accepting values as arguments.
+
+Full release note
+
+#### Earlier releases
+
+0.5.2 10 Jul
+0.4.2 30 Jun
+0.4.1 23 Jun
+0.4.0 22 Jun
+0.3.2 17 Jun
+0.2.3 12 Jun
+0.2.2 11 Jun
+0.2.1 10 Jun
+0.2.0 19 May
+
+
+# Articles | SenHub Agent
+Source: https://agent.senhub.io/articles.html
+
+## Articles
+
+Notes from building the agent. Release notes say what changed in a version. These
+pages are for the things that took longer to work out than they took to ship.
+
+13 October 2026Conventions
+
+### How to name a metric so tools read it right
+
+Nobody reads a metric name except machines. When one is wrong they do not fail,
+they answer with a number nobody measured. The rules Prometheus and
+OpenTelemetry share, and what we found when we checked our own output against
+them.
+
+Read →
+
+
+# How to name a metric so tools read it right | SenHub Agent
+Source: https://agent.senhub.io/articles/how-to-name-a-metric.html
+
+Articles
+
+## How to name a metric so tools read it right
+
+13 October 2026
+Conventions
+
+Nobody reads a metric name except machines. When one is wrong they do not fail.
+They answer, and the number is wrong.
+
+rate() decides what to do by looking at a suffix. A dashboard divides
+by a thousand because of a word. A Zabbix item key is built from the name and then
+collects history under it for months. Nothing in that chain validates the name, so
+a name that lies produces a graph instead of an error.
+
+Prometheus and OpenTelemetry ask for the same things here. We got them wrong in
+0.6.0 and fixed them in 0.6.1, which is where the examples below come from.
+
+### Base units
+
+Seconds and bytes. The linter carries the table, and it is short:
+
+Every token that must be a base unit
+
+```
+amperes bytes celsius grams joules kelvin meters metres seconds volts
+
+// and the ones that are not, with what they must become
+minutes → seconds    hours → seconds    days → seconds
+weeks   → seconds    bits  → bytes      calories → joules
+fahrenheit → celsius
+
+// each one again behind every SI and IEC prefix, so milliseconds,
+// microseconds, nanoseconds and kibibytes are caught too
+pico nano micro milli centi deci deca hecto
+kilo kibi mega mibi giga gibi tera tebi peta pebi
+```
+
+The unit is implicit in the name, so it ends up in every threshold and every panel
+division written against it. When it varies between exporters, the conversion moves
+into other people's queries. An alert ported from an exporter that works in seconds
+onto one that works in milliseconds is wrong by a factor of a thousand and looks
+fine.
+
+A certificate expiry in days is the case that survives review, because it reads
+well. The machine does not read it.
+
+### _total declares a type
+
+Prometheus reserves _total for counters, the monotonic series you take
+a rate() of. A gauge carrying that suffix is read as a counter by
+everything downstream.
+
+A gauge counting jobs, named ..._total, reads 12, then 9, then 14.
+
+What rate() does with a gauge it believes is a counter
+
+```
+12  →  9  →  14
+
+# a counter cannot go down, so the drop to 9 is read as a
+# reset, and the 12 counted before it is added back in
+
+reported increase:  (14 - 12) + 12  =  14
+actual change:                        +2 jobs
+```
+
+Nothing errors. The query returns, the panel draws, the alert evaluates.
+
+Our own audit turned up something we had not expected. .total was
+standing for three different things at once, so the work was not renaming, it was
+deciding what each one meant:
+
+What it meantWasIs
+
+how many exist
+rabbitmq.queues.total
+rabbitmq.queue.count
+
+how much there can be
+proxmox.node.memory.total
+proxmox.node.memory.limit
+
+how big it is
+oracle.sga.total
+oracle.sga.size
+
+None of them looked wrong next to the code that produced it.
+
+### The unit once, spelled out
+
+Abbreviations are rejected on sight: s, ms,
+us, ns, sec, kb,
+mb. And a generated name that already carries its unit gets the
+canonical one appended on top of it.
+
+Names that grew one commit at a time
+
+```
+senhub_redis_cmd_usec_microseconds_total
+  an abbreviation, a non-base unit, and a counter suffix on a gauge
+
+senhub_redis_ops_per_sec_per_second
+  the source name already said per_sec; the generator added the rest
+```
+
+### Where the rules collide
+
+OpenTelemetry names a gauge that counts objects <object>.count.
+Prometheus reserves _count for histograms and summaries. We keep the
+OpenTelemetry spelling and exempt it, rather than invent a third name that neither
+ecosystem uses.
+
+A linter works on words, so it will be wrong about some of yours. In
+senhub_netscaler_ns_throughput_bytes_per_second, ns is
+NetScaler's own word for the appliance, not nanoseconds. The exemption is written
+where the rule is applied:
+
+An exemption that names itself
+
+```
+// promlintExemptAbbreviation lists names where promtool reads a
+// token as an abbreviated unit but the token is a vendor word:
+// `ns` is NetScaler's own name for the appliance-wide scope,
+// not nanoseconds.
+func promlintExemptAbbreviation(name, token string) bool {
+    return token == "ns" && strings.HasPrefix(name, "senhub_netscaler_ns_")
+}
+```
+
+One name, one reason. Switching the check off for a package, or for the whole
+abbreviation class, is how a convention stops being applied.
+
+### Checking it
+
+Prometheus ships the linter and it reads an exposition on standard input.
+
+The one command
+
+```
+$ curl -s localhost:9100/metrics | promtool check metrics
+```
+
+Run it. If your exporter is more than a year old it will find something.
+
+An audit fixes the names once. Nobody chose the drift in the first place, so it
+comes back. We turned the lint into a test that walks every probe definition and
+the agent's own metrics, derives the Prometheus name each one will be exposed
+under, and applies the rules to it:
+
+What the guard says when a name drifts
+
+```
+--- FAIL: TestExposedNamesPassPromlint
+    veeam/jobs: senhub_veeam_jobs_total: a gauge ends in _total,
+      which is reserved for counters
+    redis/cmd_usec: senhub_redis_cmd_usec_microseconds_total:
+      unit microseconds is not the base unit seconds
+    redis/ops: senhub_redis_ops_per_sec_per_second:
+      the rate unit appears twice
+```
+
+A second test feeds that guard one name of each broken class and fails if they get
+through. A naming guard is a handful of string comparisons, and it will go on
+passing quietly the day one of them stops matching.
+
+### If you have to rename
+
+We did not export both names for a transition period. It doubles the series count
+for everyone, and nobody migrates while the old name still works.
+
+An alert left on an old name does not go red. The series it reads no longer exists,
+so nothing is evaluated and nothing is signalled. The check is arithmetic: compare
+the number of series a rule reads before and after.
+
+A fleet runs both versions during a rollout, so the bridging query needs its
+aggregation.
+
+Reading both forms during an upgrade
+
+```
+min by (httpcheck_target) (
+  senhub_httpcheck_tls_expiry_seconds / 86400
+  or senhub_httpcheck_tls_expiry_days
+) < 14
+```
+
+The or takes whichever form exists. For a few minutes after a
+restart both are current for the same target, and without the
+min by every target fires twice.
+
+These rules landed in the agent in 0.6.1, which renamed a list of series and
+converted their units. The full table, probe by probe, and what it means for
+Prometheus, Zabbix, PRTG and Nagios, is in the
+0.6.1 release note.
