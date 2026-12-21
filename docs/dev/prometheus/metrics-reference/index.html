@@ -6284,6 +6284,12 @@ the OTLP receiver counters once that probe has received traffic.</p>
 <td><code>version</code>, <code>commit</code></td>
 </tr>
 <tr>
+<td><code>senhub_agent_update_available</code></td>
+<td>gauge</td>
+<td>1 when the release server offers a version newer than the running one, 0 when the agent is up to date; reflects the last completed update check, absent until one has run (and while <code>auto_update</code> is off)</td>
+<td><code>version</code></td>
+</tr>
+<tr>
 <td><code>senhub_agent_update_info</code></td>
 <td>gauge (=1)</td>
 <td>Automatic update setting in force: on or off, beta channel, target (<code>latest</code> or a pinned version), and whether it comes from the local file or a server directive</td>
