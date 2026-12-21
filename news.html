@@ -112,7 +112,27 @@
 <div class="wrap">
   <div class="rel">
 
-    <div class="entry current" id="v0.7.3">
+    <div class="entry current" id="v0.7.4">
+      <div class="side">
+        <div class="ver"><a href="#v0.7.4">0.7.4</a></div>
+        <div class="date"><time datetime="RELEASE-DATE">RELEASE-DATE</time></div>
+      </div>
+      <div class="body">
+        <h2>Updates that undo themselves, ping on a stock Debian</h2>
+        <p>An update that goes wrong now puts the previous version back. On Linux, a new binary that crashes at startup is rolled back and the restored version starts, and a restart by another tool right after an update no longer reads as a failure. On Windows, an MSI version that fails to start three times is replaced by the signed MSI of the version before it, and a self-update on a ZIP install stops the service cleanly instead of looking like a crash. The ping probes work under the packaged service on Debian and Ubuntu: the unit grants <code>CAP_NET_RAW</code>, and commands the agent launches do not inherit it. The system journal probe collects the lines written while the agent was stopped, including the end of a shutdown. Each push output counts its delivered batches in <code>senhub.agent.export.sent</code>. With a licence, a fleet server sees when each probe last collected and each output last delivered, can ask the agent for a diagnostics report with its secrets masked, and can restart it.</p>
+        <h3>Before you upgrade</h3>
+        <ul class="pts">
+          <li>File, Kubernetes and Azure Container Apps logs take their level only from a structured field (JSON, logfmt or klog); unstructured lines carry no severity, so error counts on such sources drop. A <code>regex</code> parser with a level group keeps them classified.</li>
+          <li>Syslog severities follow the OpenTelemetry table: emerg, alert and crit are 21 and notice is 9, and <code>severity_text</code> is the syslog keyword.</li>
+          <li>On <code>modbus.up</code>, the device address is <code>server.address</code> instead of <code>modbus.host</code>.</li>
+          <li>A <code>host.name</code> set in the OTLP <code>resource:</code> block now names the host on every output, and a host name you set is written in lowercase.</li>
+          <li>On a deb or rpm install updated by a fleet server, upgrade the package once so the ping probes get their new unit.</li>
+        </ul>
+        <p class="more"><a href="/docs/latest/whats-new/0.7.4/">Full release note</a></p>
+      </div>
+    </div>
+
+    <div class="entry" id="v0.7.3">
       <div class="side">
         <div class="ver"><a href="#v0.7.3">0.7.3</a></div>
         <div class="date"><time datetime="2026-12-07">7 December 2026</time></div>
