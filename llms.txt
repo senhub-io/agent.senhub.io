@@ -7,6 +7,15 @@
 - Probes are grouped in packs, with a local web interface, OpAMP fleet management and a secret store
 - Maintained by Sensor Factory (https://sensorfactory.fr/)
 
+## What the agent adds to each platform
+The agent collects what a monitoring platform cannot reach on its own, from inside the host, and hands it over in the format that platform already reads. Nothing changes on the platform side beyond a sensor, a template or a receiver.
+- PRTG: one HTTP Data Advanced sensor per probe, with lookup files for the states, gives PRTG host, database and application metrics from Linux and Windows without SNMP or custom scripts. Guide: https://agent.senhub.io/docs/latest/prtg/
+- Zabbix: the agent is a native Zabbix active agent. It registers the host through autoregistration, links the generated templates and pushes values to the server or proxy on port 10051. Tested against Zabbix 7.0 and 8.0, with 6.0 LTS supported. Guide: https://agent.senhub.io/docs/latest/zabbix/
+- Nagios and tools that run Nagios plugins: the agent answers like a plugin (one status line with performance data) over HTTP, with a set of ready checks and thresholds. Guide: https://agent.senhub.io/docs/latest/nagios/
+- Prometheus and VictoriaMetrics: a /metrics endpoint in Prometheus text format, with OpenTelemetry metric names, alert rules and dashboards. Guide: https://agent.senhub.io/docs/latest/prometheus/
+- OpenTelemetry backends: native OTLP push over gRPC or HTTP of metrics, logs, traces and entities to a collector or any OTLP receiver, with the same names as the Prometheus endpoint. Guide: https://agent.senhub.io/docs/latest/otlp/
+- Several platforms at once: the same agent serves all of the above at the same time, so a site can run PRTG or Zabbix today and add an OpenTelemetry backend without a second agent.
+
 ## Docs
 - [Overview](https://agent.senhub.io/docs/latest/): Docs root, what the agent does and how it is organized
 - [Installation](https://agent.senhub.io/docs/latest/installation/): Installing the agent on Linux, Windows and containers
@@ -44,4 +53,5 @@
 - [Releases](https://github.com/senhub-io/senhub-agent/releases): GitHub release pages
 
 ## Optional
+- [Full text of this site](https://agent.senhub.io/llms-full.txt): This file followed by the text of the home page, the release summaries and the articles
 - [Full sitemap of the docs](https://agent.senhub.io/docs/latest/sitemap.xml): Machine readable list of all doc pages
