@@ -4508,6 +4508,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../whats-new/0.7.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../whats-new/0.7.3/" class="md-nav__link">
         
   
@@ -5481,6 +5509,11 @@
 <td><code>false</code></td>
 <td>Receives the licence and the revocation list from the fleet server. While it is <code>true</code>, <code>license activate</code> and <code>license remove</code> refuse: the server is the only writer of the licence. See <a href="#licence-delivered-by-the-server">Licence delivered by the server</a>.</td>
 </tr>
+<tr>
+<td><code>opamp.remote_actions</code></td>
+<td>every action except <code>detach</code></td>
+<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning. <code>probe_test</code>, <code>debug_window</code> and <code>detach</code> have no effect in this version.</td>
+</tr>
 </tbody>
 </table>
 <p>Minimal example:</p>
@@ -5729,9 +5762,10 @@
 <p>When only these times change, the agent sends its health at most every five minutes, so a fleet of agents adds one message per agent every five minutes, not one per collection.</p>
 <p>A target that is down does not make the probe unhealthy: the agent still runs it and reports the outage as data (<code>up = 0</code>, <code>senhub.probe.check.result</code>). <code>target_down</code> comes from probes that publish <code>senhub.probe.check.result</code>: active checks, databases, brokers and application probes. An output is <code>running</code>, <code>degraded</code> while its exports fail, or <code>failed</code> when it could not start.</p>
 <h2 id="restart-requested-by-the-server">Restart requested by the server<a class="headerlink" href="#restart-requested-by-the-server" title="Permanent link">&para;</a></h2>
-<p>The agent announces <code>AcceptsRestartCommand</code>. When a server sends the restart command, the agent stops as a service stop would and exits, and the service manager starts it again: systemd through the unit's <code>Restart=always</code> on Linux, the service recovery action on Windows, which the agent sets at every start. The server sees the success when the agent reconnects with a new start time.</p>
+<p>The agent announces <code>AcceptsRestartCommand</code> when <code>opamp.remote_actions</code> permits <code>restart</code>, which it does by default. Without <code>restart</code> in the list, the capability is not announced, and a restart command that arrives anyway is refused with the reason <code>not permitted by opamp.remote_actions</code>. When a server sends the restart command, the agent stops as a service stop would and exits, and the service manager starts it again: systemd through the unit's <code>Restart=always</code> on Linux, the service recovery action on Windows, which the agent sets at every start. The server sees the success when the agent reconnects with a new start time.</p>
 <p>The agent refuses the command, and keeps running, when:</p>
 <ul>
+<li><code>restart</code> is not in <code>opamp.remote_actions</code>;</li>
 <li>it started less than five minutes ago: the command carries no signature, so this bounds how often a server can restart it;</li>
 <li>nothing would start it again: it runs in a terminal, in a container without systemd, or as a Windows service without a restart recovery action;</li>
 <li>the command came on a connection that has since ended (it is then ignored, not refused).</li>
@@ -5746,6 +5780,7 @@
 <li>Requests closer than ten seconds apart are refused (<code>rate_limited</code>); a repeated <code>request_id</code> returns the report already built.</li>
 <li>On Windows, <code>log_tail</code> reads the agent's log file only, not the event log.</li>
 </ul>
+<p>The agent announces the capability when <code>opamp.remote_actions</code> permits <code>diagnostics</code>, which it does by default. Without <code>diagnostics</code> in the list, the capability is not announced, and a request that arrives anyway is answered with an error report, code <code>not_permitted</code>, without any section.</p>
 <h2 id="state-and-persistence">State and persistence<a class="headerlink" href="#state-and-persistence" title="Permanent link">&para;</a></h2>
 <p>The applied overlay and its replay floor are stored in the agent's state directory: <code>/var/lib/senhub-agent</code> on Linux, <code>%ProgramData%\SenHub</code> on Windows, or <code>$SENHUB_STATE_DIR</code>. An agent run outside its service as a non-root user must set <code>SENHUB_STATE_DIR</code> to a writable directory, or the overlay is not persisted.</p>
 <p>The key pair, with the previous key while a rotation waits for the server, is kept in the agent's secret store, never in the state directory. The state directory holds only <code>opamp-key.json</code>, which carries public information (key id and fingerprint) and is what <code>senhub-agent opamp key</code> reads, and the rotation request written by <code>opamp rotate-keys</code>. An agent that loses its secret store generates a new key pair, which an administrator must approve again on the server.</p>
