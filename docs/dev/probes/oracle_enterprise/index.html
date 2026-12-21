@@ -2548,10 +2548,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ash-vactive_session_history" class="md-nav__link">
+  <a href="#ash-vactive_session_history-only-with-diagnostics_pack-true" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ASH (v$active_session_history)
+        ASH (v$active_session_history, only with diagnostics_pack: true)
       
     </span>
   </a>
@@ -5298,10 +5298,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#ash-vactive_session_history" class="md-nav__link">
+  <a href="#ash-vactive_session_history-only-with-diagnostics_pack-true" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ASH (v$active_session_history)
+        ASH (v$active_session_history, only with diagnostics_pack: true)
       
     </span>
   </a>
@@ -5399,15 +5399,18 @@
 <p><strong>License: Pro</strong>: requires a Pro or Enterprise license.</p>
 </div>
 <h1 id="oracle-database-enterprise">Oracle Database (Enterprise)<a class="headerlink" href="#oracle-database-enterprise" title="Permanent link">&para;</a></h1>
-<p>The Oracle Enterprise probe monitors Oracle Database instances that run <strong>Enterprise Edition with the Diagnostics Pack</strong>, collecting performance and availability metrics from the in-memory diagnostic views: <code>v$sysmetric</code> (AWR-equivalent 1-minute rates), <code>v$active_session_history</code> (ASH), the <code>gv$</code> cluster views for <strong>Real Application Clusters (RAC)</strong>, and <code>v$dataguard_stats</code> for <strong>Data Guard</strong> standby lag.</p>
+<p>The Oracle Enterprise probe monitors Oracle Database Enterprise Edition instances, collecting performance and availability metrics from the in-memory diagnostic views: <code>v$sysmetric</code> (1-minute load-profile rates), <code>v$active_session_history</code> (ASH, only when enabled, see below), the <code>gv$</code> cluster views for <strong>Real Application Clusters (RAC)</strong>, and <code>v$dataguard_stats</code> for <strong>Data Guard</strong> standby lag.</p>
 <p>One probe instance monitors one Oracle service (SID / PDB); add more instances for additional databases. The monitored instance is also emitted as a <code>db</code> entity so it appears in the topology view, anchored from the moment the probe starts even while the database is unreachable.</p>
 <div class="admonition note">
 <p class="admonition-title">Diagnostics Pack licensing</p>
-<p><code>v$sysmetric</code> and <code>v$active_session_history</code> are part of the Oracle
-<strong>Diagnostics Pack</strong>, a separately licensed option of Enterprise Edition.
-For a Standard Edition or unlicensed instance, use the Free
-<a href="../oracle/">Oracle Database</a> probe instead, which reads only the always-free
-dynamic performance views.</p>
+<p><code>v$active_session_history</code> (ASH) is part of the Oracle <strong>Diagnostics Pack</strong>,
+a separately licensed option of Enterprise Edition. The probe queries it only
+when <code>diagnostics_pack: true</code> <strong>and</strong> the instance's
+<code>CONTROL_MANAGEMENT_PACK_ACCESS</code> is <code>DIAGNOSTIC</code> or <code>DIAGNOSTIC+TUNING</code> (read
+from <code>v$parameter</code> at the first collection, then hourly). Set it only on a
+database licensed for the pack. The <code>awr.*</code> metrics come from <code>v$sysmetric</code>,
+not from AWR, and need no pack. For a Standard Edition instance, the Free
+<a href="../oracle/">Oracle Database</a> probe also works.</p>
 </div>
 <p><strong>Collected data:</strong></p>
 <ul>
@@ -5443,7 +5446,7 @@ dynamic performance views.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:faaa188e0b6610f60d5e7f18c559b2930e326f05002a1cb3b55ce707546f16dd -->
+<!-- sha256:a0dad493096332fc8213ad0e087267f53875912e7e20dc3e5821aa35970b89d6 -->
 
 <table>
 <thead>
@@ -5478,6 +5481,12 @@ dynamic performance views.</p>
 <td>No</td>
 <td><code>true</code></td>
 <td>Query the gv$ cluster views for RAC metrics; false on a single-instance database</td>
+</tr>
+<tr>
+<td><code>diagnostics_pack</code></td>
+<td>No</td>
+<td><code>false</code></td>
+<td>Query v$active_session_history (ASH), a view of the Oracle Diagnostics Pack. Enable only when this database is licensed for the Diagnostics Pack; ASH is also skipped while the instance's CONTROL_MANAGEMENT_PACK_ACCESS parameter is not DIAGNOSTIC or DIAGNOSTIC+TUNING</td>
 </tr>
 </tbody>
 </table>
@@ -5554,7 +5563,7 @@ dynamic performance views.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="ash-vactive_session_history">ASH (v$active_session_history)<a class="headerlink" href="#ash-vactive_session_history" title="Permanent link">&para;</a></h3>
+<h3 id="ash-vactive_session_history-only-with-diagnostics_pack-true">ASH (v$active_session_history, only with <code>diagnostics_pack: true</code>)<a class="headerlink" href="#ash-vactive_session_history-only-with-diagnostics_pack-true" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -5636,8 +5645,8 @@ independent — a failure in one does not prevent the others from emitting.</p>
 </div>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Oracle Database Enterprise Edition</strong> with the <strong>Diagnostics Pack</strong> option licensed (required for <code>v$sysmetric</code> and <code>v$active_session_history</code>).</li>
-<li>A <strong>database user</strong> with <code>CREATE SESSION</code> and <code>SELECT</code> on the diagnostic views: <code>v$sysmetric</code>, <code>v$active_session_history</code>, <code>v$version</code>, <code>v$instance</code>, <code>v$database</code>, <code>v$dataguard_stats</code>, and — for RAC — <code>gv$instance</code> and <code>gv$sysstat</code>. Granting <code>SELECT_CATALOG_ROLE</code> (or <code>SELECT ANY DICTIONARY</code>) covers all of them; no administrative rights are required.</li>
+<li><strong>Oracle Database Enterprise Edition.</strong> The <strong>Diagnostics Pack</strong> is needed only if you enable ASH with <code>diagnostics_pack: true</code>.</li>
+<li>A <strong>database user</strong> with <code>CREATE SESSION</code> and <code>SELECT</code> on the diagnostic views: <code>v$sysmetric</code>, <code>v$parameter</code>, <code>v$version</code>, <code>v$active_session_history</code> (only with <code>diagnostics_pack: true</code>), <code>v$instance</code>, <code>v$database</code>, <code>v$dataguard_stats</code>, and — for RAC — <code>gv$instance</code> and <code>gv$sysstat</code>. Granting <code>SELECT_CATALOG_ROLE</code> (or <code>SELECT ANY DICTIONARY</code>) covers all of them; no administrative rights are required.</li>
 <li>Network path from the agent host to the database listener (default TCP port 1521).</li>
 </ul>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>

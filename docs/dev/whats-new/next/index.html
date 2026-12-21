@@ -4327,6 +4327,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#before-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5080,6 +5091,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#before-you-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you upgrade
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5113,6 +5135,10 @@
 <h2 id="otlp-output">OTLP output<a class="headerlink" href="#otlp-output" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>A queued request the collector is slow to acknowledge no longer holds back the queue behind it.</strong> A replayed request first gets 10 seconds, then twice as long at each timeout, up to the export <code>timeout</code> (60 seconds by default). After two timeouts at that longest wait, the agent sends the next request first; if the collector acknowledges it, the slow request is tried once more, and dropped if it times out again. The drop is counted in <code>senhub.agent.otlp.dropped</code> with <code>reason="replay_timeout"</code> and logged once with the request's age and size. When the collector does not acknowledge the next request either, nothing is dropped and the queue keeps its order.</li>
+</ul>
+<h2 id="before-you-upgrade">Before you upgrade<a class="headerlink" href="#before-you-upgrade" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Oracle Enterprise no longer collects Active Session History (ASH) by default.</strong> <code>v$active_session_history</code> belongs to the separately licensed Oracle Diagnostics Pack; ASH collection is now off unless you set <code>diagnostics_pack: true</code>, and even then it runs only when the database's <code>CONTROL_MANAGEMENT_PACK_ACCESS</code> enables the pack. Load-profile (<code>awr.*</code>, from <code>v$sysmetric</code>), RAC and Data Guard metrics are unchanged and need no pack.</li>
 </ul>
 
 
