@@ -1070,6 +1070,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#catalogue-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalogue v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#auto-update-pause-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5279,6 +5290,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#catalogue-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalogue v2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#auto-update-pause-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5540,11 +5562,38 @@
 <p>The local file wins. A probe disabled locally stays disabled. Every change is verified before use: an ed25519 signature by a pinned key, the tenant, the agent, and a strictly increasing revision. A verified change is applied by a reload. It is confirmed when the probes start; otherwise it is reverted to the previous overlay. An empty overlay brings the agent back to its local configuration. The local files on disk are never modified.</p>
 <h2 id="managed-probes-v2">Managed probes (v2)<a class="headerlink" href="#managed-probes-v2" title="Permanent link">&para;</a></h2>
 <p>The agent publishes its catalogue of probe types and parameters. The server can only create types in that catalogue. <code>exec</code> is never in the catalogue unless the operator lists it in <code>opamp.overlay.managed_probe_types</code>. When that list is set, only its types can be managed. Managed outputs are not supported in this version.</p>
+<h2 id="catalogue-v2">Catalogue v2<a class="headerlink" href="#catalogue-v2" title="Permanent link">&para;</a></h2>
+<p>The agent announces <code>io.senhub.catalog/v2</code> beside <code>io.senhub.catalog/v1</code> and sends both catalogue messages. v1 keeps its shape for fleet servers that do not read v2: each parameter with its type, and whether it is required or secret.</p>
+<p>v2 carries the description the local console renders its forms from, so a fleet server can draw the same forms:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"schema_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"agent_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.5"</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">"probes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">"icmp_check"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">"licensed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"display_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ICMP Check"</span><span class="p">,</span><span class="w"> </span><span class="nt">"category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"network"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"multi_instance"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"default_interval"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="nt">"testable"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"targets"</span><span class="p">,</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string_list"</span><span class="p">,</span><span class="w"> </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Targets"</span><span class="p">,</span><span class="w"> </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"targets"</span><span class="p">,</span><span class="w"> </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"timeout"</span><span class="p">,</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Timeout"</span><span class="p">,</span><span class="w"> </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s"</span><span class="p">,</span><span class="w"> </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="s2">"collection"</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="p">]</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"otlp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"display_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OTLP"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"push"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">  </span><span class="nt">"group_labels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"connection"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Connection"</span><span class="p">,</span><span class="w"> </span><span class="nt">"targets"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Targets"</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>probes</code> lists the probe types the overlay may manage, with the same rule as v1: <code>exec</code> only when <code>opamp.overlay.managed_probe_types</code> names it. <code>licensed</code> is the licence verdict for this agent, and <code>platforms</code> lists the systems a type runs on when it does not run everywhere.</li>
+<li><code>outputs</code> lists every output type the agent can run. Managed outputs are still not supported in this version.</li>
+<li><code>params</code> is an ordered list. Each entry keeps its own kind (<code>duration</code>, <code>block</code>, <code>map</code>, <code>block_list</code> are not merged), and carries, when it has them: <code>default</code>, <code>description</code>, <code>enum</code>, <code>group</code>, <code>example</code>, nested <code>fields</code>, <code>essential_when</code>, <code>label</code>, <code>min</code> and <code>max</code>, <code>pattern</code> (a full-match regular expression), <code>unit</code>, <code>show_when</code> (the field is shown, sent and required only while its conditions hold), <code>order</code>, and <code>destination</code>. <code>destination</code> marks a field that says where the agent connects: when it changes, a stored credential must be entered again, as the agent refuses to send a kept secret to a new target.</li>
+<li><code>schema_version</code> changes only when a reader would misread the new shape.</li>
+</ul>
+<p>The agent checks the declared <code>min</code>, <code>max</code> and <code>pattern</code> itself when it validates a configuration. With every probe and output type of the agent, the v2 document is about 150 KB. A v2 document over 1 MiB, or one that cannot be built, is not sent; v1 still is. The console's <code>/catalog/probes</code> and <code>/catalog/outputs</code> answers carry the same <code>schema_version</code> and <code>group_labels</code>.</p>
 <h2 id="auto-update-pause-v2">Auto-update pause (v2)<a class="headerlink" href="#auto-update-pause-v2" title="Permanent link">&para;</a></h2>
 <p><code>auto_update: paused</code> from the server suspends the agent's hourly update check. Withdrawing the overlay, disabling OpAMP, or stopping the service resumes it. The pause is kept across a restart while the stored overlay verifies, and it holds from the first update check after that restart: the agent makes no check until the pause is restored. <code>senhub-agent status</code> shows it (<code>Paused by an extension</code>, and <code>agent.update.paused</code> in <code>--json</code>), and the self-metric <code>senhub.agent.update.paused</code> is 1 while it lasts.</p>
 <h2 id="updates-driven-by-the-server-v2">Updates driven by the server (v2)<a class="headerlink" href="#updates-driven-by-the-server-v2" title="Permanent link">&para;</a></h2>
 <p>A fleet server can turn the automatic update on or off for an agent and give it the version to run. The agent announces <code>io.senhub.update-control/v2</code> besides <code>io.senhub.update-control/v1</code>; a server sends the <code>update</code> block only to an agent that announces v2.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"update"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"auto"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"target_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"allow_downgrade"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"retry"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">"update"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"auto"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"target_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"allow_downgrade"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"retry"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
@@ -5679,26 +5728,26 @@
 <li>when the server asks for it in a revision.</li>
 </ul>
 <p>You can also ask for a rotation on the host, for example after a suspected leak:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>senhub-agent<span class="w"> </span>opamp<span class="w"> </span>rotate-keys
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>senhub-agent<span class="w"> </span>opamp<span class="w"> </span>rotate-keys
 </code></pre></div>
 <p>The command writes a request in the state directory. The running agent takes it within the hour and publishes the new public keys. It prints <code>Key rotation requested; the agent rotates within the hour and publishes the new keys to Fleet.</code></p>
 <p>Only one rotation runs at a time. While a rotation waits for the server, a new request (from the period, the server or the command) is logged and ignored. A server request applies once per revision: replaying the same revision after a restart does not rotate again.</p>
 <p>There is no service gap. After a rotation, the agent keeps the previous private key next to the new one and opens sealed values made for either. It deletes the previous key only when the server acknowledges the new one, by sending a revision that names the new key as the one the values are sealed for. A restart before that keeps both keys.</p>
 <p>An agent that is reinstalled and has lost its keys generates a new pair that the server cannot link to the old one. The server does not trust it: it keeps sealing nothing for the new key, raises an alert, and waits for an administrator to approve the new key. Compare the fingerprint below with the one the server shows before approving.</p>
 <h2 id="showing-the-agent-key">Showing the agent key<a class="headerlink" href="#showing-the-agent-key" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>senhub-agent<span class="w"> </span>opamp<span class="w"> </span>key
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>senhub-agent<span class="w"> </span>opamp<span class="w"> </span>key
 </code></pre></div>
 <p>Normal case:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>key_id:      &lt;key id&gt;
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>fingerprint: &lt;64 hex characters&gt;
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>pending:     no
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>key_id:      &lt;key id&gt;
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>fingerprint: &lt;64 hex characters&gt;
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>pending:     no
 </code></pre></div>
 <p>After a rotation the server has not acknowledged yet:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>key_id:      &lt;new key id&gt;
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>fingerprint: &lt;new fingerprint&gt;
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>pending:     yes, rotation waiting for Fleet
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>previous_key_id:      &lt;old key id&gt;
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>previous_fingerprint: &lt;old fingerprint&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>key_id:      &lt;new key id&gt;
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>fingerprint: &lt;new fingerprint&gt;
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>pending:     yes, rotation waiting for Fleet
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>previous_key_id:      &lt;old key id&gt;
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>previous_fingerprint: &lt;old fingerprint&gt;
 </code></pre></div>
 <p>Before the agent has created a key, the command prints <code>no OpAMP key yet</code> and exits with code 1. It also exits with 1 when the state directory is unknown or the key file is unreadable.</p>
 <p>The fingerprint is the lowercase hex SHA-256 of the X25519 public key followed by the Ed25519 public key: 64 characters. To re-approve a key that changed without proof, compare this value with the key the server shows as waiting for approval, and approve only if they are identical.</p>
