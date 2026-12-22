@@ -5331,7 +5331,7 @@ network behaves identically.</p>
 estate from the license control: not the number of agents, nor their
 identity, nor the probes you enable, nor the machines you monitor.</p>
 <p><strong>Expiry degrades, it does not stop.</strong> The licensed probes keep working
-for at least seven days after a token expires, then stop collecting. The agent keeps running, the free
+for at least seven days after a token expires, then stop collecting. The agent keeps running, the Core
 probes keep collecting, and the configured outputs keep sending.</p>
 <h2 id="third-party-components">Third-party components<a class="headerlink" href="#third-party-components" title="Permanent link">&para;</a></h2>
 <p>The binary links components published by third parties under their own
@@ -5344,6 +5344,7 @@ of the agreement.</p>
 shows a lock on a type that needs one and names the reason; a type that
 does not run on your operating system says so instead, so a lock always
 means a license and never a platform.</p>
+<p>In licence files and configuration the tier values remain <code>free</code>, <code>pro</code> and <code>enterprise</code>; <code>free</code> is the Core offer, <code>pro</code> and <code>enterprise</code> are the Enterprise offer.</p>
 <p>From the command line:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>senhub-agent<span class="w"> </span>license<span class="w"> </span>show
 </code></pre></div>

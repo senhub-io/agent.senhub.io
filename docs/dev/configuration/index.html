@@ -1230,10 +1230,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#free-tier" class="md-nav__link">
+  <a href="#core-offer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Free Tier
+        Core offer
       
     </span>
   </a>
@@ -6167,10 +6167,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#free-tier" class="md-nav__link">
+  <a href="#core-offer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Free Tier
+        Core offer
       
     </span>
   </a>
@@ -6894,7 +6894,7 @@ with it — which have to be retyped to turn the probe back on. <code>agent conf
 check</code> lists disabled probes explicitly, so "why is this collecting nothing"
 has an answer that does not require reading the file.</p>
 <h3 id="available-probe-types">Available Probe Types<a class="headerlink" href="#available-probe-types" title="Permanent link">&para;</a></h3>
-<p>The complete list of probe types lives in the <a href="../probes/">probe catalog</a>. Each catalog page documents the probe's <code>type</code> value, its parameters and metrics, and carries a Free/Pro tier badge.</p>
+<p>The complete list of probe types lives in the <a href="../probes/">probe catalog</a>. Each catalog page documents the probe's <code>type</code> value, its parameters and metrics, and carries a Core/Enterprise tier badge.</p>
 <h3 id="common-probe-parameters">Common Probe Parameters<a class="headerlink" href="#common-probe-parameters" title="Permanent link">&para;</a></h3>
 <p>All probes support the following parameters in the <code>params</code> section:</p>
 <table>
@@ -7288,7 +7288,7 @@ storage but <code>http</code>.</p>
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 </code></pre></div>
 <h3 id="system-monitoring-configuration">System Monitoring Configuration<a class="headerlink" href="#system-monitoring-configuration" title="Permanent link">&para;</a></h3>
-<p>A complete system monitoring setup with all free-tier probes:</p>
+<p>A complete system monitoring setup with all Core probes:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">config_version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nt">agent</span><span class="p">:</span>
@@ -7440,13 +7440,13 @@ storage but <code>http</code>.</p>
 <li>Adding or removing custom tags</li>
 </ul>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
-<h3 id="free-tier">Free Tier<a class="headerlink" href="#free-tier" title="Permanent link">&para;</a></h3>
-<p>Without a license the agent runs every Free-tier probe: the whole universal collection tier — OS/host, logs, network checks, and the application, database and broker probes (MySQL, PostgreSQL, Redis, Kafka, Docker, and more). Each page of the <a href="../probes/">probe catalog</a> shows a Free/Pro tier badge. Only the Pro probes (deep vendor integrations) need a license.</p>
+<h3 id="core-offer">Core offer<a class="headerlink" href="#core-offer" title="Permanent link">&para;</a></h3>
+<p>Without a license the agent runs every Core probe: the whole universal collection — OS/host, logs, network checks, and the application, database and broker probes (MySQL, PostgreSQL, Redis, Kafka, Docker, and more). Each page of the <a href="../probes/">probe catalog</a> shows a Core/Enterprise tier badge. Only the Enterprise probes (deep vendor integrations) need a license.</p>
 <h3 id="obtaining-a-license">Obtaining a License<a class="headerlink" href="#obtaining-a-license" title="Permanent link">&para;</a></h3>
 <p>Contact SenHub support (support@senhub.io) to request a license token. Specify the probe types you need:</p>
 <ul>
-<li><strong>Pro license</strong>: adds the deep vendor, HA, cloud and active-check integrations — <code>citrix</code>, <code>netscaler</code>, <code>veeam</code>, <code>redfish</code>, <code>ibmi</code>, <code>powerstore</code>, <code>mssql_ha</code>, <code>oracle_enterprise</code>, <code>oracle_adr</code>, <code>hyperv_ha</code>, <code>vsphere_ha</code>, <code>ad_hybrid</code>, <code>exchange_online</code>, <code>azure_container_apps</code>, <code>azure_container_app_jobs</code>, <code>azure_monitor</code>, <code>azure_log_query</code>, <code>entra_id</code>, <code>ping_gateway</code>, <code>ping_webapp</code>, <code>load_webapp</code></li>
-<li><strong>Enterprise license</strong>: all current and future probe types</li>
+<li><strong>Enterprise license, tier <code>pro</code></strong>: adds the deep vendor, HA, cloud and active-check integrations — <code>citrix</code>, <code>netscaler</code>, <code>veeam</code>, <code>redfish</code>, <code>ibmi</code>, <code>powerstore</code>, <code>mssql_ha</code>, <code>oracle_enterprise</code>, <code>oracle_adr</code>, <code>hyperv_ha</code>, <code>vsphere_ha</code>, <code>ad_hybrid</code>, <code>exchange_online</code>, <code>azure_container_apps</code>, <code>azure_container_app_jobs</code>, <code>azure_monitor</code>, <code>azure_log_query</code>, <code>entra_id</code>, <code>ping_gateway</code>, <code>ping_webapp</code>, <code>load_webapp</code></li>
+<li><strong>Enterprise license, tier <code>enterprise</code></strong>: all current and future probe types</li>
 </ul>
 <h3 id="where-the-license-is-stored">Where the license is stored<a class="headerlink" href="#where-the-license-is-stored" title="Permanent link">&para;</a></h3>
 <p>The license is kept in a dedicated file, <code>license.jwt</code>, next to <code>agent.yaml</code>:</p>
@@ -7510,9 +7510,9 @@ graph each overwrites the other's entities, so one host appears detached.</p>
 <a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="nt">"free_tier_probes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"cpu"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory"</span><span class="p">,</span><span class="w"> </span><span class="s2">"logicaldisk"</span><span class="p">,</span><span class="w"> </span><span class="s2">"network"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mysql"</span><span class="p">,</span><span class="w"> </span><span class="s2">"postgresql"</span><span class="p">,</span><span class="w"> </span><span class="s2">"redis"</span><span class="p">,</span><span class="w"> </span><span class="s2">"docker"</span><span class="p">,</span><span class="w"> </span><span class="s2">"syslog"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">]</span>
 <a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="p">}</span>
 </code></pre></div></p>
-<p><code>authorized_probes</code> lists the Pro probes this license unlocks (Free probes are
+<p><code>authorized_probes</code> lists the Enterprise probes this license unlocks (Core probes are
 always available and are not repeated here). <code>free_tier_probes</code> is the full
-Free tier — the whole universal collection tier, abbreviated above; see the
+Core offer — the whole universal collection, abbreviated above; see the
 <a href="../probes/">probe catalog</a> for the tier badge on every probe.</p>
 <h3 id="license-tiers">License Tiers<a class="headerlink" href="#license-tiers" title="Permanent link">&para;</a></h3>
 <table>
@@ -7524,21 +7524,21 @@ Free tier — the whole universal collection tier, abbreviated above; see the
 </thead>
 <tbody>
 <tr>
-<td><strong>Free</strong></td>
-<td>The universal collection tier — OS/host, logs, network checks, application, database and broker probes. See the <a href="../probes/">probe catalog</a> for the tier badge on each probe.</td>
+<td><strong>Core</strong> (<code>free</code>)</td>
+<td>The universal collection — OS/host, logs, network checks, application, database and broker probes. See the <a href="../probes/">probe catalog</a> for the tier badge on each probe.</td>
 </tr>
 <tr>
-<td><strong>Pro</strong></td>
-<td>All free + citrix, netscaler, veeam, redfish, ibmi, powerstore, mssql_ha, oracle_enterprise, oracle_adr, hyperv_ha, vsphere_ha, ad_hybrid, exchange_online, azure_container_apps, azure_container_app_jobs, azure_monitor, azure_log_query, entra_id, ping_gateway, ping_webapp, load_webapp</td>
+<td><strong>Enterprise</strong> (<code>pro</code>)</td>
+<td>All Core probes + citrix, netscaler, veeam, redfish, ibmi, powerstore, mssql_ha, oracle_enterprise, oracle_adr, hyperv_ha, vsphere_ha, ad_hybrid, exchange_online, azure_container_apps, azure_container_app_jobs, azure_monitor, azure_log_query, entra_id, ping_gateway, ping_webapp, load_webapp</td>
 </tr>
 <tr>
-<td><strong>Enterprise</strong></td>
+<td><strong>Enterprise</strong> (<code>enterprise</code>)</td>
 <td>All probes (including future additions)</td>
 </tr>
 </tbody>
 </table>
 <h3 id="grace-period">Grace Period<a class="headerlink" href="#grace-period" title="Permanent link">&para;</a></h3>
-<p>When a license expires, there is a 7-day grace period during which premium probes continue to work. After the grace period, the agent reverts to free-tier probes only.</p>
+<p>When a license expires, there is a 7-day grace period during which premium probes continue to work. After the grace period, the agent reverts to Core probes only.</p>
 <h3 id="other-license-commands">Other License Commands<a class="headerlink" href="#other-license-commands" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>license<span class="w"> </span>show<span class="w">            </span><span class="c1"># Show current license details</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>license<span class="w"> </span>key<span class="w">             </span><span class="c1"># Print the agent key a licence is bound to</span>

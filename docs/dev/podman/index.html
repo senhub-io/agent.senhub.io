@@ -5529,7 +5529,7 @@ refuses to start without it; to run without exporting to SenHub, delete
 the <code>Secret=senhub-otlp-token</code> line instead):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>podman<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>senhub-otlp-token<span class="w"> </span>-
 </code></pre></div>
-<p>No licence is needed: the free tier collects everything but the Pro
+<p>No licence is needed: the Core offer collects everything but the Enterprise
 probes. Add one later, as shown under <a href="#secrets">Secrets</a>.</p>
 <p>Host scope is a <strong>rootful</strong> setup. Rootful, the files go in <code>/etc/containers/systemd/</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>senhub-agent.container<span class="w"> </span>senhub-agent.env<span class="w"> </span>/etc/containers/systemd/
@@ -5639,7 +5639,7 @@ command line:</p>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LICENSE</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>podman<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>senhub-license<span class="w"> </span>-
 </code></pre></div>
 <p>The token's lines are active in the unit; the licence, which only the
-Pro probes need, ships commented. Uncomment its two lines once the
+Enterprise probes need, ships commented. Uncomment its two lines once the
 secret exists:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="na">Secret</span><span class="o">=</span><span class="s">senhub-otlp-token,type=mount,target=/run/secrets/senhub-otlp-token,mode=0400,uid=10001</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">Environment</span><span class="o">=</span><span class="s">OTLP_BEARER_TOKEN_FILE=/run/secrets/senhub-otlp-token</span>

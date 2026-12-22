@@ -5425,7 +5425,7 @@ adds. The full list of properties is in
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="se"> </span> HTTP_PORT=8080 DESKTOP_SHORTCUT=0 <span class="se">^</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="se"> </span> /l* <span class="nv">%TEMP%</span>\senhub-agent-install.log
 </code></pre></div>
-<p>Every property is optional. With none, the agent installs in the free-tier
+<p>Every property is optional. With none, the agent installs in the Core
 default: local endpoints, no push. <code>ZABBIX_SERVER</code> and
 <code>ZABBIX_HOST_METADATA</code> configure the Zabbix output the same way
 <code>OTLP_ENDPOINT</code> configures OTLP.</p>
@@ -5469,7 +5469,7 @@ of the deployment tool and its history; see the warning under
   file server. Ship the file inside the package instead, see below.</li>
 </ul>
 <p>A licence is the same file for every agent of a customer. Without one the
-free tier runs, and the licence can be added later (a file placed next to
+Core offer runs, and the licence can be added later (a file placed next to
 <code>agent.yaml</code>, then a restart of the service).</p>
 <h2 id="secrets">Secrets<a class="headerlink" href="#secrets" title="Permanent link">&para;</a></h2>
 <p>The MSI takes no secret other than the licence. Credentials of probes (a

@@ -5668,7 +5668,7 @@
 <p><img src="../../assets/probe-logos/oracle_enterprise.svg" alt="" class="probe-page-logo probe-page-logo-si"></p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>License: Pro</strong>: requires a Pro or Enterprise license.</p>
+<p><strong>License: Enterprise</strong>: requires an Enterprise license.</p>
 </div>
 <h1 id="oracle-database-enterprise">Oracle Database (Enterprise)<a class="headerlink" href="#oracle-database-enterprise" title="Permanent link">&para;</a></h1>
 <p>The Oracle Enterprise probe monitors Oracle Database Enterprise Edition instances, collecting performance and availability metrics from the in-memory diagnostic views: <code>v$sysmetric</code> (1-minute load-profile rates), <code>v$session</code> (optional session sampling), <code>v$sqlstats</code> (Top SQL), <code>v$active_session_history</code> (ASH, only when enabled, see below), the <code>gv$</code> cluster views for <strong>Real Application Clusters (RAC)</strong>, and <code>v$dataguard_stats</code> for <strong>Data Guard</strong> standby lag. It also measures its own query activity and database-session cost so you can assess the cost of monitoring.</p>
@@ -5683,7 +5683,7 @@ from <code>v$parameter</code> at the first collection, then hourly). Set it only
 database licensed for the pack. Session sampling and Top SQL are separate
 features: they read <code>v$session</code> and <code>v$sqlstats</code>, not ASH or AWR, and need no
 Oracle pack. The <code>awr.*</code> metrics come from <code>v$sysmetric</code>, not from AWR, and
-also need no pack. For a Standard Edition instance, the Free
+also need no pack. For a Standard Edition instance, the Core
 <a href="../oracle/">Oracle Database</a> probe also works.</p>
 </div>
 <h2 id="oracle-licensing-which-view-needs-which-pack">Oracle licensing: which view needs which pack<a class="headerlink" href="#oracle-licensing-which-view-needs-which-pack" title="Permanent link">&para;</a></h2>

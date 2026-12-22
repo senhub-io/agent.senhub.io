@@ -5441,7 +5441,7 @@ is listed under
 <p><code>edition: oss</code> selects the open source image; <code>full</code> (the default) the
 image that holds the paid probes.</p>
 <h2 id="licence">Licence<a class="headerlink" href="#licence" title="Permanent link">&para;</a></h2>
-<p>The free tier needs none. For the paid probes (with <code>edition: full</code>), the
+<p>The Core offer needs none. For the paid probes (with <code>edition: full</code>), the
 token is a key of the same Secret, as an environment variable:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>kubectl<span class="w"> </span>-n<span class="w"> </span>senhub<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>senhub-agent-credentials<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">OTLP_BEARER_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OTLP_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>

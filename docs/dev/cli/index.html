@@ -6123,7 +6123,7 @@
 <tbody>
 <tr>
 <td><code>config check</code></td>
-<td>warnings only (no licence is not one: the free tier is reported as information)</td>
+<td>warnings only (no licence is not one: the Core offer is reported as information)</td>
 <td>an error (anything the agent itself refuses to load, such as no storage strategy, is an error), or a configuration that cannot be read</td>
 <td></td>
 </tr>
@@ -6413,7 +6413,7 @@
 <tr>
 <td>configuration</td>
 <td><code>config.check</code></td>
-<td>One line per error or warning of <code>config check</code>; the free tier is not a warning</td>
+<td>One line per error or warning of <code>config check</code>; the Core offer is not a warning</td>
 </tr>
 <tr>
 <td>configuration</td>
@@ -6610,7 +6610,7 @@
 </tr>
 <tr>
 <td><code>--license-dir DIR</code></td>
-<td>Look for a single <code>*.jwt</code> file in this directory and use it as <code>--license-file</code>. No file installs on the Free tier; more than one is refused</td>
+<td>Look for a single <code>*.jwt</code> file in this directory and use it as <code>--license-file</code>. No file installs on the Core offer; more than one is refused</td>
 </tr>
 <tr>
 <td><code>--tags k=v,k2=v2</code></td>
@@ -7020,7 +7020,7 @@ the licence locally.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>license<span class="w"> </span>remove
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>license<span class="w"> </span>remove<span class="w"> </span>--force
 </code></pre></div>
-<p>Reverts to the free tier: deletes <code>license.jwt</code> and clears any inline license. Refused when <code>opamp.license_from_server</code> is <code>true</code>. The command prompts for confirmation before writing; pass <code>--force</code> (<code>-f</code>) to skip the prompt for unattended runs. Without a terminal and without <code>--force</code>, the command removes nothing, prints <code>confirmation required: nothing was removed; rerun with --force</code> and exits <code>2</code>. A running agent returns to the free tier within a few seconds.</p>
+<p>Reverts to the Core offer: deletes <code>license.jwt</code> and clears any inline license. Refused when <code>opamp.license_from_server</code> is <code>true</code>. The command prompts for confirmation before writing; pass <code>--force</code> (<code>-f</code>) to skip the prompt for unattended runs. Without a terminal and without <code>--force</code>, the command removes nothing, prints <code>confirmation required: nothing was removed; rerun with --force</code> and exits <code>2</code>. A running agent returns to the Core offer within a few seconds.</p>
 <h3 id="import-a-revocation-list-offline">Import a revocation list (offline)<a class="headerlink" href="#import-a-revocation-list-offline" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>license<span class="w"> </span>revocations<span class="w"> </span>import<span class="w"> </span>-<span class="w"> </span>&lt;<span class="w"> </span>revocations.jwt
 </code></pre></div>
@@ -7029,7 +7029,7 @@ flow. The list is checked as the fleet server's would be: its signature, its typ
 and a version newer than the list already held. Importing the same list again
 succeeds and changes nothing; an older version is refused with exit code <code>2</code>. The
 list is written to <code>license.revocations.jwt</code> next to <code>agent.yaml</code>. When it lists the
-licence in force, the command says so: the agent then drops to the Free tier,
+licence in force, the command says so: the agent then drops to the Core offer,
 without grace, within a few seconds. Refused when
 <code>opamp.license_from_server</code> is <code>true</code>.</p>
 <h2 id="other">Other<a class="headerlink" href="#other" title="Permanent link">&para;</a></h2>

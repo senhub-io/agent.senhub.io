@@ -5434,11 +5434,11 @@ the digest:</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/senhub-io/senhub-agent-oss@sha256:&lt;digest&gt;</span>
 </code></pre></div>
-<p><code>senhub-agent-oss</code> is the open source image, which holds the free probes
+<p><code>senhub-agent-oss</code> is the open source image, which holds the Core probes
 only; <code>senhub-agent</code> is the full one. Switching from one to the other is an
 edit of the <code>image</code> line.</p>
 <h2 id="licence">Licence<a class="headerlink" href="#licence" title="Permanent link">&para;</a></h2>
-<p>The free tier needs none. For the paid probes, add the licence as a secret
+<p>The Core offer needs none. For the paid probes, add the licence as a secret
 file, the same way as the token:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">      </span><span class="nt">SENHUB_LICENSE_FILE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/run/secrets/senhub_license</span>

@@ -6097,8 +6097,8 @@ agent's own modules:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>sudo<span class="w"> </span>/usr/local/bin/senhub-agent<span class="w"> </span>debug-modules-list
 </code></pre></div>
 <p>Use that rather than a list written here: the probe entries are read from
-the registry, so they follow the build you are running, and a Pro binary
-shows the types a Free one does not.</p>
+the registry, so they follow the build you are running, and an Enterprise binary
+shows the types a Core one does not.</p>
 <p>A filter matches by prefix, so <code>probe</code> selects every probe and
 <code>probe.postgresql</code> selects one. The agent's own modules are <code>sensor</code>
 (probe lifecycle), <code>configuration</code>, <code>strategy</code> and <code>strategy.http</code>,
@@ -6257,7 +6257,7 @@ look at the line itself.</p>
 <p><strong>Symptom:</strong> A probe type is rejected with a license error, or premium probes are not available.</p>
 <p><strong>Possible causes and solutions:</strong></p>
 <ul>
-<li><strong>No license activated</strong>: Check with <code>sudo /usr/local/bin/senhub-agent license show</code>. Without a license the agent runs every Free-tier probe — the whole universal collection tier (OS/host, logs, network checks, application, database and broker probes); only the Pro probes need a license. Each page of the <a href="../probes/">probe catalog</a> shows the tier badge.</li>
+<li><strong>No license activated</strong>: Check with <code>sudo /usr/local/bin/senhub-agent license show</code>. Without a license the agent runs every Core probe — the whole universal collection (OS/host, logs, network checks, application, database and broker probes); only the Enterprise probes need a license. Each page of the <a href="../probes/">probe catalog</a> shows the tier badge.</li>
 <li><strong>License expired</strong>: Check the expiration date. There is a 7-day grace period after expiration. Contact support for renewal.</li>
 <li><strong>Probe not in license tier</strong>: Verify the probe type is included in your tier. See the License Tiers table in the <a href="../configuration/">Configuration section</a>.</li>
 </ul>

@@ -6419,9 +6419,9 @@ for the newest release of each channel; see
 <p>The MSI, the bundled <code>senhub-agent.exe</code> and the installer's PowerShell payload are code-signed with an HSM-backed <strong>Certum</strong> code-signing certificate. Windows shows the <code>SENSOR FACTORY SAS</code> publisher, and SmartScreen does not raise an unknown-publisher warning. You can confirm the signature with <code>Get-AuthenticodeSignature .\senhub-agent-&lt;version&gt;-amd64.msi | Format-List</code> — status <code>Valid</code> with the <code>SENSOR FACTORY SAS</code> publisher.</p>
 </div>
 <h4 id="interactive-install">Interactive install<a class="headerlink" href="#interactive-install" title="Permanent link">&para;</a></h4>
-<p>Double-click <code>senhub-agent-&lt;version&gt;-amd64.msi</code> and follow the guided wizard (Welcome → licence agreement → install directory → agent options → ready → progress → finish). With nothing provided, the agent installs in the Free-tier default (local scrape endpoints only, no push).</p>
+<p>Double-click <code>senhub-agent-&lt;version&gt;-amd64.msi</code> and follow the guided wizard (Welcome → licence agreement → install directory → agent options → ready → progress → finish). With nothing provided, the agent installs in the Core default (local scrape endpoints only, no push).</p>
 <h4 id="silent-unattended-install">Silent / unattended install<a class="headerlink" href="#silent-unattended-install" title="Permanent link">&para;</a></h4>
-<p>Public MSI properties drive an unattended install from the <code>msiexec</code> command line (or an MST for GPO). All are optional; with none set the agent installs in the Free-tier default (local endpoints only, no push).</p>
+<p>Public MSI properties drive an unattended install from the <code>msiexec</code> command line (or an MST for GPO). All are optional; with none set the agent installs in the Core default (local endpoints only, no push).</p>
 <table>
 <thead>
 <tr>
@@ -6484,7 +6484,7 @@ for the newest release of each channel; see
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="se"> </span> OTLP_ENDPOINT=collector.company.com:4317 <span class="se">^</span>
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="se"> </span> /l* <span class="nv">%TEMP%</span>\senhub-agent-install.log
 </code></pre></div>
-<p>Free tier, no provisioning:</p>
+<p>Core offer, no provisioning:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>msiexec /i senhub-agent-<span class="p">&lt;</span>version<span class="p">&gt;</span>-amd64.msi /qn
 </code></pre></div>
 <div class="admonition warning">
@@ -6617,7 +6617,7 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 <tr>
 <td>Open source</td>
 <td><code>senhub-agent-oss</code></td>
-<td>You use the free probes (OS and host, logs, network checks, applications, databases and brokers). Licensed under Apache-2.0.</td>
+<td>You use the Core probes (OS and host, logs, network checks, applications, databases and brokers). Licensed under Apache-2.0.</td>
 </tr>
 <tr>
 <td>Full</td>
