@@ -5661,7 +5661,7 @@
 <tr>
 <td><code>opamp.tenant</code></td>
 <td>empty</td>
-<td>Server-side tenant for this agent. Required for the overlay; an overlay naming another tenant is refused.</td>
+<td>Server-side tenant for this agent. Required for the overlay; an overlay naming another tenant is refused. The agent description reports only whether it is set, as <code>senhub.opamp.tenant_set</code> (<code>true</code> or <code>false</code>), never the tenant itself.</td>
 </tr>
 <tr>
 <td><code>opamp.tls.ca_file</code></td>
@@ -5892,7 +5892,7 @@
 <p>You can also ask for a rotation on the host, for example after a suspected leak:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>senhub-agent<span class="w"> </span>opamp<span class="w"> </span>rotate-keys
 </code></pre></div>
-<p>The command writes a request in the state directory. The running agent takes it within the hour and publishes the new public keys. It prints <code>Key rotation requested; the agent rotates within the hour and publishes the new keys to Fleet.</code></p>
+<p>The command writes a request in the state directory. The running agent takes it within the hour and publishes the new public keys. It prints <code>Key rotation requested; the agent rotates within the hour and publishes the new keys to the management server.</code></p>
 <p>Only one rotation runs at a time. While a rotation waits for the server, a new request (from the period, the server or the command) is logged and ignored. A server request applies once per revision: replaying the same revision after a restart does not rotate again.</p>
 <p>There is no service gap. After a rotation, the agent keeps the previous private key next to the new one and opens sealed values made for either. It deletes the previous key only when the server acknowledges the new one, by sending a revision that names the new key as the one the values are sealed for. A restart before that keeps both keys.</p>
 <p>An agent that is reinstalled and has lost its keys generates a new pair that the server cannot link to the old one. The server does not trust it: it keeps sealing nothing for the new key, raises an alert, and waits for an administrator to approve the new key. Compare the fingerprint below with the one the server shows before approving.</p>
@@ -5907,7 +5907,7 @@
 <p>After a rotation the server has not acknowledged yet:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>key_id:      &lt;new key id&gt;
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>fingerprint: &lt;new fingerprint&gt;
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>pending:     yes, rotation waiting for Fleet
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>pending:     yes, rotation waiting for the management server
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>previous_key_id:      &lt;old key id&gt;
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>previous_fingerprint: &lt;old fingerprint&gt;
 </code></pre></div>
