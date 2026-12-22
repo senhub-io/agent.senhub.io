@@ -2850,6 +2850,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sovereign-clouds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sovereign clouds
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5387,6 +5398,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sovereign-clouds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sovereign clouds
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5772,10 +5794,62 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
 </code></pre></div>
 <p><code>auth: managed_identity</code> uses the identity of the Azure VM the agent runs on; set <code>client_id</code> only for a user-assigned identity. The two methods need no secret, and mixing their settings is refused.</p>
+<h3 id="sovereign-clouds">Sovereign clouds<a class="headerlink" href="#sovereign-clouds" title="Permanent link">&para;</a></h3>
+<p>The <code>cloud</code> setting selects the Azure cloud where the tenant lives: <code>public</code> (the default), <code>usgovernment</code> (Azure Government) or <code>china</code> (Azure operated by 21Vianet). Matching ignores case, spaces, hyphens and underscores. Accepted spellings include <code>AzureCloud</code>, <code>AzureUSGovernment</code> and <code>AzureChinaCloud</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">cloud</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">usgovernment</span>
+</code></pre></div>
+<p>The setting sets the sign-in authority, service hosts and token scopes together, because a sovereign cloud refuses a token requested for the public cloud.</p>
+<table>
+<thead>
+<tr>
+<th>Cloud</th>
+<th>Sign-in</th>
+<th>Resource Manager</th>
+<th>Log Analytics</th>
+<th>Microsoft Graph</th>
+<th>Metrics batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td><code>login.microsoftonline.com</code></td>
+<td><code>management.azure.com</code></td>
+<td><code>api.loganalytics.io</code></td>
+<td><code>graph.microsoft.com</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.com</code></td>
+</tr>
+<tr>
+<td><code>usgovernment</code></td>
+<td><code>login.microsoftonline.us</code></td>
+<td><code>management.usgovcloudapi.net</code></td>
+<td><code>api.loganalytics.us</code></td>
+<td><code>graph.microsoft.us</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.us</code></td>
+</tr>
+<tr>
+<td><code>china</code></td>
+<td><code>login.chinacloudapi.cn</code></td>
+<td><code>management.chinacloudapi.cn</code></td>
+<td><code>api.loganalytics.azure.cn</code></td>
+<td><code>microsoftgraph.chinacloudapi.cn</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.cn</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each probe uses the hosts it needs:</p>
+<ul>
+<li><code>azure_monitor</code>: Resource Manager, Log Analytics and the metrics batch endpoint.</li>
+<li><code>azure_log_query</code>: Log Analytics.</li>
+<li><code>entra_id</code>: Microsoft Graph.</li>
+</ul>
+<p>An explicit <code>authority_host</code>, <code>management_host</code> or <code>log_analytics_host</code> still overrides the cloud's value, for example for a private endpoint. The token scopes remain those of the selected cloud.</p>
+<p>For <code>entra_id</code> on Azure Government, <code>graph.microsoft.us</code> is the GCC High endpoint. DoD tenants are not covered.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:9feab66183ccd652fba3e62cfcba62e5a03fbe5390af39494d781504d6c7c631 -->
+<!-- sha256:59b9a6cb95a8b6cd336799d517dbbd46eb5d3ca0a6bf35b3fc930893874f6f44 -->
 
 <table>
 <thead>
@@ -5828,6 +5902,12 @@
 <td>No</td>
 <td>-</td>
 <td>PEM file holding the private key, when certificate_file holds only the certificate</td>
+</tr>
+<tr>
+<td><code>cloud</code></td>
+<td>No</td>
+<td><code>public</code></td>
+<td>Azure cloud the tenant lives in: public, usgovernment (Azure Government) or china (Azure operated by 21Vianet). It sets the sign-in authority, the service hosts and the token scopes together; an explicit host setting still wins over it. One of <code>public</code>, <code>usgovernment</code>, <code>china</code></td>
 </tr>
 <tr>
 <td><code>modules</code></td>
@@ -6183,8 +6263,8 @@
 </ul>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/entra-prod"</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/entra-prod"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/entra-prod"</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/entra-prod"</span>
 </code></pre></div>
 <p>This probe publishes no entities: the metrics carry the tenant.</p>
 

@@ -2794,6 +2794,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#querying-one-resource-instead-of-a-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying one resource instead of a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-and-normalisation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2858,6 +2869,17 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sovereign-clouds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sovereign clouds
+      
+    </span>
+  </a>
   
 </li>
         
@@ -5315,6 +5337,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#querying-one-resource-instead-of-a-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Querying one resource instead of a workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#naming-and-normalisation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5379,6 +5412,17 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sovereign-clouds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sovereign clouds
+      
+    </span>
+  </a>
   
 </li>
         
@@ -5526,6 +5570,30 @@
 </table>
 <p>If a column is missing, the probe publishes nothing for that cycle and logs once which columns were expected and which were found. When the result has several tables, <code>PrimaryResult</code> is used, otherwise the first.</p>
 <p>Write the query so that it returns a bounded number of rows. At most <code>max_rows</code> rows (200 by default) are processed per cycle; the rest are ignored and counted in the log. The query time span is set by <code>timespan</code>, not by the query.</p>
+<h2 id="querying-one-resource-instead-of-a-workspace">Querying one resource instead of a workspace<a class="headerlink" href="#querying-one-resource-instead-of-a-workspace" title="Permanent link">&para;</a></h2>
+<p>Set <code>resource_id</code>, the ARM id of one resource (<code>/subscriptions/&lt;id&gt;/resourceGroups/&lt;group&gt;/providers/&lt;provider&gt;/&lt;type&gt;/&lt;name&gt;</code>), instead of <code>workspace_id</code>. Exactly one of the two must be set; both or neither is a configuration error.</p>
+<p>The probe then posts the query to <code>/v1&lt;resource id&gt;/query</code> on the Log Analytics API, a resource-centric query. Azure runs it over the logs that resource sent, in whatever workspaces hold them, and returns only those rows.</p>
+<p>The application needs <code>Log Analytics Reader</code> or <code>Reader</code> on the resource, not on the workspace. A 403 response names the resource and the role.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># probes.d/42-azure-resource-log-query.yaml - each file under probes.d/ is a YAML array of probes</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">app-front-http-5xx</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_log_query</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="s">"00000000-0000-0000-0000-000000000000"</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="s">"11111111-1111-1111-1111-111111111111"</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="nt">client_secret</span><span class="p">:</span><span class="w"> </span><span class="s">"${secret:logq.client_secret}"</span><span class="w">   </span><span class="c1"># OS secret store; inline plaintext is auto-sealed on install</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">resource_id</span><span class="p">:</span><span class="w"> </span><span class="s">"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-web/providers/Microsoft.Web/sites/app-front"</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">timespan</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PT1H</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">300</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="nt">query</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="no">AppServiceHTTPLogs</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">      </span><span class="no">| where ScStatus &gt;= 500 and ScStatus &lt; 600</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="no">| summarize value = count()</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">      </span><span class="no">| project channel = "HTTP 5xx responses",</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">                </span><span class="no">value = todouble(value),</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">                </span><span class="no">unit = "{count}"</span>
+</code></pre></div>
+<p>The query contract (<code>channel</code>, <code>value</code>, <code>unit</code> columns), <code>timespan</code>, <code>max_rows</code> and attribute columns are unchanged. Points carry <code>azure.resource.id</code> (the id in lower case) instead of <code>azure.log_analytics.workspace.id</code>.</p>
+<p>Note: Application Insights' own query API is not supported; a workspace-based Application Insights resource can be queried through its workspace or its resource id.</p>
 <h2 id="naming-and-normalisation">Naming and normalisation<a class="headerlink" href="#naming-and-normalisation" title="Permanent link">&para;</a></h2>
 <p>The metric name is <code>azure.log_query.&lt;channel&gt;</code>, where the channel is normalised: lower-cased, accents folded to ASCII (<code>é</code> becomes <code>e</code>), every character that is not a letter, a digit or a dot replaced by <code>_</code>, runs of <code>_</code> and of <code>.</code> collapsed, separators at the edges removed, and the result cut at 100 characters. A row whose channel is empty once normalised is skipped. The name is never bare: it always carries the <code>azure.log_query.</code> prefix.</p>
 <table>
@@ -5587,13 +5655,65 @@
 <h4 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h4>
 <p><code>auth</code> defaults to <code>client_secret</code> (the client secret described above).</p>
 <p><code>auth: certificate</code> signs in with the app registration's certificate. <code>certificate_file</code> is a PEM file holding the certificate and its unencrypted RSA private key, or set <code>certificate_key_file</code> for a separate key. Convert a .pfx with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
 </code></pre></div>
 <p><code>auth: managed_identity</code> uses the identity of the Azure VM the agent runs on; set <code>client_id</code> only for a user-assigned identity. The two methods need no secret, and mixing their settings is refused.</p>
+<h3 id="sovereign-clouds">Sovereign clouds<a class="headerlink" href="#sovereign-clouds" title="Permanent link">&para;</a></h3>
+<p>The <code>cloud</code> setting selects the Azure cloud where the tenant lives: <code>public</code> (the default), <code>usgovernment</code> (Azure Government) or <code>china</code> (Azure operated by 21Vianet). Matching ignores case, spaces, hyphens and underscores. Accepted spellings include <code>AzureCloud</code>, <code>AzureUSGovernment</code> and <code>AzureChinaCloud</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">cloud</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">usgovernment</span>
+</code></pre></div>
+<p>The setting sets the sign-in authority, service hosts and token scopes together, because a sovereign cloud refuses a token requested for the public cloud.</p>
+<table>
+<thead>
+<tr>
+<th>Cloud</th>
+<th>Sign-in</th>
+<th>Resource Manager</th>
+<th>Log Analytics</th>
+<th>Microsoft Graph</th>
+<th>Metrics batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td><code>login.microsoftonline.com</code></td>
+<td><code>management.azure.com</code></td>
+<td><code>api.loganalytics.io</code></td>
+<td><code>graph.microsoft.com</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.com</code></td>
+</tr>
+<tr>
+<td><code>usgovernment</code></td>
+<td><code>login.microsoftonline.us</code></td>
+<td><code>management.usgovcloudapi.net</code></td>
+<td><code>api.loganalytics.us</code></td>
+<td><code>graph.microsoft.us</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.us</code></td>
+</tr>
+<tr>
+<td><code>china</code></td>
+<td><code>login.chinacloudapi.cn</code></td>
+<td><code>management.chinacloudapi.cn</code></td>
+<td><code>api.loganalytics.azure.cn</code></td>
+<td><code>microsoftgraph.chinacloudapi.cn</code></td>
+<td><code>&lt;region&gt;.metrics.monitor.azure.cn</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each probe uses the hosts it needs:</p>
+<ul>
+<li><code>azure_monitor</code>: Resource Manager, Log Analytics and the metrics batch endpoint.</li>
+<li><code>azure_log_query</code>: Log Analytics.</li>
+<li><code>entra_id</code>: Microsoft Graph.</li>
+</ul>
+<p>An explicit <code>authority_host</code>, <code>management_host</code> or <code>log_analytics_host</code> still overrides the cloud's value, for example for a private endpoint. The token scopes remain those of the selected cloud.</p>
+<p>For <code>entra_id</code> on Azure Government, <code>graph.microsoft.us</code> is the GCC High endpoint. DoD tenants are not covered.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:97eadbc6ebce6fdefa29862f932ea71c4efabcc5b47205979dce35e5a1823261 -->
+<!-- sha256:721402ab9febecfe94e6311df207b22532018e550e1fb76cb9d83e77c898cb6f -->
 
 <table>
 <thead>
@@ -5651,7 +5771,19 @@
 <td><code>workspace_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Log Analytics workspace ID (GUID-like, 1 to 64 letters, digits or hyphens) to query</td>
+<td>Log Analytics workspace ID (GUID-like, 1 to 64 letters, digits or hyphens) to query; set this or resource_id</td>
+</tr>
+<tr>
+<td><code>resource_id</code></td>
+<td>No</td>
+<td>-</td>
+<td>ARM id of one resource whose logs are queried (resource-centric query, /subscriptions/<id>/resourceGroups/<group>/providers/<provider>/<type>/<name>), instead of a workspace; the application needs Log Analytics Reader or Reader on the resource</td>
+</tr>
+<tr>
+<td><code>cloud</code></td>
+<td>No</td>
+<td><code>public</code></td>
+<td>Azure cloud the tenant lives in: public, usgovernment (Azure Government) or china (Azure operated by 21Vianet). It sets the sign-in authority, the service hosts and the token scopes together; an explicit host setting still wins over it. One of <code>public</code>, <code>usgovernment</code>, <code>china</code></td>
 </tr>
 <tr>
 <td><code>query</code></td>
@@ -5769,8 +5901,8 @@
 <p>Each condition is logged once when it starts and once when it ends, not at every cycle. A role assigned a few minutes ago can take that long to be honoured by Azure.</p>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/failed-signins"</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/failed-signins"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/failed-signins"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/failed-signins"</span>
 </code></pre></div>
 <h2 id="metric-reference">Metric reference<a class="headerlink" href="#metric-reference" title="Permanent link">&para;</a></h2>
 <p>Every metric this probe can emit. <strong>Metric</strong> is the OpenTelemetry name the
