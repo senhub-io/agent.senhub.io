@@ -2570,102 +2570,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#explicit-log-files-and-text-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Explicit Log Files and Text Format
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configuration-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration Parameters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-is-collected" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is collected
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What is collected">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#logs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Logs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#metric-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Metric reference
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#outputs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Outputs
-      
-    </span>
-  </a>
   
 </li>
       
@@ -5287,102 +5193,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#explicit-log-files-and-text-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Explicit Log Files and Text Format
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configuration-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration Parameters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-is-collected" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is collected
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="What is collected">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#logs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Logs
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#metrics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Metrics
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#metric-reference" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Metric reference
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#outputs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Outputs
-      
-    </span>
-  </a>
   
 </li>
       
@@ -5429,33 +5241,37 @@
 </ul>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <h3 id="basic-configuration">Basic Configuration<a class="headerlink" href="#basic-configuration" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># probes.d/40-oracle-adr.yaml: each file under probes.d/ is a YAML array of probes</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle-adr-db1</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle_adr</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="nt">adr_base</span><span class="p">:</span><span class="w"> </span><span class="s">"/u01/app/oracle"</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="nt">audit_dest</span><span class="p">:</span><span class="w"> </span><span class="s">"/u01/app/oracle/admin/ORCL/adump"</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nt">sources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"alert"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"asm"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"listener"</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="nt">start_at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">end</span>
-</code></pre></div>
+<h1 id="probesd40-oracle-adryaml-each-file-under-probesd-is-a-yaml-array-of-probes">probes.d/40-oracle-adr.yaml: each file under probes.d/ is a YAML array of probes<a class="headerlink" href="#probesd40-oracle-adryaml-each-file-under-probesd-is-a-yaml-array-of-probes" title="Permanent link">&para;</a></h1>
+<ul>
+<li>name: oracle-adr-db1
+  type: oracle_adr
+  params:
+    adr_base: "/u01/app/oracle"
+    audit_dest: "/u01/app/oracle/admin/ORCL/adump"
+    sources: ["alert", "asm", "listener"]
+    start_at: end</li>
+</ul>
 <p><code>adr_base</code> is the ADR base, normally the database <code>diagnostic_dest</code>. At least one of <code>adr_base</code>, <code>alert_logs</code> or <code>audit_dest</code> is required. The default <code>sources</code> value follows all three log sources: <code>alert</code>, <code>asm</code> and <code>listener</code>.</p>
 <h3 id="explicit-log-files-and-text-format">Explicit Log Files and Text Format<a class="headerlink" href="#explicit-log-files-and-text-format" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># probes.d/40-oracle-adr.yaml</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle-adr-explicit</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oracle_adr</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="nt">alert_logs</span><span class="p">:</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/u01/app/oracle/diag/rdbms/orcl/ORCL/trace/alert_ORCL.log"</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"/u01/app/oracle/diag/tnslsnr/db1/listener/trace/listener.log"</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">text</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="nt">start_at</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">beginning</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="nt">bookmark_path</span><span class="p">:</span><span class="w"> </span><span class="s">"/var/lib/senhub-agent/oracle-adr-explicit.oracle_adr.json"</span>
-</code></pre></div>
+<h1 id="probesd40-oracle-adryaml">probes.d/40-oracle-adr.yaml<a class="headerlink" href="#probesd40-oracle-adryaml" title="Permanent link">&para;</a></h1>
+<ul>
+<li>name: oracle-adr-explicit
+  type: oracle_adr
+  params:
+    alert_logs:<ul>
+<li>"/u01/app/oracle/diag/rdbms/orcl/ORCL/trace/alert_ORCL.log"</li>
+<li>"/u01/app/oracle/diag/tnslsnr/db1/listener/trace/listener.log"
+format: text
+start_at: beginning
+bookmark_path: "/var/lib/senhub-agent/oracle-adr-explicit.oracle_adr.json"</li>
+</ul>
+</li>
+</ul>
 <p>Explicit entries in <code>alert_logs</code> are followed in addition to discovered files. A <code>.xml</code> entry is read as XML, and any other extension is read as text. <code>format</code> selects the format for discovered logs: <code>xml</code> by default, or <code>text</code>.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:817e65d9ee63205f1cbd0794a279648eff4a169eecebf38b25e50a9288f194e7 -->
+<!-- sha256:f565dd4863ef1bc8dd20bdee5ed860c9cf4d18c15bec41832dd47e74bf01fb53 -->
 
 <table>
 <thead>
@@ -5501,7 +5317,7 @@
 <td><code>audit_sql_text</code></td>
 <td>No</td>
 <td><code>false</code></td>
-<td>Export the audited statement text, with passwords and keystore secrets masked; false exports only the statement verb (CONNECT, ALTER USER)</td>
+<td>Export the audited statement text when it holds no credential keyword (IDENTIFIED, PASSWORD, SECRET, USING...), else only its verb; false exports only the statement verb (CONNECT, ALTER USER)</td>
 </tr>
 <tr>
 <td><code>poll_interval</code></td>
@@ -5531,7 +5347,13 @@
 <td><code>audit_max_files</code></td>
 <td>No</td>
 <td><code>200</code></td>
-<td>Maximum audit files examined per scan; minimum 1. Example: <code>200</code></td>
+<td>Maximum audit files re-parsed per scan; minimum 1. Example: <code>200</code></td>
+</tr>
+<tr>
+<td><code>audit_max_file_size</code></td>
+<td>No</td>
+<td><code>8388608</code></td>
+<td>Largest audit file parsed, in bytes (64 KiB to 64 MiB); a larger file is reported as oversized and not read</td>
 </tr>
 <tr>
 <td><code>start_at</code></td>
@@ -5562,7 +5384,7 @@
 <!-- schema:params:end -->
 
 <p>Alert and ASM logs are polled every <code>poll_interval</code> seconds, with a default of 2. Listener logs use <code>listener_poll_interval</code>, with a default of 5. The audit directory is scanned every <code>audit_scan_interval</code> seconds, with a default of 60. The minimum values are 1, 1 and 5 seconds respectively.</p>
-<p>Each file read is bounded by <code>max_read_bytes</code> per poll, which defaults to 1048576 bytes and has a minimum of 4096. Each audit scan processes at most <code>audit_max_files</code> files, which defaults to 200, and reads at most 64 KiB from each audit file per scan; a larger file is read across several scans from where the previous one stopped.</p>
+<p>Alert, ASM and listener reads are bounded by <code>max_read_bytes</code> per poll. Each audit scan re-parses at most <code>audit_max_files</code> changed files and reads at most 32 MiB in round robin, so one large or busy file does not delay the others. A file larger than <code>audit_max_file_size</code> (8 MiB by default, 64 KiB to 64 MiB) is not read and is reported as oversized again whenever it grows.</p>
 <p>The read position is stored in <code>bookmark_path</code>. By default, the bookmark is <code>&lt;probe name&gt;.oracle_adr.json</code> in the agent state directory. After an agent restart, reading resumes from this bookmark. At the first start without a bookmark, <code>start_at: end</code> starts at the end of each existing file, while <code>start_at: beginning</code> reads the existing content once.</p>
 <p>An ADR rotation, where <code>log.xml</code> is renamed to <code>log_N.xml</code>, is detected using the file inode and a CRC of its first 1000 bytes. The unread tail of the rotated file is read before the new file. A truncated file is read again from the start. A record that is still being written is left for the next poll, so a partial record is not emitted.</p>
 <p>Successful listener connections are counted rather than emitted individually. Counts are kept per service, client address and program, with at most <code>listener_max_clients</code> distinct combinations per home, which defaults to 50. Remaining combinations are grouped under <code>other</code>. Counters are published every <code>interval</code> seconds, which defaults to 60 and has a minimum of 10.</p>
@@ -5608,9 +5430,13 @@
 </tbody>
 </table>
 <p>Failed listener connections, meaning a return code other than 0, and records containing TNS errors are emitted as ERROR records. Routine listener commands such as <code>service_update</code>, <code>status</code> and <code>ping</code> are dropped. Successful connections are represented only by <code>senhub.oracle.listener.connections</code>.</p>
-<p>Audit records use the event name <code>oracle.audit.session</code>, one record per audited action. A file is followed by name, inode, size and read offset, so actions the database appends to a session's file later (statements audited with <code>AUDIT_SYS_OPERATIONS</code>) are read once each. Values are read by their declared length, so a value that contains a line break or text shaped like another field stays in its field.</p>
-<p>By default the probe exports only the statement verb of an audited action (<code>CONNECT</code>, <code>ALTER USER</code>), never the statement text. With <code>audit_sql_text: true</code> it exports the text with passwords and keystore secrets masked (<code>IDENTIFIED BY ***</code>, <code>PASSWORD ***</code>, <code>SECRET ***</code>, <code>USING ***</code> of a key backup). The same masking applies to every alert and listener record.</p>
-<p>When the probe cannot read an audit file as declared, it does not skip it silently: it sends a WARN record with the event name <code>oracle.audit.anomaly</code> and counts it in <code>senhub.oracle.audit.anomalies</code>. The anomalies are <code>length_mismatch</code> (a value whose declared length does not match its closing quote), <code>oversized</code> (a record larger than the per-scan budget, or an XML audit file over 1 MiB), <code>future_mtime</code> (a modification time more than 5 minutes ahead of the agent clock: the file is read, but it does not move the scan position, so it cannot hide later files) <code>read_error</code> (the file is read again at the next scan), <code>duplicate_field</code> (a field given twice in one record: the first value is kept) and <code>xml_error</code> (an XML audit record that cannot be decoded). Values are exported on one line: line breaks and control characters in an audit value are replaced by spaces.</p>
+<p>Alert, ASM and listener record bodies contain only lines that strictly match a known diagnostic form at column 0. These forms are ORA- and TNS- messages, dropped when they contain a credential keyword, <code>Errors in file &lt;trace&gt;.trc</code>, <code>Incident details in: &lt;dir&gt;</code>, ADR timestamp lines, and fixed informational lines. The informational lines cover log switches (<code>Thread N advanced to log sequence</code>, <code>Current log#</code>, <code>cannot allocate new log</code>, <code>Checkpoint not complete</code>, and log switch checkpoint lines), instance startup and shutdown (<code>Starting ORACLE instance (normal)</code>, <code>Shutting down instance (immediate)</code>, and <code>Instance shutdown complete</code>), archived logs (<code>Archived Log entry ...</code>) and deleted managed files (<code>Deleted Oracle managed file</code>). Every other line is dropped, including SQL statements. The body then ends with <code>[n lines omitted]</code>, and the record carries <code>oracle.content_omitted=true</code>. ORA codes, the incident id and the trace file are extracted from the kept lines. Listener connection fields (service, client address, program, user and return code) are extracted from the connection line as attributes.</p>
+<p>Credential keywords are matched as a case-insensitive substring of the raw text: <code>IDENTIFIED</code>, <code>PASSWORD</code>, <code>PWD</code>, <code>SECRET</code>, <code>KEYSTORE</code>, <code>WALLET</code>, <code>REPLACE</code>, <code>USING</code>, <code>BY VALUES</code> and <code>CREDENTIAL</code>. No masking is done anywhere. Text that holds one is omitted.</p>
+<p>Audit records use the event name <code>oracle.audit.session</code>, one record per audited action. A file is re-parsed from its first byte each time it changes. Identity is kept per file by name, inode, size, mtime and the number of records already published. Only complete records not yet published are sent, and a record still being written waits for the next scan. A file whose inode change time has not changed for 24 hours is no longer tracked.</p>
+<p>By default the probe exports only the statement verb of an audited action (<code>CONNECT</code>, <code>ALTER USER</code>). With <code>audit_sql_text: true</code>, the full statement text is exported only when it holds no credential keyword. Otherwise only the verb is exported and the record carries <code>oracle.audit.sql_text_omitted=true</code>. Identity fields (database user, OS user, host, terminal, privilege and status) are exported as written when the record parsed cleanly and the value has no line break and fits in 256 bytes. Otherwise, a value with a credential keyword is omitted, and other values are cut at the first line break and to 256 bytes.</p>
+<p>When the probe encounters an audit anomaly, it sends a WARN record with the event name <code>oracle.audit.anomaly</code> and counts it in <code>senhub.oracle.audit.anomalies</code>. The anomalies are <code>oversized</code>, <code>length_mismatch</code>, <code>rewritten</code>, <code>future_mtime</code>, <code>read_error</code>, <code>duplicate_field</code> and <code>xml_error</code>. A <code>length_mismatch</code> is a declared length beyond the file or the limit, a missing closing quote, or a last record still cut once the file is settled. Parsing of that file stops there and records before it are sent. A <code>rewritten</code> file now holds fewer complete records than were already sent, and nothing is sent again. A <code>future_mtime</code> is a modification time more than 5 minutes ahead of the agent clock. It is reported and never used for ordering. A <code>read_error</code> is retried next scan. For <code>duplicate_field</code>, the first value is kept.</p>
+<p>When an audit file breaks its own structure, such as a declared length that does not match, an unterminated field, an undecodable XML record, or a last record still cut once the file is settled, the probe does not guess where the next record starts, because a guess could be steered by text written inside a value. It publishes the record it was reading with the fields read so far and the anomaly, then emits one ERROR record with the event name oracle.audit.file_not_exported, giving the file, byte offset, file size, records exported so far, and reason, and counts it in senhub.oracle.audit.files_not_exported. That ERROR is raised again each time the file changes while it remains stopped. Such breaks are written either by Oracle or by someone with write access to the audit directory, which is why the probe reports them and stops on that file.</p>
+<p>A skipped alert or listener record, because it is too large for <code>max_read_bytes</code> or not decodable, is published as a fixed message giving only its size, file and offset. Its content is never published, and a skip in progress survives a restart and a rotation.</p>
 <p>A status other than 0 produces WARN severity. INCIDENT_ERROR alert records use the event name <code>oracle.adr.incident</code>.</p>
 <p>Log attributes include the ADR source and home, file path and name, ADR organization and component identifiers, message identifiers and type, level, host, process, container and incident fields, and extracted error codes. Listener records add command, service and client fields. Audit records add action, database user, privilege, operating-system user, terminal, status, database ID and session ID.</p>
 <p>The record timestamp is the time written by Oracle. The observed timestamp is the time at which the probe read the record.</p>
@@ -5710,6 +5536,13 @@
 <td><code>{anomaly}</code></td>
 <td>by <code>oracle.audit.dest</code>, <code>oracle.audit.anomaly</code></td>
 <td>Audit files or records not readable as declared</td>
+</tr>
+<tr>
+<td><code>senhub.oracle.audit.files_not_exported</code></td>
+<td>Counter</td>
+<td><code>{file}</code></td>
+<td>by <code>oracle.audit.dest</code></td>
+<td>Audit files whose parsing stopped at a structure break</td>
 </tr>
 </tbody>
 </table>
@@ -5811,7 +5644,14 @@
 <td><code>senhub.oracle.audit.anomalies</code></td>
 <td>Oracle Audit Anomalies {oracle.audit.dest} {oracle.audit.anomaly}</td>
 <td>#</td>
-<td>Cumulative count of audit files or records the probe could not read as declared: length_mismatch, oversized, future_mtime, read_error, duplicate_field, xml_error</td>
+<td>Cumulative count of audit files or records the probe could not read as declared: length_mismatch, oversized, future_mtime, read_error, duplicate_field, xml_error, rewritten</td>
+</tr>
+<tr>
+<td><code>senhub.oracle.audit.files_not_exported</code></td>
+<td><code>senhub.oracle.audit.files_not_exported</code></td>
+<td oracle.audit.dest>Oracle Audit Files Not Exported</td>
+<td>#</td>
+<td>Cumulative count of audit files whose parsing stopped at a structure break: the rest of the file is not exported</td>
 </tr>
 </tbody>
 </table>
