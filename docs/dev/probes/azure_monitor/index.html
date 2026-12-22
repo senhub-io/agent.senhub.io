@@ -2749,6 +2749,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#which-value-is-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which value is published
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2834,6 +2845,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keeping-the-channels-of-a-senhub-platform-sensor-prtg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the channels of a SenHub platform sensor (PRTG)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -5331,6 +5353,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#which-value-is-published" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which value is published
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5416,6 +5449,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#keeping-the-channels-of-a-senhub-platform-sensor-prtg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the channels of a SenHub platform sensor (PRTG)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -5587,7 +5631,7 @@
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:cd2fb5ae7ac7aa6c7aa537329b876fe5561f72c35a07218b902525a586af7a02 -->
+<!-- sha256:7a359e23a8079f1832fe1137ef1a8f8dcd4df1156c96e0e8b7489082f88089f1 -->
 
 <table>
 <thead>
@@ -5694,6 +5738,18 @@
 <td>No</td>
 <td>-</td>
 <td>Explicit ARM resource ids; when set, they replace discovery</td>
+</tr>
+<tr>
+<td><code>legacy_channels</code></td>
+<td>No</td>
+<td><code>false</code></td>
+<td>Publish the resource's channels as the SenHub platform's Azure Resources and Azure Filtered Metrics sensors did, so an existing PRTG sensor keeps its channels: a State channel, then one channel per Azure metric named by Azure's English display name. Needs exactly one entry in resources; plugins, curated names, state sets and the discovery counter are not published by such an instance</td>
+</tr>
+<tr>
+<td><code>max_metrics</code></td>
+<td>No</td>
+<td><code>50</code></td>
+<td>With legacy_channels, the most channels the instance publishes (State included, PRTG accepts 50 per sensor); the channels past the cap are left out, in the platform's order, and named once in the log</td>
 </tr>
 <tr>
 <td><code>metrics</code></td>
@@ -5805,6 +5861,16 @@
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="nt">dimension_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Success</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ServerTimeoutError</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>The dimension value is published as the attribute <code>azure.monitor.dimension.&lt;dimension in snake_case&gt;</code>.</p>
+<h3 id="which-value-is-published">Which value is published<a class="headerlink" href="#which-value-is-published" title="Permanent link">&para;</a></h3>
+<p>Azure Monitor returns a metric as a series of time buckets, one per time grain. The probe publishes one value per metric (per dimension value when a dimension is read) at each read, chosen by this rule:</p>
+<ul>
+<li><strong>Time grain</strong>: the smallest grain the metric definition offers (one minute for most metrics).</li>
+<li><strong>Window read</strong>: the last hour. A metric with no value in that hour is read again over the last 24 hours, so a metric Azure reports once a day still has a value.</li>
+<li><strong><code>Total</code> and <code>Count</code></strong> (the primary aggregation of counts such as requests or messages): the <strong>sum of the closed buckets of the last five minutes</strong>. The window ends at the start of the bucket in progress and holds five one-minute buckets, or the one closed bucket for a grain of five minutes or more. Azure reports the bucket in progress as <code>0</code> until its data is ingested; it is never part of the sum. Empty buckets are skipped; with none filled, nothing is published for that read. The point carries the time of the newest bucket summed.</li>
+<li><strong><code>Average</code>, <code>Maximum</code> and <code>Minimum</code></strong>: the newest bucket that holds a value.</li>
+<li><strong>Freshness</strong>: a value older than three grains, and at least 15 minutes, is not published, so a resource that stopped reporting does not keep showing its last reading.</li>
+</ul>
+<p>The same metric therefore always gives the same value for the same data, whatever the interval of the probe.</p>
 <h2 id="metrics-collected">Metrics Collected<a class="headerlink" href="#metrics-collected" title="Permanent link">&para;</a></h2>
 <h3 id="tier-1-every-platform-metric">Tier 1: every platform metric<a class="headerlink" href="#tier-1-every-platform-metric" title="Permanent link">&para;</a></h3>
 <p>Each platform metric of a discovered resource is published, with its primary aggregation, as a <strong>gauge</strong> (a per-grain total is not a counter).</p>
@@ -6109,6 +6175,33 @@
 </tr>
 </tbody>
 </table>
+<h2 id="keeping-the-channels-of-a-senhub-platform-sensor-prtg">Keeping the channels of a SenHub platform sensor (PRTG)<a class="headerlink" href="#keeping-the-channels-of-a-senhub-platform-sensor-prtg" title="Permanent link">&para;</a></h2>
+<p>PRTG knows a channel by its name: a channel that comes back under another name loses its history and its thresholds. To move a resource from the SenHub platform's <strong>Azure Resources</strong> or <strong>Azure Filtered Metrics</strong> sensor to the agent without that loss, give the resource its own probe instance with <code>legacy_channels: true</code>. The instance then publishes the channels the platform sensor published, under the same names, byte for byte.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure-webapp-orders</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_monitor</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="s">"00000000-0000-0000-0000-000000000000"</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="s">"11111111-1111-1111-1111-111111111111"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">client_secret</span><span class="p">:</span><span class="w"> </span><span class="s">"${secret:azmon.client_secret}"</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">subscription_ids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"22222222-2222-2222-2222-222222222222"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop/providers/Microsoft.Web/sites/orders</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">legacy_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">max_metrics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+</code></pre></div>
+<p>Point the existing PRTG sensor at <code>/api/{agentkey}/prtg/metrics/azure-webapp-orders</code>; the push output names the channels the same way.</p>
+<p><strong>The rules</strong>, as the platform applied them:</p>
+<ul>
+<li><code>legacy_channels</code> needs <strong>exactly one</strong> entry in <code>resources</code>: the platform sensor followed one resource, named by hand; the agent needs its full ARM id.</li>
+<li>The first channel is <strong>State</strong>. Its value comes from the first of the resource properties <code>status</code>, <code>state</code>, <code>statusOfPrimary</code> and <code>provisioningState</code> that the resource has (for a virtual machine, that is its provisioning state, not its power state), as a number: <code>1</code> Succeeded, <code>2</code> Running, <code>3</code> Available, <code>4</code> Active, <code>5</code> Ready, <code>6</code> Online, <code>0</code> any other word. A property that holds <code>true</code> or <code>false</code> gives <code>1</code> or <code>0</code>. The metric behind it is <code>azure.resource.legacy.state</code> (unit <code>1</code>, attribute <code>azure.resource.legacy.state.property</code>: the property read).</li>
+<li>Then one channel per Azure Monitor metric that has a value, named by <strong>Azure's English display name</strong> of the metric (<code>Percentage CPU</code>, <code>Http Server Errors</code>), not by its programmatic name. With <code>metrics[].names</code> (the Azure Filtered Metrics case), the channels follow the order of <code>names</code>; when a metric is split into several series by a dimension, each channel is named <code>&lt;display name&gt; : &lt;dimension value&gt;</code>. For a storage account, the blob, file and queue services are read too, as the platform did; the table service is not.</li>
+<li>In the names, accents and other diacritics are removed (<code>Requêtes</code> becomes <code>Requetes</code>), and each <code>"</code>, <code>'</code> and no-break space becomes a space.</li>
+<li>The list is cut at <strong><code>max_metrics</code></strong> channels, State included (50 when not set, PRTG's limit per sensor; at most 50). <strong>Then</strong> the channels whose name contains <code>Deprecated</code> are removed: they still take a place under the cap, and no channel after the cut takes their place. When two channels end up with the same name, the first one is kept.</li>
+<li>The order of the list is the platform's: State, then the resource's own metrics before those of its sub-resources, grouped by time grain, by batches of 20 in the order Azure lists the metric definitions. The cut therefore removes the same channels the platform removed.</li>
+<li>A cut is logged once, at <code>WARN</code>, with the number of channels, the cap and the names left out (<code>more channels than max_metrics; the last ones in the platform's order are not published</code>); it is logged again only when the channels left out change, and <code>channels back under max_metrics</code> is logged at <code>INFO</code> when the cut is no longer needed.</li>
+</ul>
+<p><strong>What such an instance does not publish</strong>: the curated tier 2 names, the two state series, the discovery counter and the plugins (Service Bus, App Service Plan usages, VM disk). The platform's plugin channels (<code>(&lt;queue&gt;) Active Message Count</code>, the plan usages, <code>Disk Free Space &lt;mount&gt;</code>) are not reproduced in this version. Every value published still carries its OTel name and attributes, for the other outputs.</p>
+<p><strong>What differs from the platform</strong>: the values follow <a href="#which-value-is-published">Which value is published</a>. A <code>Total</code> or <code>Count</code> channel reads the sum of the last five closed minutes, where the platform published the newest minute alone (often a <code>0</code> not yet ingested): such a channel reads about five times the per-minute figure. For Azure Filtered Metrics, an <code>Average</code> is the newest value, where the platform skipped the five newest points, and the aggregation is always the metric's primary one: a platform instance that asked for another aggregation keeps its channel name but not the same figure. The unit and value lookup sent with each channel follow the agent's own rules (the State channel carries no lookup, where the platform named <code>sfs.ressource.status</code>); PRTG keeps the unit and lookup an existing channel was created with.</p>
 <h2 id="entities">Entities<a class="headerlink" href="#entities" title="Permanent link">&para;</a></h2>
 <p>Entity emission is <strong>off by default</strong>. With <code>entities.enabled: true</code> the probe publishes one entity of type <code>cloud.resource</code> per discovered resource, after the first successful discovery. Turn it on only when the topology backend you send to registers the <code>cloud.resource</code> entity type: a backend that does not know the type refuses the records. For Toise, that is version 0.23 or later. A refused record is not retried: it is counted in <code>senhub.agent.export.rejected</code> (signal <code>logs</code>) and reported in the agent log, and the probe's metrics are not affected.</p>
 <p>In this version a resource is linked only to the agent that discovers it (a <code>monitors</code> relation from that agent's <code>service.instance</code>). An Azure VM's resource is not yet linked to the host it is, so it does not appear when you start from that host on the map.</p>
@@ -6156,8 +6249,8 @@
 <p>If nothing is discovered, check that the role is assigned to the app registration's <strong>service principal</strong> at the scope of the subscription, and that the subscription IDs are the ones the identity can read. When <code>max_resources</code> truncates the list, the log says how many resources were left out.</p>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/azmon"</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/azmon"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/azmon"</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/azmon"</span>
 </code></pre></div>
 <p>The number of series follows the number of resources and of metrics per resource: bound the scope with <code>discovery</code> and <code>metrics</code> before widening it.</p>
 

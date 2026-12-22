@@ -4345,6 +4345,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#azure-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#otlp-output" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5109,6 +5131,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#azure-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Azure Monitor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#otlp-output" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5162,6 +5206,15 @@
 <li><strong>A fleet server can now show a sample of what the agent really sends.</strong> The agent announces <code>io.senhub.diagnostics/v2</code>, whose <code>sample</code> section returns the last points each probe handed to the outputs: metric name, OpenTelemetry name, attributes, value, unit, time and the outputs each point was routed to. At most 50 points per probe and 10 per metric are kept, in memory only, and answering starts no collection. Secret attributes are masked, the section shrinks to stay within the 256 KiB report, and the action follows <code>diagnostics</code> in <code>opamp.remote_actions</code>. See <a href="../../opamp/#sample-of-what-the-agent-sends-v2">OpAMP remote management</a>.</li>
 <li><strong>A fleet server can draw the same configuration forms as the agent's console.</strong> The agent announces <code>io.senhub.catalog/v2</code> and publishes, beside the v1 catalogue, the full description of every probe and output type: each parameter's kind, default, description, allowed values, nested fields and conditions, with a label, bounds, unit, display order and the fields where a stored credential must be entered again when they change. The console reads the same description, and the agent's own validation checks the declared bounds and patterns. The v1 catalogue is unchanged for fleet servers that do not read v2.</li>
 <li><strong>The Oracle Enterprise probe adds pack-free session sampling and Top SQL, with per-query timeouts, self-measurement and explicit RAC scope.</strong> Session sampling is off by default and needs no Oracle pack; Top SQL is on by default, needs no pack, and identifies statements by <code>sql_id</code> and plan hash without reading SQL text. Each query now has its own timeout, and always-on self-measurement reports query duration, runs, errors and timeouts plus the monitoring session's database cost. <code>rac_scope</code> selects local or cluster-wide session sampling and Top SQL, and a fixed per-family view allow-list restricts the views every query can read.</li>
+</ul>
+<h2 id="azure-monitor">Azure Monitor<a class="headerlink" href="#azure-monitor" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>An <code>azure_monitor</code> instance can take over a SenHub platform Azure Resources or Azure Filtered Metrics sensor without renaming its PRTG channels.</strong> With <code>legacy_channels: true</code> and exactly one entry in <code>resources</code>, the instance publishes the platform sensor's channels under the same names: a <code>State</code> channel, then one channel per Azure metric named by Azure's English display name, with <code>&lt;name&gt; : &lt;dimension value&gt;</code> for a metric split into several series. <code>max_metrics</code> (50 by default, PRTG's limit) caps the list in the platform's order; a cut is logged once with the names left out. Plugin channels (Service Bus, App Service Plan, VM disk) are not reproduced yet. A <code>Total</code> or <code>Count</code> channel reads the sum of the last five closed minutes, where the platform published the newest minute alone. See <a href="../../probes/azure_monitor/#keeping-the-channels-of-a-senhub-platform-sensor-prtg">Keeping the channels of a SenHub platform sensor</a>.</li>
+<li><strong>The probe page states which value is published per metric</strong>: the sum of the closed buckets of the last five minutes for <code>Total</code> and <code>Count</code>, the newest bucket holding a value otherwise, nothing older than three grains (15 minutes at least). See <a href="../../probes/azure_monitor/#which-value-is-published">Which value is published</a>.</li>
+</ul>
+<h2 id="prtg-output">PRTG output<a class="headerlink" href="#prtg-output" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A probe can pin the exact name of a PRTG channel, both on the pull endpoint and in the push output.</strong> In this version, only <code>azure_monitor</code> with <code>legacy_channels: true</code> does so. Every other probe keeps the channel names it had. In particular, the differing pull and push names of <code>ping_gateway</code>, <code>ping_webapp</code>, and <code>load_webapp</code> are unchanged.</li>
 </ul>
 <h2 id="otlp-output">OTLP output<a class="headerlink" href="#otlp-output" title="Permanent link">&para;</a></h2>
 <ul>
