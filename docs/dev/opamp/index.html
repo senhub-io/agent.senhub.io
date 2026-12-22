@@ -1236,6 +1236,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#debug-logs-for-a-limited-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug logs for a limited time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#state-and-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5529,6 +5540,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#debug-logs-for-a-limited-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug logs for a limited time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#state-and-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5652,7 +5674,7 @@
 <tr>
 <td><code>opamp.remote_actions</code></td>
 <td>every action except <code>detach</code></td>
-<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning. <code>probe_test</code>, <code>debug_window</code> and <code>detach</code> have no effect in this version.</td>
+<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning. <code>probe_test</code> and <code>detach</code> have no effect in this version.</td>
 </tr>
 </tbody>
 </table>
@@ -5959,6 +5981,31 @@
 <li>Over 256 KiB, halve points per probe until the report fits, then remove probes. The section and report are marked <code>truncated</code>. Omission order places <code>sample</code> after <code>doctor</code> and before <code>status</code> and <code>health</code>.</li>
 <li><code>sample</code> requires <code>diagnostics</code> in <code>opamp.remote_actions</code>; without it, neither capability is announced and sample requests get <code>not_permitted</code>.</li>
 </ul>
+<h2 id="debug-logs-for-a-limited-time">Debug logs for a limited time<a class="headerlink" href="#debug-logs-for-a-limited-time" title="Permanent link">&para;</a></h2>
+<p>The custom capability <code>io.senhub.debug-window/v1</code> lets a server ask the agent to log at debug level for up to 30 minutes. The window can cover the whole agent or only some probe types. The agent restores its levels on its own when the time is up. The window does not create any file on disk.</p>
+<ul>
+<li><strong>Duration:</strong> The request gives minutes. The agent caps the duration at 30 minutes, whatever the server asks, and refuses less than one minute.</li>
+<li><strong>Scope:</strong> An empty probe type list covers every module of the agent, except those listed under <strong>Modules never raised</strong> below. A list such as <code>mysql</code>, <code>postgresql</code> raises only the log modules of those types, such as <code>probe.mysql</code> and <code>probe.mysql.*</code>. Two probes of the same type share their log module, so the window covers every probe of a listed type. A type the agent does not know, or one of the probe types above, is refused.</li>
+<li><strong>Replace and close:</strong> A new request while a window is open replaces it, with a new scope and a new end at most 30 minutes from now. The server can close the window early. A request repeated with the same <code>request_id</code> returns the same answer and does not move the end.</li>
+<li><strong>Above the level in force:</strong> The window sits above the configured level and above a <code>log.level</code> set by an overlay. When it ends, the agent returns to the level in force at that moment.</li>
+<li><strong>Modules never raised:</strong> A window never raises the modules whose debug lines carry raw external content or secret material that log masking cannot recognise: <code>configuration</code>, <code>opamp</code>, <code>extension</code>, <code>server</code>, <code>data_store</code>, <code>transformer</code>, every output (<code>strategy.*</code>), and the probe types <code>exec</code>, <code>syslog</code>, <code>event</code>, <code>otlp_receiver</code>, <code>filetail</code>, <code>linux_logs</code>, <code>windows_eventlog</code>, <code>kubernetes_logs</code>, <code>snmp_trap</code>, <code>azure_container_apps</code>, <code>azure_container_app_jobs</code>, <code>citrix</code>, <code>netscaler</code> and <code>redfish</code>. Every other line is masked as at any other level.</li>
+<li><strong>When it ends:</strong> The window ends when the requested time expires, when the server closes it, when OpAMP is turned off or unlicensed, or when its block becomes invalid. It also ends when <code>debug_window</code> leaves <code>opamp.remote_actions</code>, and when the agent stops. A restart always starts at the normal level. The end does not depend on the server. An agent that loses its server still closes the window on time.</li>
+</ul>
+<p>Debug lines go to the agent log file and, under systemd, to the journal. They do not go through the outputs. The server reads them with a diagnostics report using <code>log_tail</code> with minimum level <code>debug</code>. The log file rotates at 10 MB with 5 archives. Thirty minutes do not fill the disk, but on a busy agent they can push the oldest archive out.</p>
+<p>While a window is open:</p>
+<ul>
+<li><strong>Health:</strong> The <code>debug_window</code> component is healthy, with status <code>active</code> and the opening time as its start time. It has two children: <code>debug_until</code>, whose time is the end of the window, and <code>scope</code>, with status <code>agent</code> or <code>probe_types:</code> followed by the comma-separated types. The component disappears when the window ends.</li>
+<li><strong>Doctor and status:</strong> <code>senhub-agent doctor</code> adds <code>debug logs until &lt;time&gt; (&lt;scope&gt;)</code> to the OpAMP line. <code>senhub-agent status --json</code> carries <code>debug_window_until</code> and <code>debug_window_scope</code> under the OpAMP extension.</li>
+<li><strong>Logs:</strong> The agent logs the opening and end at WARN, with <code>event</code> set to <code>agent.debug_window.open</code> or <code>agent.debug_window.close</code>. Close events include the reason: <code>request</code>, <code>expired</code>, <code>not_permitted</code>, <code>opamp_off</code> or <code>shutdown</code>.</li>
+</ul>
+<p>The server sends a request as a message of type <code>request</code>; a message of type <code>stop</code> always closes the window, whatever its content. A request to open a window for 15 minutes on MySQL probes, and a request to close it (sent as a <code>request</code> with <code>action: close</code>, or as a <code>stop</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01JF8K2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nt">"probe_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mysql"</span><span class="p">]}</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01JF8K3"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"close"</span><span class="p">}</span>
+</code></pre></div>
+<p>The answer to the open request:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01JF8K2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"senhub.debug-window.report/v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"generated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22T10:00:00Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span><span class="p">,</span><span class="w"> </span><span class="nt">"until"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22T10:15:00Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nt">"probe_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mysql"</span><span class="p">]}</span>
+</code></pre></div>
+<p>When <code>action</code> is absent, it defaults to <code>open</code>. A refusal carries <code>error</code> with a code: <code>bad_request</code> for an unreadable request, a duration below one minute, or an invalid, unknown or excluded probe type; <code>not_permitted</code>; <code>unsupported</code>; or <code>failed</code>. The capability is announced when <code>opamp.remote_actions</code> permits <code>debug_window</code>, which it does by default. Otherwise it is not announced, and a request that arrives anyway is refused with <code>not_permitted</code>.</p>
 <h2 id="state-and-persistence">State and persistence<a class="headerlink" href="#state-and-persistence" title="Permanent link">&para;</a></h2>
 <p>The applied overlay and its replay floor are stored in the agent's state directory: <code>/var/lib/senhub-agent</code> on Linux, <code>%ProgramData%\SenHub</code> on Windows, or <code>$SENHUB_STATE_DIR</code>. An agent run outside its service as a non-root user must set <code>SENHUB_STATE_DIR</code> to a writable directory, or the overlay is not persisted.</p>
 <p>The key pair, with the previous key while a rotation waits for the server, is kept in the agent's secret store, never in the state directory. The state directory holds only <code>opamp-key.json</code>, which carries public information (key id and fingerprint) and is what <code>senhub-agent opamp key</code> reads, and the rotation request written by <code>opamp rotate-keys</code>. An agent that loses its secret store generates a new key pair, which an administrator must approve again on the server.</p>
