@@ -5,6 +5,10 @@
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>
+         <loc>https://agent.senhub.io/docs/dev/aix/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
          <loc>https://agent.senhub.io/docs/dev/ansible/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
@@ -218,6 +222,10 @@
     </url>
     <url>
          <loc>https://agent.senhub.io/docs/dev/probes/envoy/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://agent.senhub.io/docs/dev/probes/errpt/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
     <url>

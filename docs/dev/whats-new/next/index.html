@@ -455,6 +455,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../aix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AIX support (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -466,10 +494,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
             
   
   
@@ -487,8 +515,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,6 +1682,34 @@
     
   
     Windows Event Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probes/errpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AIX error log
   
 
     
@@ -5205,6 +5261,7 @@
 <li><strong><code>opamp.remote_actions</code> chooses the actions an agent accepts from its fleet server.</strong> The list names them among <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code> and <code>detach</code>. Without the setting, the agent accepts every action except <code>detach</code>; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused: a restart command with the reason <code>not permitted by opamp.remote_actions</code>, a diagnostics request with the error code <code>not_permitted</code>. <code>config check</code> reports an unknown name as an error. See <a href="../../opamp/#configuration">OpAMP remote management</a>.</li>
 <li><strong>A fleet server can now show a sample of what the agent really sends.</strong> The agent announces <code>io.senhub.diagnostics/v2</code>, whose <code>sample</code> section returns the last points each probe handed to the outputs: metric name, OpenTelemetry name, attributes, value, unit, time and the outputs each point was routed to. At most 50 points per probe and 10 per metric are kept, in memory only, and answering starts no collection. Secret attributes are masked, the section shrinks to stay within the 256 KiB report, and the action follows <code>diagnostics</code> in <code>opamp.remote_actions</code>. See <a href="../../opamp/#sample-of-what-the-agent-sends-v2">OpAMP remote management</a>.</li>
 <li><strong>A fleet server can draw the same configuration forms as the agent's console.</strong> The agent announces <code>io.senhub.catalog/v2</code> and publishes, beside the v1 catalogue, the full description of every probe and output type: each parameter's kind, default, description, allowed values, nested fields and conditions, with a label, bounds, unit, display order and the fields where a stored credential must be entered again when they change. The console reads the same description, and the agent's own validation checks the declared bounds and patterns. The v1 catalogue is unchanged for fleet servers that do not read v2.</li>
+<li><strong>The agent's host probes read AIX (experimental).</strong> On an AIX logical partition, <code>cpu</code>, <code>memory</code>, <code>logicaldisk</code>, <code>process</code> and <code>network</code> now collect through the AIX commands (<code>lparstat</code>, <code>vmstat</code>, <code>svmon</code>, <code>lsps</code>, <code>mount</code>, <code>iostat</code>, <code>ps</code>) instead of returning empty or wrong values, and the <code>cpu</code> probe adds partition metrics: physical processors consumed, entitlement and its share consumed, shared pool, virtual processors (<code>senhub.aix.lpar.*</code>). A new <code>errpt</code> probe publishes new entries of the AIX error log as logs, resumes after the last minute it processed, and counts entries by class and type. No AIX package is published yet and the AIX code has not run on a real partition; see <a href="../../aix/">AIX support</a> and <a href="../../probes/errpt/">AIX error log</a>.</li>
 <li><strong>The Oracle Enterprise probe adds pack-free session sampling and Top SQL, with per-query timeouts, self-measurement and explicit RAC scope.</strong> Session sampling is off by default and needs no Oracle pack; Top SQL is on by default, needs no pack, and identifies statements by <code>sql_id</code> and plan hash without reading SQL text. Each query now has its own timeout, and always-on self-measurement reports query duration, runs, errors and timeouts plus the monitoring session's database cost. <code>rac_scope</code> selects local or cluster-wide session sampling and Top SQL, and a fixed per-family view allow-list restricts the views every query can read.</li>
 </ul>
 <h2 id="azure-monitor">Azure Monitor<a class="headerlink" href="#azure-monitor" title="Permanent link">&para;</a></h2>

@@ -455,6 +455,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../aix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AIX support (experimental)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -466,10 +494,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
         
           
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
             
   
   
@@ -487,8 +515,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1758,6 +1786,34 @@
     
   
     Windows Event Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AIX error log
   
 
     
@@ -5227,7 +5283,7 @@
 <p><strong>License: Free</strong>: part of the universal collection tier.</p>
 </div>
 <h1 id="cpu">CPU<a class="headerlink" href="#cpu" title="Permanent link">&para;</a></h1>
-<p>The <code>cpu</code> probe collects processor usage by mode (user, system, idle, nice, iowait, irq, softirq, steal, guest), per-core usage, load averages, and host clock and uptime metrics. It runs on Linux and Windows, with some metrics specific to one platform.</p>
+<p>The <code>cpu</code> probe collects processor usage by mode (user, system, idle, nice, iowait, irq, softirq, steal, guest), per-core usage, load averages, and host clock and uptime metrics. It runs on Linux and Windows, with some metrics specific to one platform. On AIX it reads <code>lparstat</code> and adds the logical partition metrics described in <a href="../../aix/">AIX support</a>.</p>
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># probes.d/10-cpu.yaml: each file under probes.d/ is a YAML array of probes</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpu</span>
@@ -5603,6 +5659,62 @@ series' tags.</p>
 <td>Host Clock Maximum Error</td>
 <td>s</td>
 <td>Maximum error of the host clock in seconds, from adjtimex maxerror; Linux only</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.physical</code></td>
+<td><code>cpu_lpar_physc</code></td>
+<td>LPAR Physical Processors Consumed</td>
+<td>#</td>
+<td>Physical processors consumed by the partition as reported by lparstat physc</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.entitlement.utilization</code></td>
+<td><code>cpu_lpar_entc</code></td>
+<td>LPAR Entitled Capacity Consumed</td>
+<td>%</td>
+<td>Percentage of entitled capacity consumed, which can exceed 100 when an uncapped partition borrows from the pool</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.logical.utilization</code></td>
+<td><code>cpu_lpar_lbusy</code></td>
+<td>LPAR Logical Processors Busy</td>
+<td>%</td>
+<td>Percentage of logical processors busy as reported by lparstat lbusy</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.pool.available</code></td>
+<td><code>cpu_lpar_pool_idle</code></td>
+<td>LPAR Shared Pool Idle Processors</td>
+<td>#</td>
+<td>Idle physical processors in the shared pool, available only when pool utilisation authority is granted</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.entitlement</code></td>
+<td><code>cpu_lpar_entitlement</code></td>
+<td>LPAR Entitled Processing Capacity</td>
+<td>#</td>
+<td>Entitled processing capacity in processor units for shared partitions</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.pool.size</code></td>
+<td><code>cpu_lpar_pool_size</code></td>
+<td>LPAR Shared Pool Size</td>
+<td>#</td>
+<td>Physical processors in the shared pool</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.virtual</code></td>
+<td><code>cpu_lpar_vcpus</code></td>
+<td>LPAR Online Virtual Processors</td>
+<td>#</td>
+<td>Online virtual processors reported by lparstat -i</td>
+</tr>
+<tr>
+<td><code>senhub.aix.lpar.cpu.smt</code></td>
+<td><code>cpu_lpar_smt</code></td>
+<td>LPAR SMT Threads per Processor</td>
+<td>#</td>
+<td>Simultaneous multithreading threads per processor</td>
 </tr>
 </tbody>
 </table>
