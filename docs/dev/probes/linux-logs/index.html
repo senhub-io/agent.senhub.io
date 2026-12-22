@@ -5386,6 +5386,12 @@ restart. Only at the very first start, with no saved position, does the
 stream start at the moment the probe starts (<code>--since=now</code>), or at the
 current boot with <code>include_boot</code>. If journalctl refuses the saved
 position, the probe resumes from now and logs a warning.</p>
+<p>Stopping the agent saves the position of the last entry handed to the
+outputs. This also applies when the stop arrives while the probe is still
+reading the backlog. A normal stop does not send entries twice. While the
+probe is running, the position is saved every two seconds. After a crash or
+a kill, up to about two seconds of entries can be sent twice at the next
+start.</p>
 <p>Examples:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># probes.d/10-linux_logs.yaml</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Only ssh + kernel, error severity and above</span>
