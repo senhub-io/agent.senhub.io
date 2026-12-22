@@ -1128,6 +1128,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Updates driven by the server (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-the-update-setting-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the update setting ends
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5454,6 +5471,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Updates driven by the server (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-the-update-setting-ends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the update setting ends
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5774,7 +5808,7 @@
 </ul>
 <p>The agent checks the declared <code>min</code>, <code>max</code> and <code>pattern</code> itself when it validates a configuration. With every probe and output type of the agent, the v2 document is about 150 KB. A v2 document over 1 MiB, or one that cannot be built, is not sent; v1 still is. The console's <code>/catalog/probes</code> and <code>/catalog/outputs</code> answers carry the same <code>schema_version</code> and <code>group_labels</code>.</p>
 <h2 id="auto-update-pause-v2">Auto-update pause (v2)<a class="headerlink" href="#auto-update-pause-v2" title="Permanent link">&para;</a></h2>
-<p><code>auto_update: paused</code> from the server suspends the agent's hourly update check. Withdrawing the overlay, disabling OpAMP, or stopping the service resumes it. The pause is kept across a restart while the stored overlay verifies, and it holds from the first update check after that restart: the agent makes no check until the pause is restored. <code>senhub-agent status</code> shows it (<code>Paused by an extension</code>, and <code>agent.update.paused</code> in <code>--json</code>), and the self-metric <code>senhub.agent.update.paused</code> is 1 while it lasts.</p>
+<p><code>auto_update: paused</code> from the server suspends the agent's hourly update check. A revision without the pause resumes the check. The pause is in force from the first update check after a restart. It ends or is kept as described in <a href="#when-the-update-setting-ends">When the update setting ends</a>. <code>senhub-agent status</code> shows it (<code>Paused by an extension</code>, and <code>agent.update.paused</code> in <code>--json</code>), and the self-metric <code>senhub.agent.update.paused</code> is 1 while it lasts.</p>
 <h2 id="updates-driven-by-the-server-v2">Updates driven by the server (v2)<a class="headerlink" href="#updates-driven-by-the-server-v2" title="Permanent link">&para;</a></h2>
 <p>A fleet server can turn the automatic update on or off for an agent and give it the version to run. The agent announces <code>io.senhub.update-control/v2</code> besides <code>io.senhub.update-control/v1</code>; a server sends the <code>update</code> block only to an agent that announces v2.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">"update"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"auto"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"target_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"allow_downgrade"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"retry"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
@@ -5806,7 +5840,7 @@
 </tbody>
 </table>
 <p>The block is decoded strictly: an unknown field, a wrong type or a malformed version is refused with <code>schema</code>, and so is a block sent together with <code>auto_update</code> (which pauses the update; with the <code>update</code> block, <code>update.auto</code> takes its place) or sent to an agent that does not announce v2.</p>
-<p><strong>Precedence.</strong> While an accepted block is in force it replaces <code>auto_update.enabled</code> and <code>auto_update.version</code> of the local file. <code>auto_update.url</code> and <code>auto_update.include_beta</code> stay local. The agent checks within a second of accepting the block, without waiting for the hourly check. When a later revision no longer carries the block, or the overlay is withdrawn or expires, the agent goes back to the local file at once, without a restart: if the file says <code>enabled: true</code> and <code>latest</code>, it resumes following the latest version by itself. The block is kept across a restart with the rest of the overlay, and <code>senhub.overlay.applied</code> echoes the accepted block.</p>
+<p><strong>Precedence.</strong> While an accepted block is in force it replaces <code>auto_update.enabled</code> and <code>auto_update.version</code> of the local file. <code>auto_update.url</code> and <code>auto_update.include_beta</code> stay local. The agent checks within a second of accepting the block, without waiting for the hourly check. When the update setting ends, the agent goes back to the local file at once, without a restart. If the file says <code>enabled: true</code> and <code>latest</code>, it resumes following the latest version by itself. See <a href="#when-the-update-setting-ends">When the update setting ends</a>. The block is kept across a restart with the rest of the overlay, and <code>senhub.overlay.applied</code> echoes the accepted block.</p>
 <p><strong>Which versions are allowed.</strong> The agent reads the registry list (<code>/releases/releases.json</code>, or <code>/releases/beta/releases.json</code> for a beta target, whatever <code>include_beta</code> says) and the detached signature published next to it (<code>releases.json.minisig</code>). It checks that signature against the key built into the agent before using the list. A list that cannot be fetched or whose signature does not verify refuses the target with the reason <code>signature</code>. The signature carries a trusted comment, <code>senhub-releases channel=&lt;stable|beta&gt; seq=&lt;integer&gt;</code>, where <code>seq</code> is the Unix publication time. The agent refuses a list whose comment is missing or malformed, whose channel is not that of the path it fetched, or whose <code>seq</code> is lower than the highest one already accepted for that channel (kept in the agent state directory; a fresh state accepts the first valid list), so an old signed list cannot be replayed. All of these report the reason <code>signature</code>; the detail is in the agent log. A version is allowed while the signed list names it. The packages themselves still come from the registry, checked by SHA-256, minisign signature and, for an MSI, Authenticode; the server signs no package.</p>
 <p><strong>Refusals.</strong> A refused block leaves the agent as it was and shows in <code>senhub.update.state</code> and <code>senhub.update.reason</code>.</p>
 <table>
@@ -5872,9 +5906,27 @@
 <td><code>senhub.update.self_replace</code></td>
 <td><code>true</code> when the agent can install a new version by itself (an MSI, a ZIP or tarball install, or a <code>.deb</code>/<code>.rpm</code> whose root update unit is enabled), <code>false</code> otherwise. A server reads it to refuse a target with <code>not_replaceable</code> before sending it.</td>
 </tr>
+<tr>
+<td><code>senhub.update.local_enabled</code></td>
+<td><code>true</code> when <code>auto_update.enabled</code> is on in the local file, whatever the server setting in force. The agent reports it again when the file changes. A server reads it to find agents that would update by themselves once its setting ends.</td>
+</tr>
 </tbody>
 </table>
 <p><code>service.version</code> stays the running version; after a successful installation the agent restarts and the new version is reported. The install kind comes from what the installers leave behind: the MSI registry marker, any other Windows install as <code>zip</code>, and on Linux a binary owned by a package (known to <code>dpkg</code> or <code>rpm</code>, as <code>/usr/bin/senhub-agent</code> is) as <code>deb</code> or <code>rpm</code>, otherwise <code>tarball</code>.</p>
+<h3 id="when-the-update-setting-ends">When the update setting ends<a class="headerlink" href="#when-the-update-setting-ends" title="Permanent link">&para;</a></h3>
+<p>The server can set the automatic update through a signed overlay. The overlay can carry a pause or an <code>update</code> block.</p>
+<p>The update setting ends, and control returns to the local file, in these cases:</p>
+<ul>
+<li>A later signed revision no longer carries the setting.</li>
+<li>The operator sets <code>opamp.enabled: false</code>.</li>
+<li>The operator sets <code>opamp.overlay.enabled: false</code>.</li>
+<li>The operator removes the <code>opamp</code> block.</li>
+</ul>
+<p>The agent logs a warning when the operator ends the setting.</p>
+<p>Loss for another reason does not return control to the local file by itself. If the overlay still verifies against the pinned signing keys and still matches the tenant and the agent in the current configuration, the exact setting stays. This applies, for example, when only the licence no longer grants OpAMP.</p>
+<p>In every other case, the agent reduces the setting to a hold. The automatic update is off. There is no target version, downgrade, or retry. This happens when the signing key is no longer pinned, the tenant changes, the <code>opamp</code> block cannot be read, or the stored overlay is unreadable.</p>
+<p>The result is the same in a running agent and after a restart. Stopping the agent changes nothing. When the overlay verifies again, for example after the block is repaired, its exact setting replaces the hold.</p>
+<p>The agent logs one warning for the loss. The warning names the three ways for the operator to give control back to the local file.</p>
 <h2 id="adopting-a-local-probe-v2">Adopting a local probe (v2)<a class="headerlink" href="#adopting-a-local-probe-v2" title="Permanent link">&para;</a></h2>
 <p>Adoption lets the server take over a probe that is already defined in your local file. The server sends a managed probe with the same name and type as the local one, marked as adopting it. From then on the server's definition runs and the local copy is inert: the agent does not start it. The local file is not modified. Withdrawing the overlay (an empty overlay) or disabling OpAMP brings the local probe back as it was written.</p>
 <p>The agent announces the capability <code>io.senhub.adopt/v1</code>. With it, the agent also reports its local probes to the server in the effective configuration, so the server can offer them for adoption. The report lists, for each probe, its name, type, enabled state, interval, parameters (masked like the rest of the effective configuration), the parameters that point at a target (host, URL, port and similar), and the parameters that carry a local secret. It is capped at 200 probes; beyond that the report is cut and marked as truncated, and the probes left out cannot be adopted.</p>
