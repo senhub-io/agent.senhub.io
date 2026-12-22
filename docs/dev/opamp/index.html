@@ -1188,6 +1188,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Diagnostics report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-of-what-the-agent-sends-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample of what the agent sends (v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5436,6 +5453,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Diagnostics report">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sample-of-what-the-agent-sends-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sample of what the agent sends (v2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5858,6 +5892,17 @@
 <li>On Windows, <code>log_tail</code> reads the agent's log file only, not the event log.</li>
 </ul>
 <p>The agent announces the capability when <code>opamp.remote_actions</code> permits <code>diagnostics</code>, which it does by default. Without <code>diagnostics</code> in the list, the capability is not announced, and a request that arrives anyway is answered with an error report, code <code>not_permitted</code>, without any section.</p>
+<h3 id="sample-of-what-the-agent-sends-v2">Sample of what the agent sends (v2)<a class="headerlink" href="#sample-of-what-the-agent-sends-v2" title="Permanent link">&para;</a></h3>
+<p>The agent also announces <code>io.senhub.diagnostics/v2</code>, adding <code>sample</code>: the last points each probe handed to the outputs, letting the fleet server show what the agent sends without a time-series database.</p>
+<ul>
+<li>A <code>sample</code> request requires v2; v1 refuses it as an unknown section (<code>bad_request</code>). The report uses the request's capability.</li>
+<li>Memory only: the last 50 points per probe, at most 10 per metric name, after unit corrections and configured tags, just before output. Nothing reaches disk; restart starts empty and stopped probes' points are dropped. Answering starts no collection.</li>
+<li><code>sample_probe</code> selects one probe, or all if omitted; <code>sample_points</code> selects 1 to 50 points per probe, default 20. Either field without <code>sample</code> is refused.</li>
+<li>Each point contains <code>metric</code> (the agent's name), <code>otel_name</code> (its OpenTelemetry name when defined), <code>attributes</code>, <code>value</code>, <code>unit</code>, <code>ts</code>, and <code>outputs</code> (routing destinations). Routing is not delivery proof; <code>health</code> keeps each output's last delivery as <code>last_sent</code>.</li>
+<li>Private tags are omitted; secret-like attribute names become <code>***</code>, and credentials in URL user info, query tokens, and <code>password=</code> pairs are masked. Values are cut at 1 KiB; report masking also applies.</li>
+<li>Over 256 KiB, halve points per probe until the report fits, then remove probes. The section and report are marked <code>truncated</code>. Omission order places <code>sample</code> after <code>doctor</code> and before <code>status</code> and <code>health</code>.</li>
+<li><code>sample</code> requires <code>diagnostics</code> in <code>opamp.remote_actions</code>; without it, neither capability is announced and sample requests get <code>not_permitted</code>.</li>
+</ul>
 <h2 id="state-and-persistence">State and persistence<a class="headerlink" href="#state-and-persistence" title="Permanent link">&para;</a></h2>
 <p>The applied overlay and its replay floor are stored in the agent's state directory: <code>/var/lib/senhub-agent</code> on Linux, <code>%ProgramData%\SenHub</code> on Windows, or <code>$SENHUB_STATE_DIR</code>. An agent run outside its service as a non-root user must set <code>SENHUB_STATE_DIR</code> to a writable directory, or the overlay is not persisted.</p>
 <p>The key pair, with the previous key while a rotation waits for the server, is kept in the agent's secret store, never in the state directory. The state directory holds only <code>opamp-key.json</code>, which carries public information (key id and fingerprint) and is what <code>senhub-agent opamp key</code> reads, and the rotation request written by <code>opamp rotate-keys</code>. An agent that loses its secret store generates a new key pair, which an administrator must approve again on the server.</p>
