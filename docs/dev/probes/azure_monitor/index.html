@@ -2775,6 +2775,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -5379,6 +5396,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -5684,10 +5718,15 @@
 </tbody>
 </table>
 <p>The secret is taken from the first of these that is set: <code>client_secret</code>, <code>client_secret_file</code>, <code>SENHUB_AZURE_CLIENT_SECRET</code>, <code>SENHUB_AZURE_CLIENT_SECRET_FILE</code>. A secret file that cannot be read is an error, not a fallback. The variables are read when the probe is configured, so changing them needs a restart.</p>
+<h4 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h4>
+<p><code>auth</code> defaults to <code>client_secret</code> (the client secret described above). <code>auth: certificate</code> signs in with the app registration's certificate. <code>certificate_file</code> is a PEM file holding the certificate and its unencrypted RSA private key, or set <code>certificate_key_file</code> for a separate key. Convert a .pfx with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
+</code></pre></div>
+<p><code>auth: managed_identity</code> uses the identity of the Azure VM the agent runs on; set <code>client_id</code> only for a user-assigned identity. The two methods need no secret, and mixing their settings is refused.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:7a359e23a8079f1832fe1137ef1a8f8dcd4df1156c96e0e8b7489082f88089f1 -->
+<!-- sha256:4d366331207909384a8533f06be9919d9f23240004cf87959aeeca1b73b1db08 -->
 
 <table>
 <thead>
@@ -5703,25 +5742,43 @@
 <td><code>tenant_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent</td>
+<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent; not needed with auth: managed_identity</td>
 </tr>
 <tr>
 <td><code>client_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set</td>
+<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set; with auth: managed_identity, the client ID of a user-assigned identity (empty for the system-assigned one)</td>
 </tr>
 <tr>
 <td><code>client_secret</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
+<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order; with auth: client_secret (the default) only. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
 </tr>
 <tr>
 <td><code>client_secret_file</code></td>
 <td>No</td>
 <td>-</td>
 <td>File holding the client secret; read when the probe is configured. Used when client_secret is not set</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>No</td>
+<td><code>client_secret</code></td>
+<td>How the probe authenticates to Entra ID: client_secret (default), certificate (an app registration certificate, certificate_file), or managed_identity (the identity of the Azure VM the agent runs on; client_id then names a user-assigned identity, empty for the system-assigned one). One of <code>client_secret</code>, <code>certificate</code>, <code>managed_identity</code></td>
+</tr>
+<tr>
+<td><code>certificate_file</code></td>
+<td>If <code>auth</code> is <code>certificate</code></td>
+<td>-</td>
+<td>PEM file holding the app registration's certificate and its unencrypted RSA private key, read when the probe is configured. With auth: certificate. A .pfx must be converted to PEM first</td>
+</tr>
+<tr>
+<td><code>certificate_key_file</code></td>
+<td>No</td>
+<td>-</td>
+<td>PEM file holding the private key, when certificate_file holds only the certificate</td>
 </tr>
 <tr>
 <td><code>subscription_ids</code></td>
@@ -5910,11 +5967,11 @@
 <p><code>resources</code> entries must be full ARM ids (<code>/subscriptions/.../resourceGroups/.../providers/...</code>); anything else is refused when the probe is configured.</p>
 <h3 id="choosing-metrics">Choosing metrics<a class="headerlink" href="#choosing-metrics" title="Permanent link">&para;</a></h3>
 <p>By default every metric of every resource is read, except those that require a dimension. To narrow one type, or to split chosen metrics by a dimension:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">    </span><span class="nt">metrics</span><span class="p">:</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Microsoft.Storage/storageAccounts</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="nt">names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Transactions</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="nt">dimension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResponseType</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="nt">dimension_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Success</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ServerTimeoutError</span><span class="p p-Indicator">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="nt">metrics</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Microsoft.Storage/storageAccounts</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="nt">names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Transactions</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">        </span><span class="nt">dimension</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ResponseType</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="nt">dimension_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Success</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ServerTimeoutError</span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <p>The dimension value is published as the attribute <code>azure.monitor.dimension.&lt;dimension in snake_case&gt;</code>.</p>
 <h3 id="which-value-is-published">Which value is published<a class="headerlink" href="#which-value-is-published" title="Permanent link">&para;</a></h3>
@@ -6233,17 +6290,17 @@
 </table>
 <h2 id="keeping-the-channels-of-a-senhub-platform-sensor-prtg">Keeping the channels of a SenHub platform sensor (PRTG)<a class="headerlink" href="#keeping-the-channels-of-a-senhub-platform-sensor-prtg" title="Permanent link">&para;</a></h2>
 <p>PRTG knows a channel by its name: a channel that comes back under another name loses its history and its thresholds. To move a resource from the SenHub platform's <strong>Azure Resources</strong> or <strong>Azure Filtered Metrics</strong> sensor to the agent without that loss, give the resource its own probe instance with <code>legacy_channels: true</code>. The instance then publishes the channels the platform sensor published, under the same names, byte for byte.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure-webapp-orders</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_monitor</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="s">"00000000-0000-0000-0000-000000000000"</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="s">"11111111-1111-1111-1111-111111111111"</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">client_secret</span><span class="p">:</span><span class="w"> </span><span class="s">"${secret:azmon.client_secret}"</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nt">subscription_ids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"22222222-2222-2222-2222-222222222222"</span><span class="p p-Indicator">]</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop/providers/Microsoft.Web/sites/orders</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">legacy_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">max_metrics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure-webapp-orders</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_monitor</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">params</span><span class="p">:</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">tenant_id</span><span class="p">:</span><span class="w"> </span><span class="s">"00000000-0000-0000-0000-000000000000"</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">client_id</span><span class="p">:</span><span class="w"> </span><span class="s">"11111111-1111-1111-1111-111111111111"</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">client_secret</span><span class="p">:</span><span class="w"> </span><span class="s">"${secret:azmon.client_secret}"</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">subscription_ids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"22222222-2222-2222-2222-222222222222"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop/providers/Microsoft.Web/sites/orders</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">legacy_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">max_metrics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 </code></pre></div>
 <p>Point the existing PRTG sensor at <code>/api/{agentkey}/prtg/metrics/azure-webapp-orders</code>; the push output names the channels the same way.</p>
 <p><strong>The rules</strong>, as the platform applied them:</p>
@@ -6305,8 +6362,8 @@
 <p>If nothing is discovered, check that the role is assigned to the app registration's <strong>service principal</strong> at the scope of the subscription, and that the subscription IDs are the ones the identity can read. When <code>max_resources</code> truncates the list, the log says how many resources were left out.</p>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/azmon"</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/azmon"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/azmon"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/azmon"</span>
 </code></pre></div>
 <p>The number of series follows the number of resources and of metrics per resource: bound the scope with <code>discovery</code> and <code>metrics</code> before widening it.</p>
 

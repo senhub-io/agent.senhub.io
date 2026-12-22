@@ -2796,6 +2796,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5400,6 +5417,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5591,7 +5625,7 @@
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:594aa2781c62f1c4a058e376decf87f8d97bd1fa6b3ba1921b42a0a1ea40c2cb -->
+<!-- sha256:494f0d962f96b6ac81baf55bfabd94974d737becc9c1d5607ceaba25f19170a8 -->
 
 <table>
 <thead>
@@ -5607,25 +5641,43 @@
 <td><code>tenant_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent</td>
+<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent; not needed with auth: managed_identity</td>
 </tr>
 <tr>
 <td><code>client_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set for every Azure probe of the agent</td>
+<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set for every Azure probe of the agent; with auth: managed_identity, the client ID of a user-assigned identity (empty for the system-assigned one)</td>
 </tr>
 <tr>
 <td><code>client_secret</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order of precedence. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
+<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order of precedence; with auth: client_secret (the default) only. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
 </tr>
 <tr>
 <td><code>client_secret_file</code></td>
 <td>No</td>
 <td>-</td>
 <td>File holding the client secret (a mounted secret, for example); read when the probe is configured. Used when client_secret is not set</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>No</td>
+<td><code>client_secret</code></td>
+<td>How the probe authenticates to Entra ID: client_secret (default), certificate (an app registration certificate, certificate_file), or managed_identity (the identity of the Azure VM the agent runs on; client_id then names a user-assigned identity, empty for the system-assigned one). One of <code>client_secret</code>, <code>certificate</code>, <code>managed_identity</code></td>
+</tr>
+<tr>
+<td><code>certificate_file</code></td>
+<td>If <code>auth</code> is <code>certificate</code></td>
+<td>-</td>
+<td>PEM file holding the app registration's certificate and its unencrypted RSA private key, read when the probe is configured. With auth: certificate. A .pfx must be converted to PEM first</td>
+</tr>
+<tr>
+<td><code>certificate_key_file</code></td>
+<td>No</td>
+<td>-</td>
+<td>PEM file holding the private key, when certificate_file holds only the certificate</td>
 </tr>
 <tr>
 <td><code>subscription_id</code></td>
@@ -6029,11 +6081,16 @@ ten minutes: that is normal.</p>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">azure_container_app_jobs</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">discovery</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
 </code></pre></div>
+<h4 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h4>
+<p><code>auth</code> defaults to <code>client_secret</code>, the client secret described above. <code>auth: certificate</code> signs in with the app registration's certificate. <code>certificate_file</code> is a PEM file holding the certificate and its unencrypted RSA private key, or set <code>certificate_key_file</code> for a separate key. Convert a .pfx with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
+</code></pre></div>
+<p><code>auth: managed_identity</code> uses the identity of the Azure VM the agent runs on; set <code>client_id</code> only for a user-assigned identity. The two methods need no secret, and mixing their settings is refused.</p>
 <h3 id="checking-the-setup">Checking the setup<a class="headerlink" href="#checking-the-setup" title="Permanent link">&para;</a></h3>
 <p><code>senhub-agent check azure</code> (in the <code>senhub-agent</code> edition only, like the Azure probes) verifies, without changing anything, that the credentials of the configured Azure probes (<code>azure_container_apps</code> and <code>azure_container_app_jobs</code>) can do what the probes need. It prints one verdict per line and never prints a secret. It reads the installed configuration and the sealed secrets it references, so run it with <code>sudo</code> (or as the agent's service account) on Linux, and from an administrator prompt on Windows.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w">               </span><span class="c1"># every enabled Azure probe in the installed configuration</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>--probe<span class="w"> </span>caj<span class="w">   </span><span class="c1"># one probe, by name</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>/path/to/agent.yaml
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w">               </span><span class="c1"># every enabled Azure probe in the installed configuration</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>--probe<span class="w"> </span>caj<span class="w">   </span><span class="c1"># one probe, by name</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>senhub-agent<span class="w"> </span>check<span class="w"> </span>azure<span class="w"> </span>/path/to/agent.yaml
 </code></pre></div>
 <p>For each probe it checks, in order:</p>
 <table>

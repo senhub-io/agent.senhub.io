@@ -2831,6 +2831,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -5351,6 +5368,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Shared credentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -5732,10 +5766,16 @@
 </tbody>
 </table>
 <p>The secret is taken from the first of these that is set: <code>client_secret</code>, <code>client_secret_file</code>, <code>SENHUB_AZURE_CLIENT_SECRET</code>, <code>SENHUB_AZURE_CLIENT_SECRET_FILE</code>. A secret file that cannot be read is an error, not a fallback. The variables are read when the probe is configured, so changing them needs a restart. This probe needs no subscription.</p>
+<h4 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h4>
+<p><code>auth</code> defaults to <code>client_secret</code> (the client secret described above).</p>
+<p><code>auth: certificate</code> signs in with the app registration's certificate. <code>certificate_file</code> is a PEM file holding the certificate and its unencrypted RSA private key, or set <code>certificate_key_file</code> for a separate key. Convert a .pfx with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>openssl<span class="w"> </span>pkcs12<span class="w"> </span>-in<span class="w"> </span>cert.pfx<span class="w"> </span>-out<span class="w"> </span>cert.pem<span class="w"> </span>-nodes
+</code></pre></div>
+<p><code>auth: managed_identity</code> uses the identity of the Azure VM the agent runs on; set <code>client_id</code> only for a user-assigned identity. The two methods need no secret, and mixing their settings is refused.</p>
 <h2 id="configuration-parameters">Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Permanent link">&para;</a></h2>
 <!-- schema:params:start -->
 <!-- Generated from the probe's schema. Run `make docs-params` after changing it. -->
-<!-- sha256:3e8efbaa2ab9cb19e73962e7851721fe4e0eeeba37c9d26b575d875a9e1c4389 -->
+<!-- sha256:9feab66183ccd652fba3e62cfcba62e5a03fbe5390af39494d781504d6c7c631 -->
 
 <table>
 <thead>
@@ -5751,25 +5791,43 @@
 <td><code>tenant_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent</td>
+<td>Entra ID tenant (directory) ID; required unless SENHUB_AZURE_TENANT_ID is set for every Azure probe of the agent; not needed with auth: managed_identity</td>
 </tr>
 <tr>
 <td><code>client_id</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set for every Azure probe of the agent</td>
+<td>Application (client) ID of the app registration; required unless SENHUB_AZURE_CLIENT_ID is set for every Azure probe of the agent; with auth: managed_identity, the client ID of a user-assigned identity (empty for the system-assigned one)</td>
 </tr>
 <tr>
 <td><code>client_secret</code></td>
 <td>In practice</td>
 <td>-</td>
-<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order of precedence. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
+<td>Client secret of the app registration; one of client_secret, client_secret_file, SENHUB_AZURE_CLIENT_SECRET or SENHUB_AZURE_CLIENT_SECRET_FILE is required, in that order of precedence; with auth: client_secret (the default) only. A secret: reference it with <code>${secret:…}</code>, <code>${env:…}</code> or <code>${file:…}</code> rather than writing it in the file</td>
 </tr>
 <tr>
 <td><code>client_secret_file</code></td>
 <td>No</td>
 <td>-</td>
 <td>File holding the client secret (a mounted secret, for example); read when the probe is configured. Used when client_secret is not set</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>No</td>
+<td><code>client_secret</code></td>
+<td>How the probe authenticates to Entra ID: client_secret (default), certificate (an app registration certificate, certificate_file), or managed_identity (the identity of the Azure VM the agent runs on; client_id then names a user-assigned identity, empty for the system-assigned one). One of <code>client_secret</code>, <code>certificate</code>, <code>managed_identity</code></td>
+</tr>
+<tr>
+<td><code>certificate_file</code></td>
+<td>If <code>auth</code> is <code>certificate</code></td>
+<td>-</td>
+<td>PEM file holding the app registration's certificate and its unencrypted RSA private key, read when the probe is configured. With auth: certificate. A .pfx must be converted to PEM first</td>
+</tr>
+<tr>
+<td><code>certificate_key_file</code></td>
+<td>No</td>
+<td>-</td>
+<td>PEM file holding the private key, when certificate_file holds only the certificate</td>
 </tr>
 <tr>
 <td><code>modules</code></td>
@@ -6125,8 +6183,8 @@
 </ul>
 <h2 id="outputs">Outputs<a class="headerlink" href="#outputs" title="Permanent link">&para;</a></h2>
 <p>The metrics are available through every configured output. For PRTG and Nagios, query the probe by its configured <code>name</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/entra-prod"</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/entra-prod"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/prtg/metrics/entra-prod"</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>curl<span class="w"> </span><span class="s2">"http://localhost:8080/api/{agentkey}/nagios/metrics/entra-prod"</span>
 </code></pre></div>
 <p>This probe publishes no entities: the metrics carry the tenant.</p>
 
