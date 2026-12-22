@@ -1159,6 +1159,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#adopting-a-local-output-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopting a local output (v2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#detaching-an-adopted-element-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1166,6 +1177,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Detaching an adopted element (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#listening-parameters-of-a-detached-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listening parameters of a detached output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5502,6 +5530,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#adopting-a-local-output-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adopting a local output (v2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#detaching-an-adopted-element-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5509,6 +5548,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Detaching an adopted element (v2)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#listening-parameters-of-a-detached-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listening parameters of a detached output
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5752,7 +5808,7 @@
 <tr>
 <td><code>opamp.remote_actions</code></td>
 <td>every action except <code>detach</code></td>
-<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning. <code>detach</code> has no effect in this version.</td>
+<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning.</td>
 </tr>
 </tbody>
 </table>
@@ -5779,7 +5835,7 @@
 <p>The overlay may change only a limited set of settings. In v1 it can enable or disable a local probe, set its interval from 10 to 3600 seconds, set the log level, and switch entities. In v2 it can also define whole managed probes from the server, adopt a local probe, deliver sealed secrets to managed probes, and pause the agent's own auto-update.</p>
 <p>The local file wins. A probe disabled locally stays disabled. Every change is verified before use: an ed25519 signature by a pinned key, the tenant, the agent, and a strictly increasing revision. A verified change is applied by a reload. It is confirmed when the probes start; otherwise it is reverted to the previous overlay. An empty overlay brings the agent back to its local configuration. The local files on disk are never modified.</p>
 <h2 id="managed-probes-v2">Managed probes (v2)<a class="headerlink" href="#managed-probes-v2" title="Permanent link">&para;</a></h2>
-<p>The agent publishes its catalogue of probe types and parameters. The server can only create types in that catalogue. <code>exec</code> is never in the catalogue unless the operator lists it in <code>opamp.overlay.managed_probe_types</code>. When that list is set, only its types can be managed. Managed outputs are not supported in this version.</p>
+<p>The agent publishes its catalogue of probe types and parameters. The server can only create types in that catalogue. <code>exec</code> is never in the catalogue unless the operator lists it in <code>opamp.overlay.managed_probe_types</code>. When that list is set, only its types can be managed. Managed outputs are described below.</p>
 <h2 id="catalogue-v2">Catalogue v2<a class="headerlink" href="#catalogue-v2" title="Permanent link">&para;</a></h2>
 <p>The agent announces <code>io.senhub.catalog/v2</code> beside <code>io.senhub.catalog/v1</code> and sends both catalogue messages. v1 keeps its shape for fleet servers that do not read v2: each parameter with its type, and whether it is required or secret.</p>
 <p>v2 carries the description the local console renders its forms from, so a fleet server can draw the same forms:</p>
@@ -5939,6 +5995,23 @@
 </ul>
 <p>An adopting probe sets its interval with the <code>interval</code> field, not as a parameter.</p>
 <p>On restart, the stored overlay is verified again like any other overlay, and the agent checks again that the local probe still allows the adoption. If it no longer does (for example the probe was disabled, renamed or changed type in the file), the adoption is not applied, the agent logs <code>OpAMP adoption not applied: the local probe no longer allows it</code>, and the local probe runs as written.</p>
+<h2 id="adopting-a-local-output-v2">Adopting a local output (v2)<a class="headerlink" href="#adopting-a-local-output-v2" title="Permanent link">&para;</a></h2>
+<p>Adoption lets the server take over an output that is already defined locally. The local file is not modified. Withdrawing the overlay or disabling OpAMP brings the local output back as it was written.</p>
+<p>The agent announces <code>io.senhub.adopt/v2</code> beside <code>adopt/v1</code>. Under it, a server may put <code>adopts</code> on an element of <code>managed_outputs</code>. The element names the local output and keeps its type. Adoption with <code>adopt/v1</code> stays for probes, and an older agent never receives an output adoption.</p>
+<p>The agent reports its local outputs in the effective configuration under <code>senhub.local_outputs</code>: <code>status</code>, <code>truncated</code> and <code>outputs</code>. Each output has <code>name</code>, its key in the <code>strategies.d</code> file, which is its type for a local output, plus <code>type</code>, <code>enabled</code>, <code>env_defined</code>, <code>hash</code>, masked <code>params</code>, <code>target_params</code>, <code>local_secret_params</code>, <code>file</code> and <code>file_probes</code>. The hash is its own fingerprint, separate from the probes'. <code>file_probes</code> is the number of outputs the file defines. The report is capped at 200 outputs.</p>
+<p>The overlay merges key by key. A list or a block is replaced whole. Empty parameters keep the local values.</p>
+<p>What an overlay may change is declared in each output's catalogue entry. Anything else is refused by default:</p>
+<ul>
+<li><code>adopt_overridable</code> parameters cover delivery tuning: cadence, timeouts, batch and buffer sizes, retries and compression. They may change while the output keeps a local secret.</li>
+<li><code>destination</code> parameters cover endpoints at any depth, headers, TLS and verification, protocol and tenant. They may change only when every local secret is replaced by a sealed one.</li>
+<li><code>inbound</code> parameters cover the listener of the http output, the Zabbix passive listener and the admin key. These parameters, and those naming a file or directory on the host, stay under the control of the local file. An adoption may repeat the local value. A different value is refused at load (<code>param_file_only</code>), and the element is inert. While the adopting element is disabled, they are not checked because nothing listens. The local file is the reference again when the element is enabled.</li>
+<li>A secret is accepted only when sealed (<code>secret_not_sealed</code> otherwise).</li>
+</ul>
+<p>The agent runs one output per type. A second element of a type already configured, locally or in the overlay, is refused with <code>output_singleton</code>. An output element may carry the name of a probe. The two name spaces are separate.</p>
+<p>With <code>enabled: false</code>, the output is not instantiated. It opens no connection and replays nothing. Its OTLP disk queue stays on disk. The agent does not replay it while the output is disabled and never wipes it. Items past <code>*_queue_max_age</code> are purged when the output starts again, before any replay.</p>
+<p>A disabled element is exempt from <code>allowed_destinations</code>. An element without <code>enabled</code>, or with <code>enabled: true</code>, is checked. The last output cannot be disabled: the configuration needs at least one output. If the overlay tries it, the overlay is reverted as <code>invalid</code>.</p>
+<p>An adoption that the local files no longer allow at load is not applied. The agent logs <code>OpAMP managed output not applied: the local configuration does not allow it</code>. The output is listed in <code>inert_outputs</code> of <code>senhub.overlay.applied</code>. The existing <code>inert</code> list stays for probes.</p>
+<p>An adopting element identical to the one in the overlay in force never makes a later revision fail because its local file has changed since. If the file was removed, now holds another type, or points at another destination while it keeps a local secret, the element is inert. The local value is kept, and the rest of the revision applies. A new or changed element is still refused with <code>adopt_target_missing</code>, <code>adopt_type_mismatch</code> or <code>adopt_retarget_with_local_secret</code>.</p>
 <h2 id="detaching-an-adopted-element-v2">Detaching an adopted element (v2)<a class="headerlink" href="#detaching-an-adopted-element-v2" title="Permanent link">&para;</a></h2>
 <p>Adoption keeps the local file as the base. Detaching goes one step further: the server becomes the only owner of a probe or an output. It sends, in a signed overlay revision, a managed element with the same name and <code>detach: true</code>, without <code>adopts</code>.</p>
 <p>When it applies that revision, the agent renames the local file to <code>&lt;file&gt;.detached</code> in the same directory, <code>probes.d</code> or <code>strategies.d</code>. It never deletes the file, then runs the element from the managed definition alone. The revision is put in force, the file is renamed, and the configuration is reloaded once. If the reload fails or the managed probe does not start, the file is renamed back and the revision is refused.</p>
@@ -5946,10 +6019,12 @@
 <p>The agent announces the capability <code>io.senhub.element-detach/v1</code> only when <code>opamp.remote_actions</code> lists <code>detach</code>. Detach is not in the default list. Without it, a revision carrying <code>detach: true</code> is refused with <code>schema</code>.</p>
 <p>The agent checks these refusals when it applies the revision, even if the server checked first:</p>
 <ul>
-<li><code>detach_not_possible:&lt;name&gt;</code>: the configuration is monolithic, the element is written in <code>agent.yaml</code>, it is defined by environment variables, or no local element has that name.</li>
+<li><code>detach_not_possible:&lt;name&gt;</code>: the configuration is monolithic, the element is written in <code>agent.yaml</code>, it is defined by environment variables, no local element has that name, or the element has another type.</li>
 <li><code>detach_shared_file:&lt;file&gt;</code>: the file defines several elements, such as several probes in <code>probes.d</code> or several outputs in <code>strategies.d</code>. A file set aside always holds exactly one element. Split it first, one element per file, as <code>agent config migrate</code> writes them.</li>
-<li><code>detach_incomplete:&lt;param&gt;</code>: a local parameter that holds a secret is not replaced by a fleet secret, <code>{"secret":"&lt;name&gt;"}</code>, in the managed element.</li>
+<li><code>detach_incomplete:&lt;param&gt;</code>: an output with <code>enabled: true</code> or no <code>enabled</code> value does not carry every secret of its local file as a sealed fleet secret, <code>{"secret":"&lt;name&gt;"}</code>. This applies at detach and whenever the output is enabled or changed, with or without <code>detach</code>. Nothing changes on the host. An output detached with <code>enabled: false</code> may omit these secrets. Probes still need every secret at detach.</li>
 <li><code>detach_not_writable:&lt;dir&gt;</code>: the agent cannot create and rename a file in <code>probes.d</code> or <code>strategies.d</code>, for example on a read-only mount or in a container image. On a host installed from the Debian or RPM package, the service may rename in <code>/etc/senhub-agent/probes.d</code>.</li>
+<li><code>param_file_only:&lt;name&gt;</code>: a detached output changes a listening or file-only parameter. See below.</li>
+<li><code>detach_already_set_aside:&lt;name&gt;</code>: a local file for that output runs again and an earlier <code>.detached</code> file of the same output still exists. Nothing is renamed. To keep the new file, delete the old <code>.detached</code> file and detach again. To go back to the old one, remove the new file and the managed element, then reattach. A reattach alone is refused with <code>reattach_name_taken</code> while the new file exists.</li>
 </ul>
 <p>An output read by a poller, the HTTP output that PRTG, Nagios or Prometheus read, <code>mode: pull</code> in the catalogue, is only detached when the operator confirms on the server that the poller loses it. A managed output with <code>enabled: false</code> is not started at all: it opens no connection and is exempt from <code>allowed_destinations</code>, detached or not. An OTLP output's disk queue is kept until its maximum age. It is never replayed while the output is disabled and never wiped by the detach.</p>
 <p>If the overlay is withdrawn, the element leaves it, or the licence no longer covers its type, the agent does not put the file back by itself. The element stops, and its health component, <code>probe:&lt;name&gt;</code> or <code>output:&lt;name&gt;</code>, reports <code>detached_orphan</code>.</p>
@@ -5963,6 +6038,18 @@
 <p>A bare <code>detach</code> message is refused. A detach always comes with a signed revision.</p>
 <p>In the local report, each entry of <code>senhub.local_probes</code> now gives <code>file</code>, the file that defines the probe relative to the configuration directory, and <code>file_probes</code>, how many probes that file defines. The report has a <code>detached</code> list, and <code>senhub.local_outputs</code> carries the <code>detached</code> list of outputs. Each entry is <code>{name, type, file, at}</code>. <code>file</code> is the <code>.detached</code> file relative to the configuration directory. <code>at</code> is the time of the rename by the agent in UTC, RFC 3339, and is left out when unknown, for example for a file renamed by hand. A <code>.detached</code> file that cannot be read gives an entry containing only <code>file</code> and <code>reason: "unreadable"</code>.</p>
 <p>No parameter is reported. These fields stay outside the fingerprints of the local probes, so detaching does not change the fingerprint of the others. A file renamed by hand to <code>.detached</code> is listed the same way and can be put back with a reattach. The loader does not read <code>*.detached</code> files.</p>
+<h3 id="listening-parameters-of-a-detached-output">Listening parameters of a detached output<a class="headerlink" href="#listening-parameters-of-a-detached-output" title="Permanent link">&para;</a></h3>
+<p>The local file set aside keeps the last word on the listening address, port, admin key, console and host paths of a detached output. The rules are:</p>
+<ul>
+<li>When the output is detached, even disabled, each such parameter the element carries must equal its value in the local file. A disabled element may leave some out. To add one later, remove the element from the overlay, then add it again. A disabled element may also leave out the admin key. If carried, it is sealed.</li>
+<li>Afterwards, changing, adding or removing one of them is refused, whether the output is enabled or not.</li>
+<li>To start the output, or to change anything in an output that runs, the <code>.detached</code> file must be readable. The element must carry every such parameter that the file holds, with the same value. Neither may hold an admin key, a console block or another file-only parameter. To use those, reattach the output.</li>
+<li>An element identical to the one in force always passes. An output already running keeps running after a restart even if the <code>.detached</code> file was edited or deleted since.</li>
+<li>An element removed from the overlay and added again is new. Another name, or leaving out <code>detach</code>, does not avoid the check while the <code>.detached</code> file exists.</li>
+<li>If a new file for a detached output is written in <code>strategies.d</code>, that file runs and the managed element is inert. The managed element is listed in <code>inert_outputs</code>. The agent never sets this file aside on its own. A revision that leaves the element unchanged still applies. To hand control back to the server, adopt the output. The adoption is compared with the new file.</li>
+</ul>
+<p>The agent adds an <code>admin_key</code> to an HTTP output that has none when it starts. Detach the output while it is disabled. The key need not be sent then. A detached HTTP output whose file holds an admin key is refused with <code>param_file_only</code> when enabled. Reattach it to run it.</p>
+<p>The refusal is <code>param_file_only:&lt;name&gt;</code>, with the name of the element. The agent log gives the parameter. Values are compared as written: a value written with <code>${env:...}</code> in the file never equals a literal one.</p>
 <h2 id="sealed-secrets-v2">Sealed secrets (v2)<a class="headerlink" href="#sealed-secrets-v2" title="Permanent link">&para;</a></h2>
 <p>A managed probe often needs a password or a token. The server never sends it in clear: it seals it for your agent.</p>
 <ol>
@@ -6076,6 +6163,7 @@
 </ul>
 <p>When only these times change, the agent sends its health at most every five minutes, so a fleet of agents adds one message per agent every five minutes, not one per collection.</p>
 <p>A target that is down does not make the probe unhealthy: the agent still runs it and reports the outage as data (<code>up = 0</code>, <code>senhub.probe.check.result</code>). <code>target_down</code> comes from probes that publish <code>senhub.probe.check.result</code>: active checks, databases, brokers and application probes. An output is <code>running</code>, <code>degraded</code> while its exports fail, or <code>failed</code> when it could not start.</p>
+<p>Each output is a component <code>output:&lt;name&gt;</code>. A singleton output named other than its type also answers under <code>output:&lt;type&gt;</code> for one transition version. A disabled output has status <code>disabled</code> and stays healthy. An output with a disk queue (OTLP) has a child <code>queued</code>. Its status is the number of items waiting, as text. Its status time is when the oldest item was queued.</p>
 <h2 id="restart-requested-by-the-server">Restart requested by the server<a class="headerlink" href="#restart-requested-by-the-server" title="Permanent link">&para;</a></h2>
 <p>The agent announces <code>AcceptsRestartCommand</code> when <code>opamp.remote_actions</code> permits <code>restart</code>, which it does by default. Without <code>restart</code> in the list, the capability is not announced, and a restart command that arrives anyway is refused with the reason <code>not permitted by opamp.remote_actions</code>. When a server sends the restart command, the agent stops as a service stop would and exits, and the service manager starts it again: systemd through the unit's <code>Restart=always</code> on Linux, the service recovery action on Windows, which the agent sets at every start. The server sees the success when the agent reconnects with a new start time.</p>
 <p>The agent refuses the command, and keeps running, when:</p>
@@ -6281,11 +6369,11 @@
 </tr>
 <tr>
 <td><code>adopt_target_missing:&lt;probe&gt;</code></td>
-<td>The overlay adopts a probe that does not exist in the local file (v2).</td>
+<td>The overlay adopts a probe or output that does not exist in the local file (v2).</td>
 </tr>
 <tr>
 <td><code>adopt_type_mismatch:&lt;probe&gt;</code></td>
-<td>The adopting probe has another type than the local probe (v2).</td>
+<td>The adopting probe or output has a different type from the local one (v2).</td>
 </tr>
 <tr>
 <td><code>adopt_env_defined:&lt;probe&gt;</code></td>
@@ -6296,12 +6384,32 @@
 <td>The adoption changes the target of a probe that holds a local secret the overlay does not replace (v2).</td>
 </tr>
 <tr>
+<td><code>output_singleton</code></td>
+<td>A second output of a type already configured, locally or in the overlay, is refused (v2).</td>
+</tr>
+<tr>
+<td><code>param_file_only</code></td>
+<td>An adopting or managed output sets a parameter only the local file may change: it is inert (v2). <code>param_file_only:&lt;output&gt;</code> refuses the revision for a detached output. See <a href="#listening-parameters-of-a-detached-output">Listening parameters of a detached output</a>.</td>
+</tr>
+<tr>
+<td><code>detach_already_set_aside:&lt;output&gt;</code></td>
+<td>A local file for that output runs again and an earlier <code>.detached</code> file still exists. See <a href="#detaching-an-adopted-element-v2">Detaching an adopted element (v2)</a>.</td>
+</tr>
+<tr>
+<td><code>secret_not_sealed</code></td>
+<td>The core refuses an unsealed secret at load; the element is then inert (v2).</td>
+</tr>
+<tr>
+<td><code>adopt_retarget_with_local_secret:&lt;output&gt;</code></td>
+<td>The output adoption changes a destination while the local output keeps a secret the overlay does not replace (v2).</td>
+</tr>
+<tr>
 <td><code>name_conflict</code></td>
 <td>A managed probe has the name of a local probe (v2).</td>
 </tr>
 <tr>
 <td><code>param_invalid</code></td>
-<td>A managed probe or output has a type absent from the catalogue, an unknown parameter or a parameter of the wrong type (v2). Every managed output is refused this way in this version.</td>
+<td>A managed probe or output has a type absent from the catalogue, an unknown parameter or a parameter of the wrong type (v2).</td>
 </tr>
 <tr>
 <td><code>type_not_licensed</code></td>
