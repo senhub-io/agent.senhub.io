@@ -6711,7 +6711,7 @@
 </code></pre></div>
 <p>The command writes a new random <code>agent.key</code> (and a new <code>admin_key</code> with <code>--admin-key</code>) and prints the new key and <code>service.instance.id</code>. The old key is never printed. Run it on the copy only; the original machine keeps its key. Then:</p>
 <ol>
-<li>Restart the service; it seals the new key at start.</li>
+<li>Restart the service; it seals the new key at start. Until then, the running agent keeps the old key, whereas a new <code>admin_key</code> is served at once.</li>
 <li>Update the PRTG sensor URLs that carry the old agent key.</li>
 <li>Have a licence bound to this agent (its old key or instance id as subject) re-issued. A customer licence is not affected.</li>
 <li>On a fleet server this is a new agent: enrol it with a token, and revoke or clear the record the copy used.</li>

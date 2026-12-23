@@ -7439,6 +7439,7 @@ storage but <code>http</code>.</p>
 <li>Modifying storage configuration (port, endpoints, TLS)</li>
 <li>Adding or removing custom tags</li>
 </ul>
+<p><strong>The agent key is the exception.</strong> The agent applies every other configuration file change within seconds. Until the service restarts, it keeps its startup key for PRTG, Nagios and Prometheus access, licence checks, fleet server identity and telemetry, while other simultaneous changes are applied and one warning is logged. Restoring the old key before the restart leaves nothing to do.</p>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>
 <h3 id="core-offer">Core offer<a class="headerlink" href="#core-offer" title="Permanent link">&para;</a></h3>
 <p>Without a license the agent runs every Core probe: the whole universal collection — OS/host, logs, network checks, and the application, database and broker probes (MySQL, PostgreSQL, Redis, Kafka, Docker, and more). Each page of the <a href="../probes/">probe catalog</a> shows a Core/Enterprise tier badge. Only the Enterprise probes (deep vendor integrations) need a license.</p>
