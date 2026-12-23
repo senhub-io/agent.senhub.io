@@ -6029,6 +6029,9 @@
 </ul>
 <p>An adopting probe sets its interval with the <code>interval</code> field, not as a parameter.</p>
 <p>On restart, the stored overlay is verified again like any other overlay, and the agent checks again that the local probe still allows the adoption. If it no longer does (for example the probe was disabled, renamed or changed type in the file), the adoption is not applied, the agent logs <code>OpAMP adoption not applied: the local probe no longer allows it</code>, and the local probe runs as written.</p>
+<p>An adopting probe identical to the one in the overlay in force (name, type, enabled, interval, parameters) never makes a later revision fail because the local file has changed since. If the local probe was removed, renamed, disabled, given another type or another target, or is now defined by the environment, the adoption is inert: the local file decides, a local secret is never sent to another target, the probe is listed in <code>inert</code> of <code>senhub.overlay.applied</code>, and the rest of the revision applies. A new or changed adoption is still refused. The agent announces <code>io.senhub.adopt-unchanged/v1</code> for this; without that capability, any such local edit refuses every later revision.</p>
+<p>A parameter the revision sends replaces the local one whole, blocks included. A new or changed adoption whose block leaves out a secret of the local block is refused with <code>adopt_retarget_with_local_secret:&lt;path&gt;</code>, for example <code>adopt_retarget_with_local_secret:v3.auth_passphrase</code>. A reference such as <code>${env:NAME}</code> counts as a secret.</p>
+<p>A managed probe that adopts nothing cannot take the name of a local probe (<code>name_conflict</code>). If a local probe with its name is written later, the local one runs, the managed one is listed in <code>inert</code>, and later revisions that leave it unchanged still apply. A managed probe with <code>enabled: false</code> is not started, and the agent does not wait for it. The agent also does not wait for a local probe that a <code>probe.enabled</code> operation turns off. Later revisions may keep that operation.</p>
 <h2 id="adopting-a-local-output-v2">Adopting a local output (v2)<a class="headerlink" href="#adopting-a-local-output-v2" title="Permanent link">&para;</a></h2>
 <p>Adoption lets the server take over an output that is already defined locally. The local file is not modified. Withdrawing the overlay or disabling OpAMP brings the local output back as it was written.</p>
 <p>The agent announces <code>io.senhub.adopt/v2</code> beside <code>adopt/v1</code>. Under it, a server may put <code>adopts</code> on an element of <code>managed_outputs</code>. The element names the local output and keeps its type. Adoption with <code>adopt/v1</code> stays for probes, and an older agent never receives an output adoption.</p>
@@ -6042,6 +6045,7 @@
 <li>A secret is accepted only when sealed (<code>secret_not_sealed</code> otherwise). For a header, the refusal names the header, as in <code>secret_not_sealed:headers.Authorization</code>. The same rule applies to the headers of a signal.</li>
 </ul>
 <p>The agent runs one output per type. A second element of a type already configured, locally or in the overlay, is refused with <code>output_singleton</code>. An output element may carry the name of a probe. The two name spaces are separate.</p>
+<p>A managed output that adopts nothing and is not detached is refused when it is new or changed and a local output has its name (<code>name_conflict</code>) or its type (<code>output_singleton</code>). If such a local output is written later, the local one runs. The managed one is not started, sends nothing and is listed in <code>inert_outputs</code>. Later revisions that leave it unchanged still apply, and the overlay is kept at restart. It starts again at the first reload after the local file is removed. Two elements of one type in the overlay are always refused.</p>
 <p>With <code>enabled: false</code>, the output is not instantiated. It opens no connection and replays nothing. Its OTLP disk queue stays on disk. The agent does not replay it while the output is disabled and never wipes it. Items past <code>*_queue_max_age</code> are purged when the output starts again, before any replay.</p>
 <p>A disabled element is exempt from <code>allowed_destinations</code>. An element without <code>enabled</code>, or with <code>enabled: true</code>, is checked. The last output cannot be disabled: the configuration needs at least one output. If the overlay tries it, the overlay is reverted as <code>invalid</code>.</p>
 <p>An adoption that the local files no longer allow at load is not applied. The agent logs <code>OpAMP managed output not applied: the local configuration does not allow it</code>. The output is listed in <code>inert_outputs</code> of <code>senhub.overlay.applied</code>. The existing <code>inert</code> list stays for probes.</p>
@@ -6049,16 +6053,16 @@
 <h2 id="detaching-an-adopted-element-v2">Detaching an adopted element (v2)<a class="headerlink" href="#detaching-an-adopted-element-v2" title="Permanent link">&para;</a></h2>
 <p>Adoption keeps the local file as the base. Detaching goes one step further: the server becomes the only owner of a probe or an output. It sends, in a signed overlay revision, a managed element with the same name and <code>detach: true</code>, without <code>adopts</code>.</p>
 <p>When it applies that revision, the agent renames the local file to <code>&lt;file&gt;.detached</code> in the same directory, <code>probes.d</code> or <code>strategies.d</code>. It never deletes the file, then runs the element from the managed definition alone. The revision is put in force, the file is renamed, and the configuration is reloaded once. If the reload fails or the managed probe does not start, the file is renamed back and the revision is refused.</p>
-<p>The rename is written to the state file <code>element-detach.json</code> in the agent's state directory before it is done. If the agent stops between the two, it puts the file back at the next start unless the revision went through. A repeated detach of an element already detached changes nothing.</p>
+<p>The rename is written to the state file <code>element-detach.json</code> in the agent's state directory before it is done. If the agent stops between the two, it puts the file back at the next start unless the revision went through. A repeated detach of an element already detached changes nothing. A local file written again for a detached probe is never set aside by an unchanged element. It runs, the managed probe is listed in <code>inert</code>, and to hand control back to the server, adopt the probe.</p>
 <p>The agent announces the capability <code>io.senhub.element-detach/v1</code> only when <code>opamp.remote_actions</code> lists <code>detach</code>. Detach is not in the default list. Without it, a revision carrying <code>detach: true</code> is refused with <code>schema</code>.</p>
 <p>The agent checks these refusals when it applies the revision, even if the server checked first:</p>
 <ul>
-<li><code>detach_not_possible:&lt;name&gt;</code>: the configuration is monolithic, the element is written in <code>agent.yaml</code>, it is defined by environment variables, no local element has that name, or the element has another type.</li>
+<li><code>detach_not_possible:&lt;name&gt;</code>: the configuration is monolithic, the element is written in <code>agent.yaml</code>, it is defined by environment variables, no local element has that name, or the element has another type. It is also returned when an enabled probe carries <code>detach: true</code> and is new or changed, while its <code>.detached</code> file is gone or cannot be read. Without <code>detach</code>, a probe whose <code>.detached</code> file is gone is an ordinary managed probe.</li>
 <li><code>detach_shared_file:&lt;file&gt;</code>: the file defines several elements, such as several probes in <code>probes.d</code> or several outputs in <code>strategies.d</code>. A file set aside always holds exactly one element. Split it first, one element per file, as <code>agent config migrate</code> writes them.</li>
-<li><code>detach_incomplete:&lt;param&gt;</code>: an output with <code>enabled: true</code> or no <code>enabled</code> value does not carry every secret of its local file as a sealed fleet secret, <code>{"secret":"&lt;name&gt;"}</code>. The refusal names the header, for example <code>detach_incomplete:headers.Authorization</code>. This applies at detach and whenever the output is enabled or changed, with or without <code>detach</code>. Nothing changes on the host. An output detached with <code>enabled: false</code> may omit these secrets. Probes still need every secret at detach.</li>
+<li><code>detach_incomplete:&lt;param&gt;</code>: an output with <code>enabled: true</code> or no <code>enabled</code> value, or a probe with <code>enabled: true</code>, does not carry every secret of its local file as a sealed fleet secret, <code>{"secret":"&lt;name&gt;"}</code>. The refusal names the parameter, for example <code>detach_incomplete:headers.Authorization</code>. This applies at detach and whenever the element is enabled or changed, with or without <code>detach</code>. Nothing changes on the host. An element detached with <code>enabled: false</code> may omit these secrets. An element identical to the one in force always passes.</li>
 <li><code>detach_not_writable:&lt;dir&gt;</code>: the agent cannot create and rename a file in <code>probes.d</code> or <code>strategies.d</code>, for example on a read-only mount or in a container image. On a host installed from the Debian or RPM package, the service may rename in <code>/etc/senhub-agent/probes.d</code>.</li>
 <li><code>param_file_only:&lt;name&gt;</code>: a detached output changes a listening or file-only parameter. See below.</li>
-<li><code>detach_already_set_aside:&lt;name&gt;</code>: a local file for that output runs again and an earlier <code>.detached</code> file of the same output still exists. Nothing is renamed. To keep the new file, delete the old <code>.detached</code> file and detach again. To go back to the old one, remove the new file and the managed element, then reattach. A reattach alone is refused with <code>reattach_name_taken</code> while the new file exists.</li>
+<li><code>detach_already_set_aside:&lt;name&gt;</code>: a local file for that probe or output runs again and an earlier <code>.detached</code> file of the same element still exists. Nothing is renamed. To keep the new file, delete the old <code>.detached</code> file and detach again. To go back to the old one, remove the new file and the managed element, then reattach. A reattach alone is refused with <code>reattach_name_taken</code> while the new file exists.</li>
 </ul>
 <p>An output read by a poller, the HTTP output that PRTG, Nagios or Prometheus read, <code>mode: pull</code> in the catalogue, is only detached when the operator confirms on the server that the poller loses it. A managed output with <code>enabled: false</code> is not started at all: it opens no connection and is exempt from <code>allowed_destinations</code>, detached or not. An OTLP output's disk queue is kept until its maximum age. It is never replayed while the output is disabled and never wiped by the detach.</p>
 <p>If the overlay is withdrawn, the element leaves it, or the licence no longer covers its type, the agent does not put the file back by itself. The element stops, and its health component, <code>probe:&lt;name&gt;</code> or <code>output:&lt;name&gt;</code>, reports <code>detached_orphan</code>.</p>
@@ -6431,15 +6435,15 @@
 </tr>
 <tr>
 <td><code>output_singleton</code></td>
-<td>A second output of a type already configured, locally or in the overlay, is refused (v2).</td>
+<td>A new or changed output of a type already configured locally is refused. Two outputs of one type in the overlay are also refused (v2).</td>
 </tr>
 <tr>
 <td><code>param_file_only</code></td>
 <td>An adopting or managed output sets a parameter only the local file may change: it is inert (v2). <code>param_file_only:&lt;output&gt;</code> refuses the revision for a detached output. See <a href="#listening-parameters-of-a-detached-output">Listening parameters of a detached output</a>.</td>
 </tr>
 <tr>
-<td><code>detach_already_set_aside:&lt;output&gt;</code></td>
-<td>A local file for that output runs again and an earlier <code>.detached</code> file still exists. See <a href="#detaching-an-adopted-element-v2">Detaching an adopted element (v2)</a>.</td>
+<td><code>detach_already_set_aside:&lt;name&gt;</code></td>
+<td>A local file for that probe or output runs again and an earlier <code>.detached</code> file still exists. See <a href="#detaching-an-adopted-element-v2">Detaching an adopted element (v2)</a>.</td>
 </tr>
 <tr>
 <td><code>secret_not_sealed</code></td>
@@ -6447,11 +6451,11 @@
 </tr>
 <tr>
 <td><code>adopt_retarget_with_local_secret:&lt;path&gt;</code></td>
-<td>The output adoption changes a parameter that is not <code>adopt_overridable</code> while the local output keeps a secret the overlay does not replace. The path names the kept secret (v2).</td>
+<td>An output adoption changes a parameter that is not <code>adopt_overridable</code> while the local output keeps a secret the overlay does not replace. A probe adoption's block leaves out a local secret. The path names the kept secret (v2).</td>
 </tr>
 <tr>
 <td><code>name_conflict</code></td>
-<td>A managed probe has the name of a local probe (v2).</td>
+<td>A new or changed managed probe or output with the name of a local one is refused (v2).</td>
 </tr>
 <tr>
 <td><code>param_invalid</code></td>
