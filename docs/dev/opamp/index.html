@@ -5842,7 +5842,7 @@
 <tr>
 <td><code>opamp.remote_actions</code></td>
 <td>every action except <code>detach</code></td>
-<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server, and a request for it is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning.</td>
+<td>Actions the agent accepts from the fleet server: <code>restart</code>, <code>diagnostics</code>, <code>probe_test</code>, <code>debug_window</code>, <code>detach</code>. A list replaces the default; <code>[]</code> accepts none. An action left out is not announced to the server. A request for <code>diagnostics</code>, <code>probe_test</code> or <code>debug_window</code> gets no answer, and nothing runs. A <code>restart</code> command that arrives anyway is refused with a reason, and for <code>detach</code> the revision is refused. <code>config check</code> reports an unknown name as an error; the running agent ignores it and logs a warning.</td>
 </tr>
 </tbody>
 </table>
@@ -6233,7 +6233,7 @@
 <li>Requests closer than ten seconds apart are refused (<code>rate_limited</code>); a repeated <code>request_id</code> returns the report already built.</li>
 <li>On Windows, <code>log_tail</code> reads the agent's log file only, not the event log.</li>
 </ul>
-<p>The agent announces the capability when <code>opamp.remote_actions</code> permits <code>diagnostics</code>, which it does by default. Without <code>diagnostics</code> in the list, the capability is not announced, and a request that arrives anyway is answered with an error report, code <code>not_permitted</code>, without any section.</p>
+<p>The agent announces the capability when <code>opamp.remote_actions</code> permits <code>diagnostics</code>, which it does by default. Without <code>diagnostics</code> in the list, the capability is not announced. A request that arrives anyway gets no answer, and nothing runs.</p>
 <h3 id="sample-of-what-the-agent-sends-v2">Sample of what the agent sends (v2)<a class="headerlink" href="#sample-of-what-the-agent-sends-v2" title="Permanent link">&para;</a></h3>
 <p>The agent also announces <code>io.senhub.diagnostics/v2</code>, adding <code>sample</code>: the last points each probe handed to the outputs, letting the fleet server show what the agent sends without a time-series database.</p>
 <ul>
@@ -6243,7 +6243,7 @@
 <li>Each point contains <code>metric</code> (the agent's name), <code>otel_name</code> (its OpenTelemetry name when defined), <code>attributes</code>, <code>value</code>, <code>unit</code>, <code>ts</code>, and <code>outputs</code> (routing destinations). Routing is not delivery proof; <code>health</code> keeps each output's last delivery as <code>last_sent</code>.</li>
 <li>Private tags are omitted; secret-like attribute names become <code>***</code>, and credentials in URL user info, query tokens, and <code>password=</code> pairs are masked. Values are cut at 1 KiB; report masking also applies.</li>
 <li>Over 256 KiB, halve points per probe until the report fits, then remove probes. The section and report are marked <code>truncated</code>. Omission order places <code>sample</code> after <code>doctor</code> and before <code>status</code> and <code>health</code>.</li>
-<li><code>sample</code> requires <code>diagnostics</code> in <code>opamp.remote_actions</code>; without it, neither capability is announced and sample requests get <code>not_permitted</code>.</li>
+<li><code>sample</code> requires <code>diagnostics</code> in <code>opamp.remote_actions</code>; without it, neither capability is announced and sample requests get no answer, and nothing runs.</li>
 </ul>
 <h2 id="probe-test">Probe test<a class="headerlink" href="#probe-test" title="Permanent link">&para;</a></h2>
 <p>A fleet server can ask the agent to test a probe definition before sending it through the custom capability <code>io.senhub.probe-test/v1</code>. The agent runs one collection of the probe and returns what came out.</p>
@@ -6256,7 +6256,7 @@
 <li>The report contains the status (<code>ok</code>, <code>failed</code>, <code>timeout</code>, <code>refused</code>), the duration, the probe's error, the number of points, and a sample of at most 20 points. Each sample point has a name, attributes, value, unit and time. The error and sample are masked as in the diagnostics report. They are also masked with the secret values of the probe that ran. Opened secrets are masked in plain, base64 and URL-escaped forms. These values stay masked in the agent's own log until the collection has fully finished. The report is kept under 256 KiB.</li>
 </ul>
 <p>What a test may change is declared in each probe's catalogue entry. It is refused by default. A test that starts from a local probe may change only the parameters the probe declares test-overridable (filters, include and exclude lists, timeouts, metric selections), plus its secrets sent sealed. Anything else is refused with <code>param_not_overridable</code>. A test never runs with a secret it did not receive sealed. When the test starts from a local probe, every secret of that probe must be sent sealed in the request. This includes secrets from the local file and secrets supplied by the applied overlay. Otherwise, the request is refused with <code>retarget_local_secret</code>. A test that changes the target of a local probe also follows the adoption rule and is refused with <code>retarget_local_secret</code>.</p>
-<p>A complete definition is checked against the parameters the probe declares, at every depth, including blocks and lists. A key the probe does not declare is refused. A parameter that names a file, a directory, a socket or a program on the host is refused at any depth, whatever the spelling of the parameter. This includes a certificate, a CA bundle, a key, a kubeconfig and a socket path. A network path is refused wherever it appears in the definition. This includes a Windows UNC path (<code>\\server\share</code>) with either separator, and an <code>smb:</code> or <code>file:</code> address. These cases are refused with <code>param_not_overridable</code>. From a local probe, a change inside a block follows the same rule and may not change a destination. A probe whose catalogue entry says it can authenticate with credentials of the host (a service-account token, a local socket, integrated authentication, a password file or environment read by its client library) cannot be tested from a complete definition. The request is refused with <code>ambient_credentials</code>. Such a probe can still be tested from its local probe, changing only test-overridable parameters.</p>
+<p>A complete definition is checked against the parameters the probe declares, at every depth, including blocks and lists. A key the probe does not declare is refused with <code>bad_request</code>. A parameter that names a file, a directory, a socket or a program on the host is refused at any depth, whatever the spelling of the parameter. This includes a certificate, a CA bundle, a key, a kubeconfig and a socket path. A network path is refused wherever it appears in the definition. This includes a Windows UNC path (<code>\\server\share</code>) with either separator, and an <code>smb:</code> or <code>file:</code> address. The other cases are refused with <code>param_not_overridable</code>. From a local probe, a change inside a block follows the same rule and may not change a destination. A probe whose catalogue entry says it can authenticate with credentials of the host (a service-account token, a local socket, integrated authentication, a password file or environment read by its client library) cannot be tested from a complete definition. The request is refused with <code>ambient_credentials</code>. Such a probe can still be tested from its local probe, changing only test-overridable parameters.</p>
 <p>Only probe types whose catalogue entry is <code>testable</code> can be tested. These are probes that query a target: HTTP, TCP, ping, DNS, NTP, databases, brokers, web servers, and application and container APIs. A probe that runs a command, listens on a port, keeps a read position on disk, or measures a difference between two cycles is not testable.</p>
 <p>The agent announces the capability when <code>opamp.remote_actions</code> permits <code>probe_test</code>, which it does by default, and the signed overlay is enabled.</p>
 <p>A refused test returns one of exactly these 14 reasons, the closed list agreed with the fleet server:</p>
@@ -6294,7 +6294,7 @@
 </tr>
 <tr>
 <td><code>param_not_overridable</code></td>
-<td>The definition contains a key the probe does not declare, a parameter that names a host file, directory, socket or program, or a network path. A local probe change inside a block follows the same rule and may not change a destination.</td>
+<td>The definition contains a declared parameter a test may not change, a parameter that names a host file, directory, socket or program, or a network path. A local probe change inside a block follows the same rule and may not change a destination.</td>
 </tr>
 <tr>
 <td><code>ambient_credentials</code></td>
@@ -6302,7 +6302,7 @@
 </tr>
 <tr>
 <td><code>type_not_licensed</code></td>
-<td>The licence does not cover the type.</td>
+<td>Reserved. No testable type needs a licence today.</td>
 </tr>
 <tr>
 <td><code>unknown_type</code></td>
@@ -6318,7 +6318,7 @@
 </tr>
 <tr>
 <td><code>not_permitted</code></td>
-<td>The local configuration does not allow it (<code>opamp.remote_actions</code>, the signed overlay, <code>opamp.overlay.managed_probe_types</code>, a local probe disabled or defined by environment variables).</td>
+<td>The type is outside <code>opamp.overlay.managed_probe_types</code>, or the local probe is disabled or defined by environment variables.</td>
 </tr>
 <tr>
 <td><code>bad_request</code></td>
@@ -6351,7 +6351,7 @@
 <p>The answer to the open request:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"01JF8K2"</span><span class="p">,</span><span class="w"> </span><span class="nt">"schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"senhub.debug-window.report/v1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.7.5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"generated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22T10:00:00Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span><span class="p">,</span><span class="w"> </span><span class="nt">"until"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-22T10:15:00Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nt">"probe_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mysql"</span><span class="p">]}</span>
 </code></pre></div>
-<p>When <code>action</code> is absent, it defaults to <code>open</code>. A refusal carries <code>error</code> with a code: <code>bad_request</code> for an unreadable request, a duration below one minute, or an invalid, unknown or excluded probe type; <code>not_permitted</code>; <code>unsupported</code>; or <code>failed</code>. The capability is announced when <code>opamp.remote_actions</code> permits <code>debug_window</code>, which it does by default. Otherwise it is not announced, and a request that arrives anyway is refused with <code>not_permitted</code>.</p>
+<p>When <code>action</code> is absent, it defaults to <code>open</code>. A refusal carries <code>error</code> with a code: <code>bad_request</code> for an unreadable request, a duration below one minute, or an invalid, unknown or excluded probe type; <code>not_permitted</code>; <code>unsupported</code>; or <code>failed</code>. The capability is announced when <code>opamp.remote_actions</code> permits <code>debug_window</code>, which it does by default. Otherwise it is not announced, and a request that arrives anyway gets no answer, and nothing runs.</p>
 <h2 id="state-and-persistence">State and persistence<a class="headerlink" href="#state-and-persistence" title="Permanent link">&para;</a></h2>
 <p>The applied overlay and its replay floor are stored in the agent's state directory: <code>/var/lib/senhub-agent</code> on Linux, <code>%ProgramData%\SenHub</code> on Windows, or <code>$SENHUB_STATE_DIR</code>. An agent run outside its service as a non-root user must set <code>SENHUB_STATE_DIR</code> to a writable directory, or the overlay is not persisted.</p>
 <p>The key pair, with the previous key while a rotation waits for the server, is kept in the agent's secret store, never in the state directory. The state directory holds only <code>opamp-key.json</code>, which carries public information (key id and fingerprint) and is what <code>senhub-agent opamp key</code> reads, and the rotation request written by <code>opamp rotate-keys</code>. An agent that loses its secret store generates a new key pair, which an administrator must approve again on the server.</p>
