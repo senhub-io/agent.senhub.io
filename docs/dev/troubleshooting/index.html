@@ -4338,6 +4338,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#port-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port Already in Use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#configuration-changes-not-applied" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5679,6 +5690,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#port-already-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Port Already in Use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#configuration-changes-not-applied" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6142,7 +6164,7 @@ look at the line itself.</p>
 <tr>
 <td>Port already in use</td>
 <td>Check logs for "bind" or "address already in use"</td>
-<td>Linux: <code>ss -tlnp \| grep 8080</code> / Windows: <code>netstat -an \| findstr 8080</code></td>
+<td>Linux: <code>ss -tlnp \| grep 8080</code> / Windows: <code>netstat -an \| findstr 8080</code>. See <a href="#port-already-in-use">Port Already in Use</a>.</td>
 </tr>
 <tr>
 <td>Insufficient permissions</td>
@@ -6156,6 +6178,21 @@ look at the line itself.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="port-already-in-use">Port Already in Use<a class="headerlink" href="#port-already-in-use" title="Permanent link">&para;</a></h3>
+<p>The agent does not start when another program uses the address of its HTTP output. No probe runs. The log says "an output that a poller reads could not start".</p>
+<p>This also holds later. A program that takes the port while the agent is stopped, for instance during a reboot, stops the agent from starting again.</p>
+<p>Two ways out:</p>
+<ol>
+<li>Free the port. Find the program with the commands in the table. Stop it or move it to another port.</li>
+<li>Change <code>port</code> in <code>strategies.d/00-http.yaml</code> (Linux: <code>/etc/senhub-agent/strategies.d/00-http.yaml</code>; Windows: <code>%ProgramData%\SenHub\strategies.d\00-http.yaml</code>), then update whatever reads the agent on the old port, such as PRTG, Nagios, or Prometheus.</li>
+</ol>
+<p>Then start the service. On Linux, systemd gives up after five failed starts in five minutes. Clear that first:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reset-failed<span class="w"> </span>senhub-agent
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>senhub-agent
+</code></pre></div>
+<p>On Windows, run <code>Start-Service senhub-agent</code> in PowerShell as administrator.</p>
+<p>Renaming the file to <code>00-http.yaml.disabled</code> works only if another output is configured. The agent does not start without at least one.</p>
+<p>On a first Linux installation, the installer tries ports <code>8080</code> to <code>8089</code> and prints the port it uses, or stops before installing anything if all ten are taken. See <a href="../installation/#when-port-8080-is-taken">When port 8080 is taken</a>.</p>
 <h3 id="configuration-changes-not-applied">Configuration Changes Not Applied<a class="headerlink" href="#configuration-changes-not-applied" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong> Changes to the configuration (<code>agent.yaml</code>, <code>probes.d/</code>, <code>strategies.d/</code>) are not reflected in agent behavior.</p>
 <p><strong>Possible causes and solutions:</strong></p>
@@ -6210,9 +6247,9 @@ look at the line itself.</p>
 </tbody>
 </table>
 <p>Enable debug logging for the specific probe module to get detailed error information:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>admin-key<span class="o">}</span>/debug/logs<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"module_levels": [{"module": "probe.citrix", "level": "debug"}]}'</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>admin-key<span class="o">}</span>/debug/logs<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"module_levels": [{"module": "probe.citrix", "level": "debug"}]}'</span>
 </code></pre></div>
 <h3 id="api-not-accessible">API Not Accessible<a class="headerlink" href="#api-not-accessible" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong> <code>curl http://localhost:8080/health</code> returns "Connection refused" or times out.</p>
@@ -6262,16 +6299,16 @@ look at the line itself.</p>
 <li><strong>Probe not in license tier</strong>: Verify the probe type is included in your tier. See the License Tiers table in the <a href="../configuration/">Configuration section</a>.</li>
 </ul>
 <p>Check the full license status via the API:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>curl<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/license/status
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>curl<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/license/status
 </code></pre></div>
 <p>Response for an expired license:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="p">{</span>
-<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grace_period"</span><span class="p">,</span>
-<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">  </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pro"</span><span class="p">,</span>
-<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00Z"</span><span class="p">,</span>
-<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">  </span><span class="nt">"days_remaining"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"License expired but in grace period (5 days remaining)"</span>
-<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="p">{</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grace_period"</span><span class="p">,</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">  </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pro"</span><span class="p">,</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00Z"</span><span class="p">,</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="w">  </span><span class="nt">"days_remaining"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"License expired but in grace period (5 days remaining)"</span>
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="p">}</span>
 </code></pre></div></p>
 <h3 id="prtg-sensor-shows-no-data">PRTG Sensor Shows No Data<a class="headerlink" href="#prtg-sensor-shows-no-data" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong> PRTG sensor is configured but shows "No data" or errors.</p>
@@ -6293,10 +6330,10 @@ look at the line itself.</p>
 <li><strong>Debug logging enabled</strong>: Debug logging generates more data. Disable debug logging when not needed.</li>
 </ul>
 <p>Check current memory usage:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>curl<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/info/system
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>curl<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>key<span class="o">}</span>/info/system
 </code></pre></div></p>
 <p>Clear the cache if needed:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>admin-key<span class="o">}</span>/admin/cache/clear
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/api/<span class="o">{</span>admin-key<span class="o">}</span>/admin/cache/clear
 </code></pre></div></p>
 <p>This route answers only the administration key (see <a href="#runtime-debug-no-restart-required">Runtime Debug</a>).</p>
 <h2 id="diagnostic-checklist">Diagnostic Checklist<a class="headerlink" href="#diagnostic-checklist" title="Permanent link">&para;</a></h2>
