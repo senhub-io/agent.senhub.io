@@ -6192,7 +6192,7 @@ look at the line itself.</p>
 </code></pre></div>
 <p>On Windows, run <code>Start-Service senhub-agent</code> in PowerShell as administrator.</p>
 <p>Renaming the file to <code>00-http.yaml.disabled</code> works only if another output is configured. The agent does not start without at least one.</p>
-<p>On a first Linux installation, the installer tries ports <code>8080</code> to <code>8089</code> and prints the port it uses, or stops before installing anything if all ten are taken. See <a href="../installation/#when-port-8080-is-taken">When port 8080 is taken</a>.</p>
+<p>On a first Linux or Windows installation with no chosen port, the installer tries <code>127.0.0.1:8080</code> and then ports <code>8081</code> to <code>8089</code>. Linux prints the port it uses. On Windows, the MSI writes it to the configuration and install logs. The agent log and <code>senhub-agent doctor</code> also show it. If all ten are taken, Linux stops before installing anything. The MSI fails with exit code <code>1603</code> and rolls back. See <a href="../installation/#when-port-8080-is-taken">When port 8080 is taken</a>.</p>
 <h3 id="configuration-changes-not-applied">Configuration Changes Not Applied<a class="headerlink" href="#configuration-changes-not-applied" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong> Changes to the configuration (<code>agent.yaml</code>, <code>probes.d/</code>, <code>strategies.d/</code>) are not reflected in agent behavior.</p>
 <p><strong>Possible causes and solutions:</strong></p>

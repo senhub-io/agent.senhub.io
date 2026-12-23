@@ -5422,9 +5422,11 @@ adds. The full list of properties is in
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="se"> </span> LICENSE_FILE=\\files01\deploy\senhub\license.jwt <span class="se">^</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="se"> </span> TAGS=site=paris,env=prod <span class="se">^</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="se"> </span> OTLP_ENDPOINT=collector.example.com:4317 <span class="se">^</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="se"> </span> HTTP_PORT=8080 DESKTOP_SHORTCUT=0 <span class="se">^</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="se"> </span> DESKTOP_SHORTCUT=0 <span class="se">^</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="se"> </span> /l* <span class="nv">%TEMP%</span>\senhub-agent-install.log
 </code></pre></div>
+<p>Leave out <code>HTTP_PORT</code> to let the first install search for a free port. It tries <code>8080</code>, then <code>8081</code> to <code>8089</code> on <code>127.0.0.1</code>. An explicit <code>HTTP_PORT</code>, including <code>8080</code>, is never replaced.</p>
+<p>Earlier versions of this page included <code>HTTP_PORT=8080</code> in the sample command. If you copied that line, remove <code>HTTP_PORT=8080</code> to let the installer search for a free port. <code>HTTP_PORT=8080</code> means exactly <code>8080</code>. The install fails if that port is taken.</p>
 <p>Every property is optional. With none, the agent installs in the Core
 default: local endpoints, no push. <code>ZABBIX_SERVER</code> and
 <code>ZABBIX_HOST_METADATA</code> configure the Zabbix output the same way
@@ -5435,9 +5437,12 @@ host changes nothing: that is what makes the line safe as an Intune or
 Configuration Manager command, which both run again until the detection
 rule is satisfied.</p>
 <p>Exit codes are <code>msiexec</code>'s: <code>0</code> success, <code>3010</code> success with a reboot
-pending (the agent needs none), <code>1603</code> a fatal error. A port already in use
-makes the install roll back with a reason in the log (search <code>SeedConfig</code>);
-rerun with another <code>HTTP_PORT</code>.</p>
+pending (the agent needs none), <code>1603</code> a fatal error. An explicit
+<code>HTTP_PORT</code> that is already in use makes the install roll back with exit
+code <code>1603</code>. The reason is in the log. Rerun with another <code>HTTP_PORT</code>, or
+omit it to search for a free port. If all ten ports are taken during a
+search, the install also fails with <code>1603</code> and rolls back. Search for
+<code>instead</code> near <code>SeedConfig</code> in the log to find the selected port.</p>
 <h2 id="pinning">Pinning<a class="headerlink" href="#pinning" title="Permanent link">&para;</a></h2>
 <p>The file is the pin. Download the MSI of the version you chose and stage
 that exact file in your tool; nothing in the MSI fetches a newer one.</p>

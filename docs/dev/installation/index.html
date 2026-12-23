@@ -6293,7 +6293,7 @@
 </div>
 </div>
 </div>
-<p>If port 8080 is taken, the installation uses the first free port from 8081 to 8089 and prints it. Find it later with <code>sudo grep port: /etc/senhub-agent/strategies.d/00-http.yaml</code>, and use it in place of 8080 in the commands on this page. See <a href="#when-port-8080-is-taken">When port 8080 is taken</a>.</p>
+<p>On a first Linux or Windows installation, if port 8080 is taken and no port was chosen, the installation uses the first free port from 8081 to 8089 on <code>127.0.0.1</code>. Linux prints the port. On Windows, the last page of the wizard shows the port written in the configuration when it is not 8080. If it cannot be read, the page says where to find it. Find a Linux port later with <code>sudo grep port: /etc/senhub-agent/strategies.d/00-http.yaml</code>. On Windows, check <code>%ProgramData%\SenHub\strategies.d\00-http.yaml</code> or run <code>senhub-agent doctor</code>. Use the selected port in place of 8080 in the commands on this page. See <a href="#when-port-8080-is-taken">When port 8080 is taken</a>.</p>
 <p>To run the agent in a container, see <a href="../container/">Running the agent in a container</a>.</p>
 <p>For channel details and the full edition (<code>senhub-agent</code>, with paid probes), see <a href="#install-from-the-package-repositories">Install from the package repositories</a>.</p>
 <h2 id="system-requirements">System Requirements<a class="headerlink" href="#system-requirements" title="Permanent link">&para;</a></h2>
@@ -6479,7 +6479,7 @@ for the newest release of each channel; see
 </tr>
 <tr>
 <td><code>HTTP_PORT</code></td>
-<td>Port of the local HTTP endpoints, PRTG / Web UI / Nagios / Prometheus (default <code>8080</code>). A port already in use fails the install.</td>
+<td>Port of the local HTTP endpoints, PRTG / Web UI / Nagios / Prometheus (default <code>8080</code>). For the MSI, an explicit value, including <code>8080</code>, is never replaced. A taken explicit port fails the install. Omit it to search for a free port.</td>
 </tr>
 <tr>
 <td><code>DESKTOP_SHORTCUT</code></td>
@@ -6680,15 +6680,15 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 </li>
 </ul>
 <h4 id="when-port-8080-is-taken">When port 8080 is taken<a class="headerlink" href="#when-port-8080-is-taken" title="Permanent link">&para;</a></h4>
-<p>On a first Linux installation, the agent uses <code>127.0.0.1:8080</code>. If <code>8080</code> is taken, it uses the first free port from <code>8081</code> to <code>8089</code> on the same address. The installation prints the port.</p>
+<p>On a first Linux or Windows installation, the agent uses <code>127.0.0.1:8080</code> when no port was chosen. If <code>8080</code> is taken, it uses the first free port from <code>8081</code> to <code>8089</code> on the same address. A program listening on <code>0.0.0.0</code> or <code>[::]</code> also holds the port. Linux prints the port. On Windows, the MSI writes it to <code>%ProgramData%\SenHub\strategies.d\00-http.yaml</code> with a comment and records it in the install log. The agent log shows it at each start, and <code>senhub-agent doctor</code> shows it too. The last page of the Windows wizard shows the port written in the configuration when it is not <code>8080</code>. If it cannot be read, the page says where to find it. The console shortcut opens the correct port.</p>
 <p>The port is saved with a comment in <code>strategies.d/00-http.yaml</code>.</p>
-<p>With <code>dnf -q</code> or <code>zypper -q</code>, the package manager hides the installer's messages, so the chosen port is not displayed. See it in the agent log (<code>journalctl -u senhub-agent</code>) or with <code>senhub-agent doctor</code>. If all ten ports are taken, the installation stops before installing anything and exits with a non-zero code. Free a port, or write <code>/etc/senhub-agent/strategies.d/00-http.yaml</code> with another port first.</p>
+<p>With <code>dnf -q</code> or <code>zypper -q</code>, the package manager hides the installer's messages, so the chosen port is not displayed. See it in the agent log (<code>journalctl -u senhub-agent</code>) or with <code>senhub-agent doctor</code>. If all ten ports are taken on Linux, the installation stops before installing anything. Free a port, or write <code>/etc/senhub-agent/strategies.d/00-http.yaml</code> with another port first. On Windows, the MSI fails with exit code <code>1603</code> and rolls back. The reason is in the install log.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>sudo<span class="w"> </span>grep<span class="w"> </span>port:<span class="w"> </span>/etc/senhub-agent/strategies.d/00-http.yaml
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>sudo<span class="w"> </span>senhub-agent<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>http.port<span class="w"> </span><span class="m">9080</span>
 </code></pre></div>
 <p>Use the second command to pick another port. Use <code>senhub-agent config choose-http-port</code> to run the same search by hand.</p>
 <p>An upgrade, reinstallation, or edition switch never changes the port. A file you wrote is never changed. If its port is taken, the installation says so.</p>
-<p>If another process takes the port later, the agent cannot start. See <a href="../troubleshooting/#port-already-in-use">Port already in use</a>. On Windows, installation is unchanged, and a taken port still makes the MSI fail.</p>
+<p>If another process takes the port later, the agent cannot start. See <a href="../troubleshooting/#port-already-in-use">Port already in use</a>.</p>
 <h4 id="install-from-the-package-repositories">Install from the package repositories<a class="headerlink" href="#install-from-the-package-repositories" title="Permanent link">&para;</a></h4>
 <p>Signed APT and YUM/DNF/Zypper repositories are served at <code>https://packages.senhub.io</code>. Two channels exist, <code>stable</code> (final releases) and <code>beta</code> (pre-releases, <code>X.Y.Z~beta.N</code>); pick one per machine. The commands below follow <code>stable</code>; replace <code>stable</code> by <code>beta</code> in them to follow pre-releases. The same page, <a href="https://packages.senhub.io">https://packages.senhub.io</a>, carries these commands for both channels. The package names are the ones of the table above: <code>senhub-agent-oss</code> (open source edition) and <code>senhub-agent</code> (full edition).</p>
 <p>The signing key is served at <code>https://packages.senhub.io/gpg.key</code>; its fingerprint is printed on the repository page. The repository metadata and every package are signed with it, and the clients check both.</p>
