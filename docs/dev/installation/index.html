@@ -453,6 +453,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="System Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -5706,6 +5723,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="System Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6259,7 +6293,7 @@
 <p>SenHub Agent is a monitoring collector that runs on your infrastructure and collects metrics from various sources (servers, applications, network devices). It installs as a system service and runs in the background.</p>
 <h2 id="quick-install">Quick install<a class="headerlink" href="#quick-install" title="Permanent link">&para;</a></h2>
 <p>Install the open source edition from the package repositories on a supported platform.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Debian / Ubuntu</label><label for="__tabbed_1_2">RHEL</label><label for="__tabbed_1_3">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Debian / Ubuntu</label><label for="__tabbed_1_2">RHEL 9</label><label for="__tabbed_1_3">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>/etc/apt/keyrings
@@ -6273,10 +6307,11 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>RHEL, Rocky Linux and AlmaLinux:</p>
+<p>RHEL 9, Rocky Linux 9 and AlmaLinux 9:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>curl<span class="w"> </span>-fsSLo<span class="w"> </span>/etc/yum.repos.d/senhub.repo<span class="w"> </span>https://packages.senhub.io/rpm/stable/senhub.repo
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>senhub-agent-oss
 </code></pre></div>
+<p>On version 8, use the archive. See <a href="#linux-versions">Linux versions</a>.</p>
 <p>The package enables and starts the service on first install and generates the agent key. The HTTP endpoints listen on <code>127.0.0.1</code> only by default.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span>http://localhost:8080/health
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>senhub-agent<span class="w"> </span>key<span class="w"> </span>show
@@ -6313,7 +6348,7 @@
 </tr>
 <tr>
 <td><strong>Linux</strong></td>
-<td>RHEL 7+, Ubuntu 18.04+, Debian 10+</td>
+<td>See <a href="#linux-versions">Linux versions</a></td>
 <td>x64, ARM64</td>
 </tr>
 <tr>
@@ -6324,6 +6359,61 @@
 </tbody>
 </table>
 <p>A container is a supported deployment and has its own page: see <a href="../container/">Running the agent in a container</a>. The rest of this page installs the agent as a system service.</p>
+<h3 id="linux-versions">Linux versions<a class="headerlink" href="#linux-versions" title="Permanent link">&para;</a></h3>
+<p>Package means a package from <code>packages.senhub.io</code> or a downloaded <code>.deb</code> or <code>.rpm</code>. Archive means the ZIP archive.</p>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Package</th>
+<th>Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debian 10, 12</td>
+<td>Tested</td>
+<td>Not tested</td>
+</tr>
+<tr>
+<td>Debian 11</td>
+<td>Tested</td>
+<td>Tested</td>
+</tr>
+<tr>
+<td>Ubuntu 20.04</td>
+<td>Tested</td>
+<td>Tested</td>
+</tr>
+<tr>
+<td>Ubuntu 22.04, 24.04</td>
+<td>Tested</td>
+<td>Not tested</td>
+</tr>
+<tr>
+<td>Rocky Linux 9 (RHEL 9 and its derivatives)</td>
+<td>Tested</td>
+<td>Not tested</td>
+</tr>
+<tr>
+<td>Rocky Linux 8 (RHEL 8 and its derivatives)</td>
+<td>Not supported</td>
+<td>Tested</td>
+</tr>
+<tr>
+<td>SLES 15 SP3 and later</td>
+<td>Tested on SP3 and SP6</td>
+<td>Tested on SP6</td>
+</tr>
+<tr>
+<td>openSUSE Leap 15.5 and later</td>
+<td>Tested on 15.5 and 15.6</td>
+<td>Not tested</td>
+</tr>
+</tbody>
+</table>
+<p>On RHEL 8 and its derivatives, the package repository is not supported, because <code>rpm</code> there cannot import the signing key. Use the <a href="#linux-installation">archive</a>.</p>
+<p>Tested on x64. A version that is not in the table is not tested.</p>
 <p><strong>Resource requirements</strong>: 1 CPU core, 512 MB RAM, 500 MB disk space.</p>
 <p><strong>Network requirements</strong>: outbound HTTPS from the agent host to whichever sink you configure (Prometheus scraper, OTLP collector, vmagent, Grafana Cloud OTLP). For an agent that only exposes data through its local HTTPS endpoint, no outbound connection is required at all. At start the agent also asks the cloud instance metadata address <code>169.254.169.254</code> (port 80) once, for at most 800 ms in all, to name the host's provider, region and instance type on AWS, Azure and GCP. Where an egress firewall blocks it, nothing else is affected; to skip the request on a cloud host, set <code>CLOUD_PROVIDER</code> (and optionally <code>CLOUD_REGION</code>, <code>CLOUD_AVAILABILITY_ZONE</code>, <code>HOST_TYPE</code>, <code>CLOUD_ACCOUNT_ID</code>) in the service environment.</p>
 <h2 id="obtaining-the-agent">Obtaining the Agent<a class="headerlink" href="#obtaining-the-agent" title="Permanent link">&para;</a></h2>
@@ -6691,7 +6781,7 @@ in Zabbix at its first contact (see <a href="../zabbix/#deploying">Zabbix</a>):<
 <p>If another process takes the port later, the agent cannot start. See <a href="../troubleshooting/#port-already-in-use">Port already in use</a>.</p>
 <h4 id="install-from-the-package-repositories">Install from the package repositories<a class="headerlink" href="#install-from-the-package-repositories" title="Permanent link">&para;</a></h4>
 <p>Signed APT and YUM/DNF/Zypper repositories are served at <code>https://packages.senhub.io</code>. Two channels exist, <code>stable</code> (final releases) and <code>beta</code> (pre-releases, <code>X.Y.Z~beta.N</code>); pick one per machine. The commands below follow <code>stable</code>; replace <code>stable</code> by <code>beta</code> in them to follow pre-releases. The same page, <a href="https://packages.senhub.io">https://packages.senhub.io</a>, carries these commands for both channels. The package names are the ones of the table above: <code>senhub-agent-oss</code> (open source edition) and <code>senhub-agent</code> (full edition).</p>
-<p>The signing key is served at <code>https://packages.senhub.io/gpg.key</code>; its fingerprint is printed on the repository page. The repository metadata and every package are signed with it, and the clients check both.</p>
+<p>The signing key is served at <code>https://packages.senhub.io/gpg.key</code>; its fingerprint is printed on the repository page. The repository metadata is signed with it. Each <code>.rpm</code> is signed too. A <code>.deb</code> has no signature of its own. The signed index carries its hash, and apt checks it.</p>
 <p>Debian, Ubuntu:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">0755</span><span class="w"> </span>/etc/apt/keyrings
 <a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://packages.senhub.io/gpg.key<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>gpg<span class="w"> </span>--dearmor<span class="w"> </span>--yes<span class="w"> </span>-o<span class="w"> </span>/etc/apt/keyrings/senhub.gpg
