@@ -5304,6 +5304,7 @@
 <li><strong><code>senhub-agent doctor</code> no longer reports a starting agent's own port as taken.</strong> Run during the first moments of a start, it could name the HTTP port as held by another process and exit with a failure.</li>
 <li><strong>A licence change now always reaches the OpAMP client.</strong> A licence added, replaced, withdrawn, revoked or expired while the agent runs takes effect without another change. Previously, the client could keep the previous licence until the next configuration change or a restart.</li>
 <li><strong>A changed agent key takes effect at the restart, and the agent now says so.</strong> Before, the log said "Configuration reloaded successfully" while the old key stayed in use, and a later unrelated change could check the licence against the new key. Now, the log carries one warning. See <a href="../../configuration/#applying-configuration-changes">Applying configuration changes</a>.</li>
+<li><strong>A server can set the <code>hostname</code> of a managed Zabbix output.</strong> Until now it was compared with <code>allowed_destinations</code> and refused with <code>destination_not_allowed</code>, although it is the name the host registers under. <code>server</code> is still checked.</li>
 </ul>
 <h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h2>
 <ul>
