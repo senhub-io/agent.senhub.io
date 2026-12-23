@@ -1198,6 +1198,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#network-paths-in-a-managed-element-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network paths in a managed element (v2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sealed-secrets-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5586,6 +5597,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#network-paths-in-a-managed-element-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network paths in a managed element (v2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sealed-secrets-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5867,7 +5889,7 @@
 <p><code>tls.ca_file</code> is optional; the system store is used without it. A token is never written in clear; use a secret store reference.</p>
 <h2 id="the-signed-overlay">The signed overlay<a class="headerlink" href="#the-signed-overlay" title="Permanent link">&para;</a></h2>
 <p>The overlay may change only a limited set of settings. In v1 it can enable or disable a local probe, set its interval from 10 to 3600 seconds, set the log level, and switch entities. In v2 it can also define whole managed probes from the server, adopt a local probe, deliver sealed secrets to managed probes, and pause the agent's own auto-update.</p>
-<p>The local file wins. A probe disabled locally stays disabled. Every change is verified before use: an ed25519 signature by a pinned key, the tenant, the agent, and a strictly increasing revision. A verified change is applied by a reload. It is confirmed when the probes start; otherwise it is reverted to the previous overlay. An empty overlay brings the agent back to its local configuration. The local files on disk are never modified.</p>
+<p>The local file wins. A probe disabled locally stays disabled. Every change is verified before use: an ed25519 signature by a pinned key, the tenant, the agent, and a strictly increasing revision. A verified change is applied by a reload. It is confirmed when the probes start; otherwise it is reverted to the previous overlay. An empty overlay brings the agent back to its local configuration. An overlay never modifies the content of the local files. Detaching an element renames its file to <code>&lt;file&gt;.detached</code>. With a single configuration file, or for an element written in <code>agent.yaml</code>, there is no file to rename and the detach is refused. With or without an overlay, the agent can rewrite its own files when it starts: it splits a single configuration file, adds a missing administration key and seals plaintext secrets.</p>
 <h2 id="managed-probes-v2">Managed probes (v2)<a class="headerlink" href="#managed-probes-v2" title="Permanent link">&para;</a></h2>
 <p>The agent publishes its catalogue of probe types and parameters. The server can only create types in that catalogue. <code>exec</code> is never in the catalogue unless the operator lists it in <code>opamp.overlay.managed_probe_types</code>. When that list is set, only its types can be managed. Managed outputs are described below.</p>
 <h2 id="catalogue-v2">Catalogue v2<a class="headerlink" href="#catalogue-v2" title="Permanent link">&para;</a></h2>
@@ -5892,8 +5914,8 @@
 </code></pre></div>
 <ul>
 <li><code>probes</code> lists the probe types the overlay may manage, with the same rule as v1: <code>exec</code> only when <code>opamp.overlay.managed_probe_types</code> names it. <code>licensed</code> is the licence verdict for this agent, and <code>platforms</code> lists the systems a type runs on when it does not run everywhere.</li>
-<li><code>outputs</code> lists every output type the agent can run. Managed outputs are still not supported in this version.</li>
-<li><code>params</code> is an ordered list, sorted by <code>order</code>, lower first; a missing <code>order</code> counts as 0, and entries with equal values keep their declaration order, at every level of <code>fields</code>. Each entry keeps its own kind (<code>duration</code>, <code>block</code>, <code>map</code>, <code>block_list</code> are not merged), and carries, when it has them: <code>default</code>, <code>description</code>, <code>enum</code>, <code>group</code>, <code>example</code>, nested <code>fields</code>, <code>essential_when</code>, <code>label</code>, <code>min</code> and <code>max</code>, <code>pattern</code> (a full-match regular expression), <code>unit</code>, <code>show_when</code> (the field is shown, sent and required only while its conditions hold), <code>order</code>, <code>destination</code>, <code>local_name</code>, <code>secret_values</code> and <code>readable_keys</code>. <code>secret_values</code> marks a map whose values are secrets. <code>readable_keys</code> lists the map keys that may stay clear. <code>destination</code> marks a field that says where the agent connects: when it changes, a stored credential must be entered again, as the agent refuses to send a kept secret to a new target. <code>local_name</code> marks a field whose value names this host, such as <code>hostname</code> of the <code>zabbix</code> output. A <code>local_name</code> field can carry <code>destination</code> too, so the credential rule stays, but its value is not compared with <code>allowed_destinations</code>.</li>
+<li><code>outputs</code> lists every output type the agent can run. The overlay may define them in <code>managed_outputs</code>, see <a href="#adopting-a-local-output-v2">Adopting a local output (v2)</a>.</li>
+<li><code>params</code> is an ordered list, sorted by <code>order</code>, lower first; a missing <code>order</code> counts as 0, and entries with equal values keep their declaration order, at every level of <code>fields</code>. Each entry keeps its own kind (<code>duration</code>, <code>block</code>, <code>map</code>, <code>block_list</code> are not merged), and carries, when it has them: <code>default</code>, <code>description</code>, <code>enum</code>, <code>group</code>, <code>example</code>, nested <code>fields</code>, <code>essential_when</code>, <code>label</code>, <code>min</code> and <code>max</code>, <code>pattern</code> (a full-match regular expression), <code>unit</code>, <code>show_when</code> (the field is shown, sent and required only while its conditions hold), <code>order</code>, <code>destination</code>, <code>local_name</code>, <code>free_text</code>, <code>comma_list</code>, <code>secret_values</code> and <code>readable_keys</code>. <code>secret_values</code> marks a map whose values are secrets. <code>readable_keys</code> lists the map keys that may stay clear. <code>destination</code> marks a field that says where the agent connects: when it changes, a stored credential must be entered again, as the agent refuses to send a kept secret to a new target. <code>local_name</code> marks a field whose value names this host, such as <code>hostname</code> of the <code>zabbix</code> output. A <code>local_name</code> field can carry <code>destination</code> too, so the credential rule stays, but its value is not compared with <code>allowed_destinations</code>. <code>free_text: true</code> marks a pattern or query that is never checked. <code>comma_list: true</code> marks a value split on commas, and each item is checked as described in <a href="#network-paths-in-a-managed-element-v2">Network paths in a managed element (v2)</a>.</li>
 <li><code>schema_version</code> changes only when a reader would misread the new shape.</li>
 </ul>
 <p>The agent checks the declared <code>min</code>, <code>max</code> and <code>pattern</code> itself when it validates a configuration. With every probe and output type of the agent, the v2 document is about 150 KB. A v2 document over 1 MiB, or one that cannot be built, is not sent; v1 still is. The console's <code>/catalog/probes</code> and <code>/catalog/outputs</code> answers carry the same <code>schema_version</code> and <code>group_labels</code>.</p>
@@ -6088,6 +6110,42 @@
 </ul>
 <p>The agent adds an <code>admin_key</code> to an HTTP output that has none when it starts. Detach the output while it is disabled. The key need not be sent then. A detached HTTP output whose file holds an admin key is refused with <code>param_file_only</code> when enabled. Reattach it to run it.</p>
 <p>The refusal is <code>param_file_only:&lt;name&gt;</code>, with the name of the element. The agent log gives the parameter. Values are compared as written: a value written with <code>${env:...}</code> in the file never equals a literal one.</p>
+<h2 id="network-paths-in-a-managed-element-v2">Network paths in a managed element (v2)<a class="headerlink" href="#network-paths-in-a-managed-element-v2" title="Permanent link">&para;</a></h2>
+<p>A probe or output defined by the fleet server may name a local file. It may never name a network path.
+On Windows, opening one sends the credentials of the agent's service account to the server it names.</p>
+<p>The agent refuses these values at any depth, including in lists and maps:</p>
+<ul>
+<li><code>\\server\share</code>, including forms with <code>/</code> or leading blanks.</li>
+<li><code>\\?\UNC\...</code>, <code>\\.\UNC\...</code>, <code>\??\...</code>, and any device path not listed below.</li>
+<li>A device path with a <code>..</code> segment.</li>
+<li><code>file:</code> with a host other than <code>localhost</code>, or a decoded path that starts with two slashes.</li>
+<li><code>smb:</code>, <code>cifs:</code>, <code>nfs:</code>, <code>afp:</code>, <code>dav:</code>, and <code>davs:</code>.</li>
+</ul>
+<p>The agent accepts ordinary local paths. It also accepts <code>\\?\C:\...</code> and <code>\\.\C:\...</code>.
+It accepts <code>\\.\pipe\&lt;name&gt;</code>, <code>\\.\PhysicalDrive&lt;n&gt;</code>, and <code>\\?\Volume{&lt;GUID&gt;}</code>.
+It accepts <code>file:///local/path</code> and HTTP or HTTPS URLs.</p>
+<p>On receipt, a new or changed network path refuses the whole revision with <code>param_invalid:&lt;path&gt;</code>.
+The error gives the dotted path of the parameter, never its value. A value already held at the same place is not a change.
+The element matches by kind, name, and type in the revision in force. This lets the server still hold, stop, or update the agent.</p>
+<p>A revision that turns <code>detach</code> on for an element is refused with the same code whether the element is new or was previously managed or adopted, if the element holds a network path, even when the value has not changed. The local file is not touched. If the element was already detached in the revision in force, its unchanged value is kept, the revision is accepted, and the element stays stopped.</p>
+<p>In a list, the agent compares each item.</p>
+<p>At load, the element that holds the path is not started, even if the value was accepted before.
+Other elements run. The element is listed in <code>inert</code> or <code>inert_outputs</code>.
+<code>inert_reasons</code> in <code>senhub.overlay.applied</code> gives <code>{kind, name, reason}</code>, with reason <code>param_invalid:&lt;path&gt;</code>.
+An inert element without an entry was not applied for another reason on this page. One log warning names the element and the parameter.</p>
+<p>For adoption, a value already in the local file at the same place is the operator's choice.
+The agent accepts it and runs the element. Otherwise, it does not apply the adoption.
+The local definition keeps running with its own values. With <code>enabled: false</code>, the local element is still stopped.
+The local values are compared on receipt as reported and masked. A masked value counts as changed.</p>
+<p>The agent checks sealed values once opened, and only for a parameter that names a file.
+On receipt, the same secret, version, and target as in the revision in force counts as the same value. The load checks the opened value in every case.</p>
+<p>In catalogue v2, <code>free_text: true</code> marks a pattern or query. The agent never checks it.
+<code>comma_list: true</code> marks a value split on commas. The agent checks each item.</p>
+<p>The agent announces <code>io.senhub.managed-paths/v1</code>. This is not configurable.</p>
+<p>The agent does not detect a mapped drive letter, mount point, or link that leads to a remote system.
+It does not look inside a MongoDB <code>uri</code>, including <code>tlsCAFile</code> and <code>tlsCertificateKeyFile</code>.
+It does not look inside an Oracle <code>dsn</code>, including <code>WALLET</code> and <code>TRACE FILE</code>.
+The local file is not concerned by this rule.</p>
 <h2 id="sealed-secrets-v2">Sealed secrets (v2)<a class="headerlink" href="#sealed-secrets-v2" title="Permanent link">&para;</a></h2>
 <p>A managed probe often needs a password or a token. The server never sends it in clear: it seals it for your agent.</p>
 <ol>
@@ -6460,6 +6518,10 @@
 <tr>
 <td><code>param_invalid</code></td>
 <td>A managed probe or output has a type absent from the catalogue, an unknown parameter or a parameter of the wrong type (v2). It also refuses one reference for a whole header map, duplicate header names that differ only by case, an empty header value, a control character, or a sealed reference inside a probe block or list. The code carries the path, as in <code>param_invalid:headers</code> or <code>param_invalid:&lt;path&gt;</code> (v2).</td>
+</tr>
+<tr>
+<td><code>param_invalid:&lt;path&gt;</code></td>
+<td>A network path in a managed element refuses the revision, or leaves the element inert at load. See <a href="#network-paths-in-a-managed-element-v2">Network paths in a managed element (v2)</a>.</td>
 </tr>
 <tr>
 <td><code>type_not_licensed</code></td>
