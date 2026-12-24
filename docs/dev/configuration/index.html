@@ -7665,7 +7665,8 @@ Core offer — the whole universal collection, abbreviated above; see the
 <ul>
 <li>Files are loaded in <strong>alphabetical order</strong> within each directory. The two-digit prefix is a convention, not a requirement — use it to control merge order.</li>
 <li>Files matching <code>.*</code> (dotfiles) or <code>*.disabled</code> are <strong>skipped</strong>. Disable a fragment by renaming it: <code>mv 20-citrix.yaml 20-citrix.yaml.disabled</code>.</li>
-<li>An <strong>empty</strong> <code>probes.d/</code> or <code>strategies.d/</code> directory is valid (zero entries, no error).</li>
+<li>An <strong>empty</strong> <code>probes.d/</code> directory is valid (zero entries, no error).</li>
+<li><code>strategies.d/</code> must define at least one output. Otherwise, the agent refuses to start. With OpAMP enabled, it starts without an output. See <a href="../opamp/#an-agent-without-an-output">An agent without an output</a>.</li>
 <li>Each file in <code>strategies.d/</code> has <strong>exactly one</strong> top-level key, which is the strategy name. Duplicate strategy across files: later file wins, a WARN log surfaces the override.</li>
 <li>Only files ending in <code>.yaml</code> or <code>.yml</code> are read. A copy taken before an edit (<code>otlp.yaml.bak</code>, <code>otlp.yaml.20260908</code>) is not loaded, and the agent names the files it left out at start, so a copy is never mistaken for a live fragment. Rename a file to <code>*.disabled</code> to set it aside on purpose.</li>
 </ul>

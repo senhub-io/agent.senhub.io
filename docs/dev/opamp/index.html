@@ -1170,6 +1170,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#an-agent-without-an-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An agent without an output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An agent without an output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bringing-an-output-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bringing an output back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-the-agent-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        While the agent runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#detaching-an-adopted-element-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5569,6 +5619,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#an-agent-without-an-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An agent without an output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An agent without an output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#at-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bringing-an-output-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bringing an output back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#while-the-agent-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        While the agent runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#detaching-an-adopted-element-v2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6076,9 +6176,20 @@
 <p>The agent runs one output per type. A second element of a type already configured, locally or in the overlay, is refused with <code>output_singleton</code>. An output element may carry the name of a probe. The two name spaces are separate.</p>
 <p>A managed output that adopts nothing and is not detached is refused when it is new or changed and a local output has its name (<code>name_conflict</code>) or its type (<code>output_singleton</code>). If such a local output is written later, the local one runs. The managed one is not started, sends nothing and is listed in <code>inert_outputs</code>. Later revisions that leave it unchanged still apply, and the overlay is kept at restart. It starts again at the first reload after the local file is removed. Two elements of one type in the overlay are always refused.</p>
 <p>With <code>enabled: false</code>, the output is not instantiated. It opens no connection and replays nothing. Its OTLP disk queue stays on disk. The agent does not replay it while the output is disabled and never wipes it. Items past <code>*_queue_max_age</code> are purged when the output starts again, before any replay.</p>
-<p>A disabled element is exempt from <code>allowed_destinations</code>. An element without <code>enabled</code>, or with <code>enabled: true</code>, is checked. A parameter marked <code>local_name</code> is never compared with the list. The last output cannot be disabled: the configuration needs at least one output. If the overlay tries it, the overlay is reverted as <code>invalid</code>.</p>
+<p>A disabled element is exempt from <code>allowed_destinations</code>. An element without <code>enabled</code>, or with <code>enabled: true</code>, is checked. A parameter marked <code>local_name</code> is never compared with the list. At least one output must stay active. A revision that would turn off the last one is reverted with the status <code>reverted: last_output</code>.</p>
 <p>An adoption that the local files no longer allow at load is not applied. The agent logs <code>OpAMP managed output not applied: the local configuration does not allow it</code>. The output is listed in <code>inert_outputs</code> of <code>senhub.overlay.applied</code>. The existing <code>inert</code> list stays for probes.</p>
 <p>An adopting element identical to the one in the overlay in force never makes a later revision fail because its local file has changed since. If the file was removed, now holds another type, or points at another destination while it keeps a local secret, the element is inert. The local value is kept, and the rest of the revision applies. A new or changed element is still refused with <code>adopt_target_missing</code>, <code>adopt_type_mismatch</code> or <code>adopt_retarget_with_local_secret:&lt;path&gt;</code>. The path names the kept local secret.</p>
+<h2 id="an-agent-without-an-output">An agent without an output<a class="headerlink" href="#an-agent-without-an-output" title="Permanent link">&para;</a></h2>
+<h3 id="at-start">At start<a class="headerlink" href="#at-start" title="Permanent link">&para;</a></h3>
+<p>With OpAMP enabled and no output in the configuration (for example when the local file of the only adopted output was removed), the agent starts and logs one warning. No probe runs. Enabled probes are reported <code>retrying</code> with "no output is configured". Health is <code>degraded</code>, with the reason in <code>last_error</code>. <code>senhub.local_outputs</code> has an empty <code>outputs</code> list.</p>
+<p>Without OpAMP, the agent refuses to start. <code>config check</code> gives a warning with OpAMP enabled and an error without.</p>
+<h3 id="bringing-an-output-back">Bringing an output back<a class="headerlink" href="#bringing-an-output-back" title="Permanent link">&para;</a></h3>
+<p>Send a managed output, or put the local file back in <code>strategies.d/</code>. No restart is needed, and the probes start.</p>
+<p>In this state, a revision that only changes probes is accepted. It takes effect once an output exists. A revision that is refused or fails to apply leaves the agent as it was: connected and without an output.</p>
+<h3 id="while-the-agent-runs">While the agent runs<a class="headerlink" href="#while-the-agent-runs" title="Permanent link">&para;</a></h3>
+<p>When the file of the last output is removed, the output keeps running. The configuration in force stays. Its adoption is listed in <code>inert_outputs</code>, with <code>adopt_target_missing:&lt;name&gt;</code> in <code>inert_reasons</code>, and it leaves <code>senhub.local_outputs</code>. It will not survive a restart.</p>
+<p>Until the file is back or the server sends a managed output, every revision that leaves no output is reverted with <code>reverted: last_output</code>. This includes a revision that only changes a probe.</p>
+<p>To tell the two cases apart, look at the health component <code>output:&lt;name&gt;</code>. If it is present, the output still runs. If it is absent, the output is stopped.</p>
 <h2 id="detaching-an-adopted-element-v2">Detaching an adopted element (v2)<a class="headerlink" href="#detaching-an-adopted-element-v2" title="Permanent link">&para;</a></h2>
 <p>Adoption keeps the local file as the base. Detaching goes one step further: the server becomes the only owner of a probe or an output. It sends, in a signed overlay revision, a managed element with the same name and <code>detach: true</code>, without <code>adopts</code>.</p>
 <p>When it applies that revision, the agent renames the local file to <code>&lt;file&gt;.detached</code> in the same directory, <code>probes.d</code> or <code>strategies.d</code>. It never deletes the file, then runs the element from the managed definition alone. The revision is put in force, the file is renamed, and the configuration is reloaded once. If the reload fails or the managed probe does not start, the file is renamed back and the revision is refused.</p>
@@ -6138,7 +6249,7 @@ The element matches by kind, name, and type in the revision in force. This lets 
 <p>In a list, the agent compares each item.</p>
 <p>At load, the element that holds the path is not started, even if the value was accepted before.
 Other elements run. The element is listed in <code>inert</code> or <code>inert_outputs</code>.
-<code>inert_reasons</code> in <code>senhub.overlay.applied</code> gives <code>{kind, name, reason}</code>, with reason <code>param_invalid:&lt;path&gt;</code>.
+<code>inert_reasons</code> in <code>senhub.overlay.applied</code> gives <code>{kind, name, reason}</code>. Reasons include <code>param_invalid:&lt;path&gt;</code> and <code>adopt_target_missing:&lt;name&gt;</code>. The latter means that the local file of an adopted element is gone. The element comes back when the file is restored.
 An inert element without an entry was not applied for another reason on this page. One log warning names the element and the parameter.</p>
 <p>For adoption, a value already in the local file at the same place is the operator's choice.
 The agent accepts it and runs the element. Otherwise, it does not apply the adoption.
@@ -6529,6 +6640,10 @@ The local file is not concerned by this rule.</p>
 <tr>
 <td><code>param_invalid:&lt;path&gt;</code></td>
 <td>A network path in a managed element refuses the revision, or leaves the element inert at load. See <a href="#network-paths-in-a-managed-element-v2">Network paths in a managed element (v2)</a>.</td>
+</tr>
+<tr>
+<td><code>last_output</code></td>
+<td>A revision that would turn off the last active output is reverted. At least one output must stay active (v2).</td>
 </tr>
 <tr>
 <td><code>type_not_licensed</code></td>
