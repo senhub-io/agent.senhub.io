@@ -6117,7 +6117,7 @@
 </tr>
 <tr>
 <td><code>senhub.update.self_replace</code></td>
-<td><code>true</code> when the agent can install a new version by itself (an MSI, a ZIP or tarball install, or a <code>.deb</code>/<code>.rpm</code> whose root update unit is enabled), <code>false</code> otherwise. A server reads it to refuse a target with <code>not_replaceable</code> before sending it.</td>
+<td><code>true</code> when the agent can install a new version by itself (an MSI, a Windows ZIP install, or a <code>.deb</code>/<code>.rpm</code> whose root update unit is enabled), <code>false</code> otherwise — including a Linux tarball or bare-binary install, and a <code>.deb</code>/<code>.rpm</code> whose root update unit is disabled. A server reads it to refuse a target with <code>not_replaceable</code> before sending it.</td>
 </tr>
 <tr>
 <td><code>senhub.update.local_enabled</code></td>
