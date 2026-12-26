@@ -6300,6 +6300,18 @@ the OTLP receiver counters once that probe has received traffic.</p>
 <td>–</td>
 </tr>
 <tr>
+<td><code>senhub_agent_services_uncovered</code></td>
+<td>gauge</td>
+<td>Listening services on this host that a probe could monitor but none is configured to (from the same scan as <code>agent discover</code>); a probe that targets another machine does not count as coverage; refreshed in the background, so it may lag a configuration change by up to a minute</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>senhub_agent_services_unknown</code></td>
+<td>gauge</td>
+<td>Listening services whose owning process could not be read for lack of privilege. A nonzero value means <code>senhub_agent_services_uncovered</code> is a floor, not the whole picture; run the agent with more privilege to classify them</td>
+<td>–</td>
+</tr>
+<tr>
 <td><code>senhub_agent_collect_errors_total</code></td>
 <td>counter</td>
 <td>Probe collection errors since start, per probe type and failure reason</td>
