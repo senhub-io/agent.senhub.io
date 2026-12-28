@@ -5314,6 +5314,7 @@
 <li><strong>A server can set the <code>hostname</code> of a managed Zabbix output.</strong> Until now it was compared with <code>allowed_destinations</code> and refused with <code>destination_not_allowed</code>, although it is the name the host registers under. <code>server</code> is still checked.</li>
 <li><strong>An agent with OpAMP enabled can start without an output.</strong> It then waits for one, from the server or a local file. A revision that would turn off the last output reports <code>last_output</code>. See <a href="../../opamp/#an-agent-without-an-output">An agent without an output</a>.</li>
 <li><strong>The agent logs a refused managed element once.</strong> The warning was repeated at start and at every reload. It now comes back only when its reason changes, or when the refusal ends and returns.</li>
+<li><strong>SNMP probes keep naming their OIDs after a reload or when two of them share a MIB folder.</strong> With <code>snmp_poll</code> or <code>snmp_trap</code>, a probe rebuilt after a configuration change, or a second probe using the same <code>mib_paths</code>, could stop naming OIDs until the agent was restarted — <code>snmp_poll</code> not starting, or <code>snmp_trap</code> showing numeric OIDs. Names are now kept in both cases.</li>
 </ul>
 <h2 id="updates">Updates<a class="headerlink" href="#updates" title="Permanent link">&para;</a></h2>
 <ul>
